@@ -239,7 +239,7 @@
         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
             <span class="font-bold text-slate-900 block">2. Complément à Un (C1)</span>
             <p class="text-slate-600 leading-relaxed">
-                Pour obtenir l'opposé d'un nombre positif, on inverse simplement chaque bit ($0 	o 1$ et $1 	o 0$).
+                Pour obtenir l'opposé d'un nombre positif, on inverse simplement chaque bit ($0 \to 1$ et $1 \to 0$).
             </p>
             <div class="p-2 rounded bg-rose-50 text-rose-800 text-xs">
                 <strong>Défaut persistant :</strong> Possède toujours deux zéros distincts ($+0 = 0000$ et $-0 = 1111$). L'addition matérielle nécessite une propagation de la retenue de rebouclage (<em>end-around carry</em>).
@@ -346,9 +346,9 @@ Résultat immédiat : (-24)₁₀ = (1110 1000)₂ en C2.</pre>
             Un overflow ne peut survenir <strong>QUE lors de l'addition de deux nombres de même signe</strong> :
         </p>
         <ul class="text-xs text-slate-800 mt-1 space-y-1">
-            <li>• $	ext{Positif} + 	ext{Positif} = 	ext{Négatif} \implies$ <strong>OVERFLOW IMMÉDIAT ($V=1$)</strong> (ex: $70 + 70 = 140 > 127$).</li>
-            <li>• $	ext{Négatif} + 	ext{Négatif} = 	ext{Positif} \implies$ <strong>OVERFLOW IMMÉDIAT ($V=1$)</strong> (ex: $-80 + (-70) = -150 < -128$).</li>
-            <li>• $	ext{Positif} + 	ext{Négatif}$ : <strong>L'overflow est rigoureusement IMPOSSIBLE ($V=0$ toujours)</strong>, car le résultat est mathématiquement compris entre les deux valeurs.</li>
+            <li>• $\text{Positif} + \text{Positif} = \text{Négatif} \implies$ <strong>OVERFLOW IMMÉDIAT ($V=1$)</strong> (ex: $70 + 70 = 140 > 127$).</li>
+            <li>• $\text{Négatif} + \text{Négatif} = \text{Positif} \implies$ <strong>OVERFLOW IMMÉDIAT ($V=1$)</strong> (ex: $-80 + (-70) = -150 < -128$).</li>
+            <li>• $\text{Positif} + \text{Négatif}$ : <strong>L'overflow est rigoureusement IMPOSSIBLE ($V=0$ toujours)</strong>, car le résultat est mathématiquement compris entre les deux valeurs.</li>
         </ul>
     </div>
 </article>
@@ -393,7 +393,7 @@ Résultat immédiat : (-24)₁₀ = (1110 1000)₂ en C2.</pre>
             </div>
             <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
                 <strong class="text-sky-900 block font-bold">2. Exposant Biaisé ($e$)</strong>
-                <p class="text-slate-600">Sur 8 bits, codé en non-signé de $0$ à $255$. L'exposant réel $E$ est décalé par un biais de $127$ :<br/><strong>$e = E_{	ext{réel}} + 127$</strong></p>
+                <p class="text-slate-600">Sur 8 bits, codé en non-signé de $0$ à $255$. L'exposant réel $E$ est décalé par un biais de $127$ :<br/><strong>$e = E_{\text{réel}} + 127$</strong></p>
             </div>
             <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
                 <strong class="text-emerald-900 block font-bold">3. Mantisse Normalisée ($m$)</strong>
@@ -419,21 +419,21 @@ Résultat immédiat : (-24)₁₀ = (1110 1000)₂ en C2.</pre>
                     <td class="font-sans font-semibold">Zéro Signé</td>
                     <td>00000000 (0)</td>
                     <td>000...000 (0)</td>
-                    <td>$(-1)^s 	imes 0.0$</td>
+                    <td>$(-1)^s \times 0.0$</td>
                     <td class="font-sans text-slate-600">$+0$ si $s=0$, $-0$ si $s=1$ (utile pour les limites $1/-0 = -\infty$)</td>
                 </tr>
                 <tr class="bg-amber-50/40">
                     <td class="font-sans font-semibold text-amber-900">Dénormalisés (Subnormaux)</td>
                     <td>00000000 (0)</td>
                     <td>≠ 0</td>
-                    <td>$(-1)^s 	imes (0.m) 	imes 2^{-126}$</td>
+                    <td>$(-1)^s \times (0.m) \times 2^{-126}$</td>
                     <td class="font-sans text-amber-800">Permet le <em>Gradual Underflow</em> (nombres infinitésimaux proches de zéro)</td>
                 </tr>
                 <tr>
                     <td class="font-sans font-semibold">Normalisés</td>
                     <td>1 à 254</td>
                     <td>Quelconque</td>
-                    <td>$(-1)^s 	imes (1.m) 	imes 2^{e - 127}$</td>
+                    <td>$(-1)^s \times (1.m) \times 2^{e - 127}$</td>
                     <td class="font-sans text-slate-600">Nombres flottants standards du quotidien</td>
                 </tr>
                 <tr class="bg-rose-50/40">
@@ -482,7 +482,7 @@ Résultat immédiat : (-24)₁₀ = (1110 1000)₂ en C2.</pre>
                 <span>Écrire le '1' implicite dans la mantisse IEEE 754</span>
             </div>
             <p class="text-slate-700 leading-relaxed">
-                Quand on convertit $1.011_2 	imes 2^3$, la mantisse à stocker sur 23 bits est <strong>uniquement la partie après la virgule</strong> : <code>01100000000000000000000</code>.
+                Quand on convertit $1.011_2 \times 2^3$, la mantisse à stocker sur 23 bits est <strong>uniquement la partie après la virgule</strong> : <code>01100000000000000000000</code>.
                 Mettre <code>1011...</code> est l'erreur n°1 sanctionnée d'un zéro à la question.
             </p>
         </div>
@@ -493,7 +493,7 @@ Résultat immédiat : (-24)₁₀ = (1110 1000)₂ en C2.</pre>
                 <span>Signe négatif de l'exposant IEEE 754</span>
             </div>
             <p class="text-slate-700 leading-relaxed">
-                Si le nombre est $0.0625 = 1.0 	imes 2^{-4}$, l'exposant réel est $E = -4$. L'exposant codé $e$ vaut $-4 + 127 = 123 = (01111011)_2$. Ne confondez pas le signe du nombre (bit 31) et le signe de son exposant !
+                Si le nombre est $0.0625 = 1.0 \times 2^{-4}$, l'exposant réel est $E = -4$. L'exposant codé $e$ vaut $-4 + 127 = 123 = (01111011)_2$. Ne confondez pas le signe du nombre (bit 31) et le signe de son exposant !
             </p>
         </div>
     </div>
@@ -589,7 +589,7 @@ Résultat immédiat : (-24)₁₀ = (1110 1000)₂ en C2.</pre>
             <button onclick="answerQuiz(this, false, 'q21-exp')" class="quiz-opt text-left p-3 rounded-xl border border-slate-200 font-medium">D) -118</button>
         </div>
         <div id="q21-exp" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed font-sans">
-            <strong>Explication :</strong> Le bit de poids fort est 1, le nombre est donc négatif. En appliquant la méthode rapide du premier 1 à droite : on conserve le 0 et le premier 1 (situés à droite), puis on inverse tout le reste : $111101 	o 000010$, soit le mot $00001010_2 = 10$. La valeur est donc <strong>-10</strong>.
+            <strong>Explication :</strong> Le bit de poids fort est 1, le nombre est donc négatif. En appliquant la méthode rapide du premier 1 à droite : on conserve le 0 et le premier 1 (situés à droite), puis on inverse tout le reste : $111101 \to 000010$, soit le mot $00001010_2 = 10$. La valeur est donc <strong>-10</strong>.
         </div>
     </div>
 
@@ -629,7 +629,7 @@ Résultat immédiat : (-24)₁₀ = (1110 1000)₂ en C2.</pre>
             <button onclick="answerQuiz(this, false, 'q23-exp')" class="quiz-opt text-left p-3 rounded-xl border border-slate-200 font-medium">D) -3 codé en C2 sur 8 bits</button>
         </div>
         <div id="q23-exp" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed font-sans">
-            <strong>Explication :</strong> En IEEE 754, l'exposant n'est PAS codé en Complément à 2 mais avec un <strong>biais positif fixe</strong> de $127$ ($2^{8-1}-1$). La formule est $e = E_{	ext{réel}} + 127 = -3 + 127 = 124$.
+            <strong>Explication :</strong> En IEEE 754, l'exposant n'est PAS codé en Complément à 2 mais avec un <strong>biais positif fixe</strong> de $127$ ($2^{8-1}-1$). La formule est $e = E_{\text{réel}} + 127 = -3 + 127 = 124$.
         </div>
     </div>
 
@@ -649,8 +649,7 @@ Résultat immédiat : (-24)₁₀ = (1110 1000)₂ en C2.</pre>
             <button onclick="answerQuiz(this, false, 'q24-exp')" class="quiz-opt text-left p-3 rounded-xl border border-slate-200 font-medium">D) -0</button>
         </div>
         <div id="q24-exp" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed font-sans">
-            <strong>Explication :</strong> Lorsque l'exposant est à son maximum $e = 255$ et que la mantisse est strictement nulle ($m = 0$), la norme IEEE 754 réserve cette configuration pour représenter les <strong>infinis</strong>. Comme le bit de signe vaut 1, il s'agit rigoureusement de <strong>$-\infty$</strong>. (Si la mantisse avait été non nulle $m 
-e 0$, cela aurait représenté un NaN).
+            <strong>Explication :</strong> Lorsque l'exposant est à son maximum $e = 255$ et que la mantisse est strictement nulle ($m = 0$), la norme IEEE 754 réserve cette configuration pour représenter les <strong>infinis</strong>. Comme le bit de signe vaut 1, il s'agit rigoureusement de <strong>$-\infty$</strong>. (Si la mantisse avait été non nulle $m \ne 0$, cela aurait représenté un NaN).
         </div>
     </div>
 </article>
