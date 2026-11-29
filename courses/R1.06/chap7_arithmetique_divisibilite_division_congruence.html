@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- ELEARN_2026_SYNC -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arithmétique — Doc 1 (eLearn 2026) : Divisibilité, Division Euclidienne & Congruences — R1.06 (Mathématiques Discrètes)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
+  <style>
+    body { font-family: 'Lexend', system-ui, sans-serif; background: #faf8f4; color: #16181d; line-height: 1.75; max-width: 78ch; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.85rem; border-bottom: 1px solid rgba(22,24,29,.12); padding-bottom: .5rem; }
+    h2 { font-size: 1.32rem; margin-top: 2rem; border-bottom: 1px solid rgba(22,24,29,.08); padding-bottom: .3rem; }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; }
+    .callout-def { background: rgba(31,122,83,.09); border-left: 3px solid #1f7a53; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    .callout-exam { background: rgba(161,98,7,.10); border-left: 3px solid #a16207; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    .callout-danger { background: rgba(184,80,66,.10); border-left: 3px solid #b85042; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    .callout-info { background: rgba(36,106,104,.09); border-left: 3px solid #246a68; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    pre { background: #15161a; color: #ece9e1; padding: 1rem 1.2rem; border-radius: 8px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; }
+    th, td { border: 1px solid rgba(22,24,29,.14); padding: .55rem .8rem; text-align: left; }
+    th { background: #f2efe9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Arithmétique — Doc 1 (eLearn 2026) : Divisibilité, Division Euclidienne & Congruences</h1>
+    <p>Polycopié officiel Arithmétique_Document1_26.pdf (Mme Bruyère) : divisibilité dans Z, division euclidienne & piège Python %, congruences modulo n, Fermat, Euler et les 11 exercices corrigés.</p>
+    
+<div class="callout-info">
+  <strong>Source officielle eLearn (Section 3 : Arithmétique) :</strong> <em>Arithmétique_Document1_26.pdf</em> — Document 1 : Divisibilité, division euclidienne, congruence — Mme Marie Bruyère (IUT de Bayonne – Anglet). Contient les définitions exactes, pièges Python et les 11 exercices officiels corrigés.
+</div>
+
+<h2>1. Divisibilité dans $\mathbb{Z}$</h2>
+<div class="callout-def">
+  <strong>Définition :</strong> Soient $a, b \in \mathbb{Z}$. On dit que <strong>$a$ divise $b$</strong> (noté $a \mid b$) s'il existe un entier $k \in \mathbb{Z}$ tel que :
+  $$b = k \cdot a$$
+  On dit de façon équivalente que <strong>$b$ est un multiple de $a$</strong> ou que <strong>$a$ est un diviseur de $b$</strong>.
+</div>
+
+<ul>
+  <li><strong>Exemples de base :</strong> $3 \mid 12$ car $12 = 4 \times 3$ ; $-5 \mid 35$ car $35 = (-7) \times (-5)$ ; $a \mid 0$ pour tout $a \in \mathbb{Z}$ ($0 = 0 \times a$) ; $1 \mid b$ pour tout $b \in \mathbb{Z}$.</li>
+  <li><strong>Transitivité :</strong> si $a \mid b$ et $b \mid c$, alors $a \mid c$.</li>
+  <li><strong>Combinaisons linéaires (outil n°1 des démonstrations) :</strong> si $a \mid b$ et $a \mid c$, alors pour tous $u, v \in \mathbb{Z}$ :
+  $$a \mid (u \cdot b + v \cdot c)$$</li>
+  <li><strong>Nombres premiers entre eux :</strong> deux entiers relatifs $a$ et $b$ sont <strong>premiers entre eux</strong> si leurs seuls diviseurs communs sont $1$ et $-1$ (donc $\text{PGCD}(a, b) = 1$).</li>
+</ul>
+
+<h3>Exercices officiels 1 &amp; 2 (Corrigés)</h3>
+<ul>
+  <li><strong>Ex. 1a — Diviseurs de $36$ dans $\mathbb{Z}$ :</strong> $\{\pm 1, \pm 2, \pm 3, \pm 4, \pm 6, \pm 9, \pm 12, \pm 18, \pm 36\}$ (18 diviseurs dans $\mathbb{Z}$, 9 dans $\mathbb{N}$).</li>
+  <li><strong>Ex. 1b — Montrer que $2 \mid (n^2 + n)$ :</strong> $n^2 + n = n(n+1)$ est le produit de deux entiers consécutifs ; l'un des deux est forcément pair, donc $2 \mid n(n+1)$.</li>
+  <li><strong>Ex. 1c — Montrer que $3 \mid (n^3 - n)$ :</strong> $n^3 - n = n(n^2 - 1) = (n-1)n(n+1)$ est le produit de trois entiers consécutifs ; exactement l'un d'eux est multiple de $3$, donc $3 \mid (n^3 - n)$.</li>
+  <li><strong>Ex. 2a &amp; 2b — Fractions irréductibles :</strong> une fraction $\frac{a}{b}$ est irréductible ssi $a$ et $b$ sont <strong>premiers entre eux</strong>.
+    <ul>
+      <li>$15/28$ : $15 = 3 \times 5$, $28 = 2^2 \times 7 \implies$ <strong>irréductible</strong>.</li>
+      <li>$24/36 = 2/3$ (divisible par 12).</li>
+      <li>$35/48$ : $35 = 5 \times 7$, $48 = 2^4 \times 3 \implies$ <strong>irréductible</strong>.</li>
+      <li>$91/52 = (7 \times 13)/(4 \times 13) = 7/4$ (simplifiable par 13 ! Piège classique).</li>
+    </ul>
+  </li>
+  <li><strong>Ex. 2c — Montrer que $\frac{2n+3}{n+2}$ est irréductible pour tout $n \in \mathbb{N}$ :</strong><br />
+    Soit $d > 0$ un diviseur commun de $2n+3$ et $n+2$. Par combinaison linéaire :
+    $$d \mid \big(2(n+2) - (2n+3)\big) \implies d \mid (2n + 4 - 2n - 3) \implies d \mid 1 \implies d = 1$$
+    Donc $2n+3$ et $n+2$ sont premiers entre eux et la fraction est irréductible.
+  </li>
+</ul>
+
+<h2>2. Division Euclidienne dans $\mathbb{Z}$ et Piège Python</h2>
+<div class="callout-def">
+  <strong>Théorème (Division euclidienne) :</strong> Soient $a \in \mathbb{Z}$ (dividende) et $b \in \mathbb{N}^*$ (diviseur strictement positif). Il existe un <strong>unique couple</strong> $(q, r) \in \mathbb{Z} \times \mathbb{N}$ tel que :
+  $$a = b \cdot q + r \quad \text{avec} \quad 0 \le r < b$$
+  Lien avec la divisibilité : $b \mid a \iff r = 0$.
+</div>
+
+<div class="callout-danger">
+  <strong>Pièges d'examen (Négatifs &amp; Python) :</strong>
+  <ul>
+    <li><strong>Condition stricte sur le reste :</strong> $r$ doit TOUJOURS vérifier $0 \le r < b$. Ainsi $-17 = 5 \times (-4) + 3$ (et NON $5 \times (-3) - 2$ car $-2 < 0$ !).</li>
+    <li><strong>Ex. 2 du polycopié :</strong>
+      <ul>
+        <li>$59 = 8 \times 6 + 11$ : <strong>Faux</strong> ($11 \ge 8$). Correction : $59 = 8 \times 7 + 3$.</li>
+        <li>$73 = 9 \times 8 + 1$ : <strong>Vrai</strong> ($0 \le 1 < 9$).</li>
+        <li>$-14 = 4 \times (-3) - 2$ : <strong>Faux</strong> ($-2 < 0$). Correction : $-14 = 4 \times (-4) + 2$.</li>
+        <li>$40 = 7 \times 5 + 5$ : <strong>Vrai</strong> ($0 \le 5 < 7$).</li>
+      </ul>
+    </li>
+    <li><strong>Ex. 3 — Opérateurs Python <code>//</code> et <code>%</code> :</strong> En Python, le reste <code>a % b</code> prend toujours le <strong>signe du diviseur $b$</strong> (et <code>-25 % 6</code> se lit <code>(-25) % 6</code>).
+      <ul>
+        <li><code>25 % 6 == 1</code>, <code>-(25 % 6) == -1</code></li>
+        <li><code>(-25) % 6 == 5</code> (identique à la division euclidienne : $-25 = 6 \times (-5) + 5$)</li>
+        <li><code>25 % (-6) == -5</code> et <code>(-25) % (-6) == -1</code> (ce ne sont PAS des restes euclidiens car $b < 0$ et $r < 0$ !).</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<p><strong>Ex. 4 (Corrigé) :</strong> Si le reste de $n$ par $5$ est $3$ ($n = 5k + 3$, soit $n \equiv 3 \ [5]$) :</p>
+<ul>
+  <li>$n + 4 \equiv 3 + 4 = 7 \equiv \mathbf{2} \ [5]$</li>
+  <li>$2n \equiv 2 \times 3 = 6 \equiv \mathbf{1} \ [5]$</li>
+  <li>$n^2 \equiv 3^2 = 9 \equiv \mathbf{4} \ [5]$</li>
+</ul>
+
+<h2>3. Congruences modulo $n$ (Cœur du Partiel)</h2>
+<div class="callout-def">
+  <strong>Définition :</strong> Soit $n \in \mathbb{N}^*$. Deux entiers $a, b \in \mathbb{Z}$ sont <strong>congrus modulo $n$</strong> si $n \mid (a - b)$. On note :
+  $$a \equiv b \ [n] \iff b \equiv a \ [n]$$
+  <strong>Équivalences fondamentales :</strong>
+  <ul>
+    <li>$a \equiv b \ [n] \iff a$ et $b$ ont le <strong>même reste</strong> dans la division euclidienne par $n$.</li>
+    <li>$a \equiv b \ [n] \iff \exists k \in \mathbb{Z},\ a = b + kn \iff n \mid (a - b)$.</li>
+  </ul>
+  <strong>Compatibilité avec les opérations :</strong> Si $a \equiv b \ [n]$ et $c \equiv d \ [n]$, alors pour tout $m \in \mathbb{N}$ :
+  $$a + c \equiv b + d \ [n], \qquad a - c \equiv b - d \ [n], \qquad a \cdot c \equiv b \cdot d \ [n], \qquad a^m \equiv b^m \ [n]$$
+</div>
+
+<div class="callout-danger">
+  <strong>Attention : on NE PEUT PAS diviser naïvement une congruence !</strong><br />
+  Exemple : $2 \times 3 \equiv 2 \times 0 \ [6]$ (vrai car $6 \equiv 0 \ [6]$), mais $3 \not\equiv 0 \ [6]$ ! La simplification par $c$ n'est autorisée que si $\text{PGCD}(c, n) = 1$.
+</div>
+
+<h2>4. Tous les Exercices Congruences du Doc 1 (Ex. 5 à 11 Corrigés)</h2>
+
+<h3>Exercices 5, 6 &amp; 7 — Calculs directs &amp; Calendrier</h3>
+<ul>
+  <li><strong>Ex. 5 (Vrai/Faux) :</strong>
+    (a) $38 \equiv 2 \ [6]$ → <strong>Vrai</strong> ($38 - 2 = 36 = 6 \times 6$).
+    (b) $25 \equiv -3 \ [7]$ → <strong>Vrai</strong> ($25 - (-3) = 28 = 4 \times 7$).
+    (c) $100 \equiv 2 \ [11]$ → <strong>Faux</strong> ($100 = 9 \times 11 + 1 \implies 100 \equiv 1 \ [11]$).
+    (d) $-1 \equiv 14 \ [5]$ → <strong>Vrai</strong> ($-1 - 14 = -15 = -3 \times 5$).
+    (e) $2026 \equiv 1 \ [5]$ → <strong>Vrai</strong> ($2026 = 405 \times 5 + 1$).
+  </li>
+  <li><strong>Ex. 6 (Réduire entre $0$ et $n-1$) :</strong>
+    (a) $17 + 12 \equiv 2 + 2 = \mathbf{4} \ [5]$ ;
+    (b) $8 \times 9 \equiv 1 \times 2 = \mathbf{2} \ [7]$ ;
+    (c) $6^2 = 36 \equiv \mathbf{6} \ [10]$ ;
+    (d) $3 - 8 = -5 \equiv -5 + 8 = \mathbf{3} \ [4]$.
+  </li>
+  <li><strong>Ex. 7 (Mercredi + 100 j / + 1000 j) :</strong> Une semaine dure $7$ jours.
+    <ul>
+      <li>$100 = 14 \times 7 + 2 \implies 100 \equiv 2 \ [7]$ → mercredi + 2 jours = <strong>vendredi</strong>.</li>
+      <li>$1000 = 10 \times 100 \equiv 3 \times 2 = 6 \equiv -1 \ [7]$ → mercredi + 6 jours = <strong>mardi</strong>.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>Exercice 8 — Critère de divisibilité par 9</h3>
+<p>1. Puisque $10 \equiv 1 \ [9]$, par compatibilité avec les puissances : pour tout $k \in \mathbb{N}$, $10^k \equiv 1^k = 1 \ [9]$.</p>
+<p>2. Soit $N = \sum_{i=0}^{k} a_i 10^i$. Alors $N \equiv \sum_{i=0}^{k} a_i \cdot 1 = \sum_{i=0}^{k} a_i \ [9]$. Ainsi $9 \mid N \iff N \equiv 0 \ [9] \iff \sum a_i \equiv 0 \ [9]$.</p>
+
+<h3>Exercice 9 — Application du Petit Théorème de Fermat ($3^{8765432} \ [11]$)</h3>
+<div class="callout-exam">
+  <ol>
+    <li><strong>Forme congruence :</strong> Si $p$ est premier et $\text{PGCD}(a, p) = 1$, alors $a^{p-1} \equiv 1 \ [p]$.</li>
+    <li><strong>Calcul de $3^{10} \ [11]$ :</strong> $11$ est premier et $11 \nmid 3$, donc par Fermat : $3^{11-1} = 3^{10} \equiv \mathbf{1} \ [11]$.</li>
+    <li><strong>Calcul de $3^{8765432} \ [11]$ :</strong> On effectue la division euclidienne de l'exposant par $10$ : $8765432 = 10 \times 876543 + 2$. Donc :
+    $$3^{8765432} = (3^{10})^{876543} \times 3^2 \equiv 1^{876543} \times 9 = \mathbf{9} \ [11]$$</li>
+  </ol>
+</div>
+
+<h3>Exercice 10 — Théorème d'Euler &amp; Derniers chiffres</h3>
+<p>On donne $\varphi(100) = 40$ et $\varphi(1000) = 400$, et le théorème d'Euler : $\text{PGCD}(a, n) = 1 \implies a^{\varphi(n)} \equiv 1 \ [n]$.</p>
+<ol>
+  <li><strong>$3^{40} \ [100]$ :</strong> $3$ et $100 = 2^2 \times 5^2$ sont premiers entre eux, donc $3^{40} = 3^{\varphi(100)} \equiv \mathbf{1} \ [100]$.</li>
+  <li><strong>Deux derniers chiffres de $3^{43}$ :</strong> C'est le reste modulo $100$ :
+  $$3^{43} = 3^{40} \times 3^3 \equiv 1 \times 27 = \mathbf{27} \ [100] \implies \text{se termine par } \mathbf{27}.$$</li>
+  <li><strong>Trois derniers chiffres de $49^{1000}$ :</strong> $49 = 7^2$ est premier avec $1000 = 2^3 \times 5^3$, donc $49^{400} \equiv 1 \ [1000]$. Comme $1000 = 2 \times 400 + 200$, $49^{1000} \equiv 49^{200} \ [1000]$. Or $49 = 7^2 \implies 49^{200} = 7^{400} = 7^{\varphi(1000)} \equiv \mathbf{1} \ [1000]$ (car $\text{PGCD}(7, 1000) = 1$) ! Les trois derniers chiffres de $49^{1000}$ sont donc <strong>001</strong> !</li>
+</ol>
+
+<h3>Exercice 11* — Critères de divisibilité en base $b$ et par $11$</h3>
+<ul>
+  <li><strong>Base $b$ par $b - 1$ :</strong> Comme $b \equiv 1 \ [b-1]$, on a $b^i \equiv 1 \ [b-1]$ pour tout $i$. Donc $N = \sum c_i b^i \equiv \sum c_i \ [b-1]$ : un entier en base $b$ est divisible par $b-1$ ssi la <strong>somme de ses chiffres</strong> l'est !
+    <ul>
+      <li>En <strong>base 8</strong> ($b-1 = 7$) : $(2635)_8 \to 2+6+3+5 = 16$ (non div. par 7) ; $(4172)_8 \to 4+1+7+2 = 14$ (<strong>divisible par 7</strong> !).</li>
+      <li>En <strong>base 10</strong> : divisibilité par $9$ (et par $3$, car $3 \mid 9$). En <strong>base 16</strong> : divisibilité par $15$ (et $3, 5$). En <strong>base 5</strong> : divisibilité par $4$ (et $2$).</li>
+    </ul>
+  </li>
+  <li><strong>Base $b$ par $b + 1$ (dont $11$ en base 10 et $9$ en base 8) :</strong> Comme $b \equiv -1 \ [b+1]$, on a $b^i \equiv (-1)^i \ [b+1]$. Donc $N \equiv c_0 - c_1 + c_2 - c_3 + \dots \ [b+1]$ (<strong>somme alternée des chiffres</strong>).
+    <ul>
+      <li>En base 10 par $11$ : $693 \to 3 - 9 + 6 = 0$ (div. par 11) ; $759 \to 9 - 5 + 7 = 11$ (div. par 11) ; $9641973 \to 3 - 7 + 9 - 1 + 4 - 6 + 9 = 11$ (div. par 11 !).</li>
+      <li>En base 8 par $9$ : $(143)_8 \to 3 - 4 + 1 = 0 \implies$ <strong>divisible par 9</strong> (vérif : $64 + 32 + 3 = 99 = 9 \times 11$).</li>
+      <li><strong>Piège question E.2 :</strong> Le critère par la somme des chiffres est-il valable pour la divisibilité par $3$ en base 8 ? <strong>NON</strong>, car $8 \equiv 2 \equiv -1 \ [3]$ (et non $1 \ [3]$). C'est la <strong>somme alternée</strong> qui teste la divisibilité par $3$ en base 8 (car $3 \mid 9 = 8 + 1$) !</li>
+    </ul>
+  </li>
+</ul>
+
+  </main>
+</body>
+</html>

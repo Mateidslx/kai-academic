@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- ELEARN_2026_SYNC -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arithmétique — Doc 2 (eLearn 2026) : Nombres Premiers, PGCD, Algorithme d'Euclide & Complexité — R1.06 (Mathématiques Discrètes)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
+  <style>
+    body { font-family: 'Lexend', system-ui, sans-serif; background: #faf8f4; color: #16181d; line-height: 1.75; max-width: 78ch; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.85rem; border-bottom: 1px solid rgba(22,24,29,.12); padding-bottom: .5rem; }
+    h2 { font-size: 1.32rem; margin-top: 2rem; border-bottom: 1px solid rgba(22,24,29,.08); padding-bottom: .3rem; }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; }
+    .callout-def { background: rgba(31,122,83,.09); border-left: 3px solid #1f7a53; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    .callout-exam { background: rgba(161,98,7,.10); border-left: 3px solid #a16207; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    .callout-danger { background: rgba(184,80,66,.10); border-left: 3px solid #b85042; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    .callout-info { background: rgba(36,106,104,.09); border-left: 3px solid #246a68; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    pre { background: #15161a; color: #ece9e1; padding: 1rem 1.2rem; border-radius: 8px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; }
+    th, td { border: 1px solid rgba(22,24,29,.14); padding: .55rem .8rem; text-align: left; }
+    th { background: #f2efe9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Arithmétique — Doc 2 (eLearn 2026) : Nombres Premiers, PGCD, Algorithme d'Euclide & Complexité</h1>
+    <p>Polycopié officiel Arithmétique_Document2_26.pdf (Mme Bruyère) : valuations p-adiques, nombre de diviseurs, démonstration PGCD(n,m)=PGCD(m,r), tableaux d'Euclide, complexité O(b³) vs GNFS et exercices 1 à 6 corrigés.</p>
+    
+<div class="callout-info">
+  <strong>Source officielle eLearn (Section 3 : Arithmétique) :</strong> <em>Arithmétique_Document2_26.pdf</em> — Document 2 : Nombres premiers, PGCD, Algorithme d'Euclide — Mme Marie Bruyère (IUT de Bayonne – Anglet). Contient les valuations $p$-adiques, démonstration du PGCD, tableaux d'Euclide, complexité $O(b^3)$ vs GNFS et les exercices 1 à 6 corrigés.
+</div>
+
+<h2>1. Nombres premiers &amp; Décomposition (Valuations $p$-adiques)</h2>
+<div class="callout-def">
+  <strong>Définition (Nombre premier) :</strong> Un entier $p \in \mathbb{N}$ est <strong>premier</strong> s'il admet <strong>exactement deux diviseurs positifs</strong> : $1$ et lui-même.<br />
+  <em>Piège classique :</em> <strong>$1$ n'est PAS premier</strong> car il n'admet qu'un seul diviseur ($1$).
+</div>
+
+<p><strong>Théorème fondamental de l'arithmétique :</strong> Tout entier $n \ge 2$ se décompose de façon unique (à l'ordre près) en produit de facteurs premiers :
+$$n = p_1^{k_1} \times p_2^{k_2} \times \dots \times p_m^{k_m} = \prod_{p \in \mathcal{P}} p^{v_p(n)}$$
+où $v_p(n) \in \mathbb{N}$ est appelée la <strong>valuation $p$-adique</strong> de $n$ (presque toutes nulles).</p>
+
+<p><strong>Exemple officiel du cours :</strong> $882 = 2^1 \times 3^2 \times 7^2 \implies v_2(882) = 1$, $v_3(882) = 2$, $v_5(882) = 0$, $v_7(882) = 2$, et $v_p(882) = 0$ pour tout $p \ge 11$.</p>
+
+<h3>Exercices 1 &amp; 2 du Doc 2 (Corrigés)</h3>
+<ul>
+  <li><strong>Infinité des nombres premiers (Euclide, par l'absurde) :</strong> Supposons $\mathcal{P} = \{p_1, p_2, \dots, p_n\}$ fini. Posons $N = p_1 \times p_2 \times \dots \times p_n + 1 \ge 2$. Comme $N \ge 2$, $N$ admet au moins un diviseur premier $q \in \mathcal{P}$. Or $q$ divise $p_1 p_2 \dots p_n$ et $q \mid N$, donc par combinaison linéaire $q \mid (N - p_1 \dots p_n)$, c'est-à-dire $q \mid 1$, ce qui est <strong>absurde</strong> ($q \ge 2$). Donc $\mathcal{P}$ est infini.</li>
+  <li><strong>Décompositions :</strong>
+    <ul>
+      <li>$120 = 2^3 \times 3^1 \times 5^1$</li>
+      <li>$972 = 2^2 \times 3^5$</li>
+      <li>$1500 = 2^2 \times 3^1 \times 5^3$</li>
+      <li>$6! = 720 = 2^4 \times 3^2 \times 5^1$, donc $(6!)^2 = 2^8 \times 3^4 \times 5^2$</li>
+      <li>$9! = 2^7 \times 3^4 \times 5^1 \times 7^1$, donc $(9!)^3 = 2^{21} \times 3^{12} \times 5^3 \times 7^3$</li>
+    </ul>
+  </li>
+  <li><strong>Formule du nombre de diviseurs positifs :</strong> Si $n = p_1^{k_1} \times \dots \times p_m^{k_m}$, chaque diviseur choisit un exposant entre $0$ et $k_i$ (soit $k_i + 1$ choix), d'où :
+  $$d(n) = (k_1 + 1)(k_2 + 1) \cdots (k_m + 1)$$
+  Pour $120 = 2^3 \times 3^1 \times 5^1$ : $d(120) = (3+1)(1+1)(1+1) = \mathbf{16}$ diviseurs positifs.</li>
+</ul>
+
+<h2>2. PGCD par décomposition en facteurs premiers</h2>
+<div class="callout-def">
+  <strong>Définition &amp; Formule par valuations :</strong> Le $\text{PGCD}(n, m)$ est le plus grand entier positif divisant simultanément $n$ et $m$. Avec les valuations $p$-adiques :
+  $$\text{PGCD}(n, m) = \prod_{p \in \mathcal{P}} p^{\min(v_p(n),\, v_p(m))}$$
+</div>
+
+<p><strong>Exemple officiel ($540$ et $6174$) :</strong> $540 = 2^2 \times 3^3 \times 5^1$ et $6174 = 2^1 \times 3^2 \times 7^3$. En prenant l'exposant minimal pour chaque premier : $\text{PGCD}(540, 6174) = 2^{\min(2,1)} \times 3^{\min(3,2)} \times 5^0 \times 7^0 = 2 \times 9 = \mathbf{18}$.</p>
+
+<h3>Exercice 3 du Doc 2 (Corrigé)</h3>
+<ol>
+  <li>$\text{PGCD}(12,20)=4$, $\text{PGCD}(72,60)=12$, $\text{PGCD}(54,45)=9$.</li>
+  <li><strong>Impossible d'avoir $m+n=101$ et $\text{PGCD}(m,n)=3$ :</strong> Si $3 \mid m$ et $3 \mid n$, alors $3 \mid (m+n) = 101$. Or $1+0+1=2$ n'est pas multiple de $3$ — contradiction !</li>
+  <li><strong>$\text{PGCD}(a,b)=4$ et $ab=192$ ($a < b$) :</strong> On écrit $a = 4a'$, $b = 4b'$ avec $\text{PGCD}(a', b') = 1$ et $a' < b'$. Alors $16 a' b' = 192 \implies a' b' = 12$. Les couples premiers entre eux avec $a' < b'$ sont $(1, 12)$ et $(3, 4)$ (pas $(2,6)$ car $\text{PGCD}(2,6)=2$). Solutions : <strong>$(4, 48)$ et $(12, 16)$</strong>.</li>
+  <li><strong>$\text{PGCD}(a,b)=9$ et $a+b=72$ ($a < b$) :</strong> $a = 9a'$, $b = 9b'$ avec $a' + b' = 8$, $\text{PGCD}(a', b')=1$, $a'<b'$. Couples : $(1, 7)$ et $(3, 5)$ (pas $(2,6)$ ni $(4,4)$). Solutions : <strong>$(9, 63)$ et $(27, 45)$</strong>.</li>
+</ol>
+
+<h2>3. Algorithme d'Euclide &amp; Démonstration Officielle (Ex. 4)</h2>
+<div class="callout-exam">
+  <strong>Démonstration à savoir refaire au partiel (Exercice 4) :</strong><br />
+  Soient $n \ge m > 0$ et $n = mq + r$ la division euclidienne de $n$ par $m$. Posons $d = \text{PGCD}(n, m)$ et $d' = \text{PGCD}(m, r)$.
+  <ul>
+    <li>$d \mid n$ et $d \mid m \implies d \mid (n - mq) = r$. Comme $d$ divise $m$ et $r$, $d \mid \text{PGCD}(m, r) = d'$.</li>
+    <li>Réciproquement, $d' \mid m$ et $d' \mid r \implies d' \mid (mq + r) = n$. Comme $d'$ divise $n$ et $m$, $d' \mid \text{PGCD}(n, m) = d$.</li>
+    <li>Puisque $d > 0$, $d' > 0$, $d \mid d'$ et $d' \mid d$, on conclut $d = d'$, soit :
+    $$\text{PGCD}(n, m) = \text{PGCD}(m, r)$$</li>
+  </ul>
+  <strong>Règle pratique :</strong> On itère la division euclidienne en remplaçant $(n, m)$ par $(m, r)$ jusqu'à obtenir un reste nul. Le PGCD est le <strong>dernier reste non nul</strong>.
+</div>
+
+<h3>Exemples officiels en présentation tabulaire</h3>
+<p><strong>Exemple 1 : $\text{PGCD}(6174, 540)$</strong> → $6174 = 540 \times 11 + 234$ ; $540 = 234 \times 2 + 72$ ; $234 = 72 \times 3 + 18$ ; $72 = 18 \times 4 + 0 \implies \mathbf{18}$.</p>
+<p><strong>Exemple 2 : $\text{PGCD}(9900, 594)$</strong></p>
+<table>
+  <thead><tr><th>Dividende</th><th>Diviseur</th><th>Reste</th></tr></thead>
+  <tbody>
+    <tr><td>$9900$</td><td>$594$</td><td>$396$</td></tr>
+    <tr><td>$594$</td><td>$396$</td><td><strong>$198$</strong></td></tr>
+    <tr><td>$396$</td><td>$198$</td><td>$0$</td></tr>
+  </tbody>
+</table>
+<p><strong>Exercice 5 :</strong> $\text{PGCD}(720, 48) = \mathbf{48}$ ($720 = 48 \times 15 + 0$) ; $\text{PGCD}(241, 42) = \mathbf{1}$ ($241 = 42 \times 5 + 31$, $42 = 31 \times 1 + 11$, $31 = 11 \times 2 + 9$, $11 = 9 \times 1 + 2$, $9 = 2 \times 4 + 1$, $2 = 1 \times 2 + 0$ — ils sont premiers entre eux).</p>
+
+<h3>Exercice 6 — Fonction Python <code>euclide(n, m)</code></h3>
+<pre><code class="language-python">def euclide(n: int, m: int) -&gt; int:
+    n, m = abs(n), abs(m)
+    while m != 0:
+        n, m = m, n % m
+    return n
+</code></pre>
+
+<h2>4. Complexité comparée : Euclide vs Factorisation (GNFS)</h2>
+<div class="callout-info">
+  Exprimées en fonction du nombre de bits $b$ nécessaires pour coder $m$ et $n$ :
+  <ul>
+    <li><strong>Algorithme d'Euclide :</strong> complexité <strong>polynomiale</strong> majorée par $O(b^3)$ — très efficace même sur des entiers de 2048 bits.</li>
+    <li><strong>Décomposition en facteurs premiers (algorithme GNFS) :</strong> complexité <strong>supra-polynomiale</strong> en $O\!\left(\exp\!\left((64/9)^{1/3}(b\ln 2)^{1/3}(\ln(b\ln 2))^{2/3}\right)\right)$ — croît plus vite que tout polynôme, ce qui rend le calcul du PGCD par décomposition inutilisable sur de très grands entiers (et fonde la sécurité de RSA).</li>
+  </ul>
+</div>
+
+  </main>
+</body>
+</html>

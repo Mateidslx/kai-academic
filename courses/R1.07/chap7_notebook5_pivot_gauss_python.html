@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- ELEARN_2026_SYNC -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notebook 5 (eLearn) — Pivot de Gauss & Algorithme de Remontée en Python — R1.07 (Outils Mathématiques Fondamentaux)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
+  <style>
+    body { font-family: 'Lexend', system-ui, sans-serif; background: #faf8f4; color: #16181d; line-height: 1.75; max-width: 78ch; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.85rem; border-bottom: 1px solid rgba(22,24,29,.12); padding-bottom: .5rem; }
+    h2 { font-size: 1.32rem; margin-top: 2rem; border-bottom: 1px solid rgba(22,24,29,.08); padding-bottom: .3rem; }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; }
+    .callout-def { background: rgba(31,122,83,.09); border-left: 3px solid #1f7a53; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    .callout-exam { background: rgba(161,98,7,.10); border-left: 3px solid #a16207; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    .callout-danger { background: rgba(184,80,66,.10); border-left: 3px solid #b85042; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    .callout-info { background: rgba(36,106,104,.09); border-left: 3px solid #246a68; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    pre { background: #15161a; color: #ece9e1; padding: 1rem 1.2rem; border-radius: 8px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; }
+    th, td { border: 1px solid rgba(22,24,29,.14); padding: .55rem .8rem; text-align: left; }
+    th { background: #f2efe9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Notebook 5 (eLearn) — Pivot de Gauss & Algorithme de Remontée en Python</h1>
+    <p>Basé sur Notebook5 - Gauss.ipynb : représentation matricielle en listes de listes, triangularisation pivotgauss(m, v) et résolution remontee(t, v).</p>
+    
+<div class="callout-info">
+  <strong>Source officielle eLearn (R1.07 — Section Python Notebooks) :</strong> <em>Notebook5 - Gauss.ipynb</em> — Implémentation complète du Pivot de Gauss (<code>pivotgauss(m, v)</code>) et de l'algorithme de remontée (<code>remontee(t, v)</code>).
+</div>
+
+<h2>1. Modélisation d'un système linéaire en Python</h2>
+<p>Le système du Notebook 5 :</p>
+$$\begin{cases} 2x + 5y + 3z = 104 \\ x + 3y + 2z = 64 \\ 3x + 2y + 2z = 55 \end{cases}$$
+<p>est représenté par la matrice <code>m = [[2, 5, 3], [1, 3, 2], [3, 2, 2]]</code> et le vecteur second membre <code>v = [104, 64, 55]</code>.</p>
+<p>Après triangularisation par le Pivot de Gauss (en permutant $L_1 \leftrightarrow L_2$ pour un pivot simple $1$, puis $L_2 \leftarrow L_2 - 2L_1$, $L_3 \leftarrow L_3 - 3L_1$, etc.), on obtient :</p>
+$$\begin{pmatrix} 1 & 3 & 2 \\ 0 & -1 & -1 \\ 0 & 0 & 3 \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 64 \\ -24 \\ 31 \end{pmatrix}$$
+
+<h2>2. Fonction <code>pivotgauss(m, v)</code></h2>
+<pre><code class="language-python">def pivotgauss(m: list[list[float]], v: list[float]):
+    n = len(m)
+    T = [row[:] for row in m]
+    V = v[:]
+    for k in range(n - 1):
+        # Choix du pivot non nul (pivot partiel pour stabilité numérique)
+        pivot_row = max(range(k, n), key=lambda i: abs(T[i][k]))
+        if abs(T[pivot_row][k]) &lt; 1e-12:
+            raise ValueError("Système singulier : pivot nul")
+        if pivot_row != k:
+            T[k], T[pivot_row] = T[pivot_row], T[k]
+            V[k], V[pivot_row] = V[pivot_row], V[k]
+        # Élimination sous le pivot
+        for i in range(k + 1, n):
+            coef = T[i][k] / T[k][k]
+            for j in range(k, n):
+                T[i][j] -= coef * T[k][j]
+            V[i] -= coef * V[k]
+    return T, V
+</code></pre>
+
+<h2>3. Algorithme de remontée <code>remontee(t, v)</code></h2>
+<p>Pour un système triangulaire supérieur $TX = V$, on calcule les inconnues du bas vers le haut ($i = n-1, n-2, \dots, 0$) :
+$$x_i = \frac{1}{T_{i,i}} \left( V_i - \sum_{j=i+1}^{n-1} T_{i,j} \, x_j \right)$$</p>
+
+<pre><code class="language-python">def remontee(t: list[list[float]], v: list[float]) -&gt; list[float]:
+    n = len(t)
+    x = [0.0] * n
+    for i in range(n - 1, -1, -1):
+        somme = sum(t[i][j] * x[j] for j in range(i + 1, n))
+        x[i] = (v[i] - somme) / t[i][i]
+    return x
+
+# Vérification sur l'exemple du Notebook 5 :
+# t = [[1, 3, 2], [0, -1, -1], [0, 0, 3]], v = [64, -24, 31]
+# -&gt; x = [7/3, 41/3, 31/3] ≈ [2.33, 13.67, 10.33]
+</code></pre>
+
+<div class="callout-exam">
+  <strong>Application sur le second système du Notebook 5 :</strong>
+  Pour $x+y+z-t=2,\ 2y+z+2t=-3,\ 3z-t=4,\ -2t=2$ :
+  $t = -1 \implies 3z - (-1) = 4 \implies z = 1 \implies 2y + 1 - 2 = -3 \implies y = -1 \implies x - 1 + 1 - (-1) = 2 \implies x = 1$.
+  Solution exacte : <strong>$(x, y, z, t) = (1, -1, 1, -1)$</strong>.
+</div>
+
+  </main>
+</body>
+</html>

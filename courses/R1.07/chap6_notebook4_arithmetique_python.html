@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- ELEARN_2026_SYNC -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notebook 4 (eLearn) — Arithmétique, Primalité & Complexité en Python — R1.07 (Outils Mathématiques Fondamentaux)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
+  <style>
+    body { font-family: 'Lexend', system-ui, sans-serif; background: #faf8f4; color: #16181d; line-height: 1.75; max-width: 78ch; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.85rem; border-bottom: 1px solid rgba(22,24,29,.12); padding-bottom: .5rem; }
+    h2 { font-size: 1.32rem; margin-top: 2rem; border-bottom: 1px solid rgba(22,24,29,.08); padding-bottom: .3rem; }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; }
+    .callout-def { background: rgba(31,122,83,.09); border-left: 3px solid #1f7a53; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    .callout-exam { background: rgba(161,98,7,.10); border-left: 3px solid #a16207; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    .callout-danger { background: rgba(184,80,66,.10); border-left: 3px solid #b85042; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    .callout-info { background: rgba(36,106,104,.09); border-left: 3px solid #246a68; padding: 1rem 1.2rem; border-radius: 8px; margin: 1.2rem 0; }
+    pre { background: #15161a; color: #ece9e1; padding: 1rem 1.2rem; border-radius: 8px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; }
+    th, td { border: 1px solid rgba(22,24,29,.14); padding: .55rem .8rem; text-align: left; }
+    th { background: #f2efe9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Notebook 4 (eLearn) — Arithmétique, Primalité & Complexité en Python</h1>
+    <p>Basé sur Notebook4 - Arithmétique.ipynb : fonction premier(n) optimisée en √n (5 itérations pour n=47), complexité en grand O et algorithme d'Euclide en Python.</p>
+    
+<div class="callout-info">
+  <strong>Source officielle eLearn (R1.07 — Section Python Notebooks) :</strong> <em>Notebook4 - Arithmétique.ipynb</em> — Primalité, optimisation en $\sqrt{n}$ et notion de complexité en grand $O$.
+</div>
+
+<h2>1. Test naïf de primalité et optimisation en $\sqrt{n}$</h2>
+<p>Dans le Notebook 4 d'eLearn, le programme initial teste tous les diviseurs $i \in [2, n-1]$ (soit $n - 2$ itérations : 43 itérations pour $n = 45$ et 45 pour $n = 47$).</p>
+
+<div class="callout-exam">
+  <strong>Optimisation clé (Exercice 1.3 — 5 itérations seulement pour $n = 47$) :</strong><br />
+  Si un entier $n$ est composé, il possède au moins un diviseur $d$ tel que $2 \le d \le \sqrt{n}$. Pour $n = 47$, $\lfloor\sqrt{47}\rfloor = 6$, donc on ne teste que $i \in \{2, 3, 4, 5, 6\}$ — exactement <strong>5 itérations</strong> ! De plus, on s'arrête dès qu'un diviseur est trouvé (<code>return False</code>).
+</div>
+
+<pre><code class="language-python">import math
+
+def premier(n: int) -&gt; bool:
+    if n &lt; 2:
+        return False
+    for i in range(2, math.isqrt(n) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+# Tests du Notebook 4 :
+assert premier(34) is False
+assert premier(37) is True
+assert premier(47) is True  # 5 itérations : i = 2, 3, 4, 5, 6
+</code></pre>
+
+<h2>2. Complexité en temps (Grand $O$)</h2>
+<ul>
+  <li><strong>Version naïve (<code>range(2, n)</code>) :</strong> $O(n)$ dans le pire des cas (quand $n$ est premier).</li>
+  <li><strong>Version optimisée (<code>range(2, isqrt(n) + 1)</code>) :</strong> $O(\sqrt{n})$ dans le pire des cas.</li>
+  <li><strong>Attention à la taille en bits $b$ :</strong> comme $n \approx 2^b$, $O(\sqrt{n}) = O(2^{b/2})$ reste <strong>exponentiel en le nombre de bits $b$</strong> — d'où le recours en cryptographie aux tests probabilistes (Fermat / Miller-Rabin, vus en R1.06).</li>
+</ul>
+
+<h2>3. Algorithme d'Euclide &amp; décomposition en Python</h2>
+<pre><code class="language-python">def pgcd_euclide(a: int, b: int) -&gt; int:
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+def facteurs_premiers(n: int) -&gt; list[int]:
+    facteurs = []
+    d = 2
+    while d * d &lt;= n:
+        while n % d == 0:
+            facteurs.append(d)
+            n //= d
+        d += 1
+    if n &gt; 1:
+        facteurs.append(n)
+    return facteurs
+</code></pre>
+
+  </main>
+</body>
+</html>
