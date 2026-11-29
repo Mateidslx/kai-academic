@@ -1,1074 +1,132 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light" class="light" style="color-scheme: light;">
+<html lang="fr" data-tint="cream">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <meta name="theme-color" content="#4A5D6E">
-    <title>MTU — Méthodologie du Travail Universitaire — KAI Academic</title>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <!-- Google Fonts: Lexend (Spécial Dyslexie), Plus Jakarta Sans, JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            color-scheme: light;
-            --accent-color: #4A5D6E;
-            --scotopic-bg: #FAF8F5;
-            --scotopic-card: #FFFFFF;
-            --scotopic-text: #0F172A;
-            --scotopic-border: #E2E8F0;
-        }
-        body {
-            font-family: 'Lexend', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            background-color: var(--scotopic-bg);
-            color: var(--scotopic-text);
-            line-height: 1.85;
-            letter-spacing: 0.03em;
-            word-spacing: 0.08em;
-            -webkit-tap-highlight-color: transparent;
-            touch-action: manipulation;
-            min-height: 100vh;
-        }
-        .glass-card {
-            background: var(--scotopic-card);
-            border: 1px solid var(--scotopic-border);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 4px 14px rgba(0, 0, 0, 0.02);
-            transition: all 180ms ease-out;
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTU — Méthodologie du Travail Universitaire · Kai Study</title>
+  <!-- KAI_STUDY_V4_UNIFIED_START -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../kai_study_shared.css?v=4" />
+  <script src="../kai_study_shared.js?v=4"></script>
+  <!-- KAI_STUDY_V4_UNIFIED_END -->
+  <style>
+    :root { --mod-accent: #4A6B82; }
+    .ks-shell { max-width: 1180px; margin: 0 auto; padding: 26px 20px 64px; }
+    .ks-banner {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 5px solid var(--mod-accent); border-radius: var(--radius);
+      padding: 24px 26px; margin-bottom: 24px;
+    }
+    .ks-banner-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 10px;
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+    }
+    .ks-mod-pill {
+      display: inline-block; padding: 3px 9px; border-radius: 5px;
+      background: var(--mod-accent); color: #faf8f5 !important; font-weight: 700;
+    }
+    .ks-banner h1 { font-size: clamp(1.35rem, 2.5vw, 1.95rem); font-weight: 800; line-height: 1.2; margin: 0 0 8px; }
+    .ks-prof { font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 12px; font-weight: 500; }
+    .ks-desc { font-size: 0.92rem; color: var(--ink); line-height: 1.65; margin: 0 0 18px; max-width: 82ch; }
+    .ks-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ks-btn-primary, .ks-btn-sec {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 5px; font-size: 0.82rem; font-weight: 700; text-decoration: none;
+    }
+    .ks-btn-primary { background: var(--mod-accent); color: #faf8f5 !important; border: 1px solid var(--mod-accent); }
+    .ks-btn-sec { background: var(--surface-alt); color: var(--ink) !important; border: 1px solid var(--border-strong); }
+    .ks-btn-sec:hover { background: var(--surface-hover); }
+    .ks-sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 0 0 14px; font-size: 1rem; font-weight: 700;
+    }
+    .ks-chap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .ks-chap-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 3px solid var(--mod-accent); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .ks-chap-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted);
+    }
+    .ks-chap-num { font-weight: 700; color: var(--mod-accent); }
+    .ks-chap-card h3 { font-size: 0.98rem; font-weight: 700; line-height: 1.35; margin: 0; }
+    .ks-chap-sum { font-size: 0.83rem; color: var(--ink-muted); line-height: 1.55; margin: 0; }
+    .ks-sec-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ks-sec-pill {
+      font-family: var(--font-mono); font-size: 0.68rem; padding: 2px 7px;
+      border-radius: 4px; background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+    .ks-chap-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); }
+  </style>
 </head>
-<body class="flex flex-col min-h-screen">
+<body>
+  <main class="ks-shell">
+    <section class="ks-banner">
+      <div class="ks-banner-meta">
+        <span class="ks-mod-pill">MTU</span>
+        <span>3 chapitres · 0 QCM · 15 supports officiels</span>
+      </div>
+      <h1>MTU — Méthodologie du Travail Universitaire</h1>
+      <p class="ks-prof">Enseignant référent : Mme Pantxika Dagorret / M. Christophe Marquesuzaà · IUT de Bayonne – Campus d'Anglet</p>
+      <p class="ks-desc">Organisation personnelle, gestion des agendas et emplois du temps (ADE / Notion / Google Calendar), prise de notes active (Cornell &amp; débruitage vocal), répétition espacée (Ebbinghaus) et intégrité académique.</p>
+      <div class="ks-actions">
+        <a class="ks-btn-primary" href="MTU/chap1_organisation_travail_pomodoro.html">Démarrer le Chapitre 1 →</a>
+        <a class="ks-btn-sec" href="../revision/MTU.html">Fiche Révision 3 niveaux</a>
+        <a class="ks-btn-sec" href="../index.html#quiz">QCM &amp; Flashcards SM-2</a>
+        <a class="ks-btn-sec" href="../index.html">Retour au Cahier d'étude</a>
+      </div>
+    </section>
 
-    
-    <!-- En-tête Allégé & Épuré (Zéro Footer Parasite) -->
-    <div class="border-b border-slate-200 bg-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <a href="../index.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-slate-900 transition">
-                    <i data-lucide="home" class="w-4 h-4"></i>
-                    <span>Hub</span>
-                </a>
-                <span class="text-slate-300">/</span>
-                <a href="index.html" class="text-xs font-bold text-slate-700 hover:text-slate-900 transition font-mono">
-                    MTU
-                </a>
-                
-            </div>
-            <div class="flex items-center gap-2">
-                <a href="../revision/MTU.html" class="px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition shadow-2xs" style="background-color: #EDF1F4; color: #4A5D6E; border: 1px solid #C4D0D9;">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    <span>Fiche Révision</span>
-                </a>
-                <span class="px-2 py-0.5 rounded-lg text-xs font-mono font-bold bg-slate-100 text-slate-600 border border-slate-200">
-                    Moodle #25070
-                </span>
-            </div>
-        </div>
+    <div class="ks-sec-head">
+      <span>Programme &amp; Chapitres (3)</span>
     </div>
+    <section class="ks-chap-grid">
+      
+        <article class="ks-chap-card">
+          <div class="ks-chap-top">
+            <span class="ks-chap-num">CHAPITRE 01 · Chapitre</span>
+            <span class="ks-chap-meta">3426 mots · ~16 min</span>
+          </div>
+          <h3>Organisation du Temps, Gestion de l&#x27;Attention &amp; Méthode Pomodoro</h3>
+          <p class="ks-chap-sum">Enseignant Référent : Mme Pantxika Dagorret / M. Christophe Marquesuzaà — IUT de Bayonne et du Pays Basque (Campus d&#x27;Anglet)</p>
+          <div class="ks-sec-row"><span class="ks-sec-pill">1. Chronobiologie &amp; Rythmes Circadiens de l&#x27;Étudiant en Informatique</span><span class="ks-sec-pill">2. La Matrice d&#x27;Eisenhower Appliquée aux Études Supérieures</span><span class="ks-sec-pill">3. La Méthode Pomodoro Haute Intensité</span><span class="ks-sec-pill">Comprendre ce Chapitre en Partant de Zéro (Méthodologie Pas-à-Pas)</span></div>
+          <div class="ks-chap-foot">
+            <a class="ks-btn-primary" href="MTU/chap1_organisation_travail_pomodoro.html">Étudier ce chapitre →</a>
+          </div>
+        </article>
 
-    <!-- Bannière Officielle Matière / Chapitre -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-        <div class="glass-card rounded-2xl p-6 sm:p-7 border border-slate-200 bg-white shadow-xs" style="border-left: 6px solid #4A5D6E;">
-            <div class="flex items-start justify-between flex-wrap gap-4">
-                <div>
-                    <span class="px-2.5 py-0.5 rounded-md text-xs font-black font-mono" style="background-color: #EDF1F4; color: #4A5D6E; border: 1px solid #C4D0D9;">
-                        MTU 
-                    </span>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">MTU — Méthodologie du Travail Universitaire</h1>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1 font-semibold flex items-center gap-1.5">
-                        <i data-lucide="user-check" class="w-4 h-4 text-slate-400"></i>
-                        <span>Enseignant Référent : <strong>Mme Pantxika Dagorret / M. Christophe Marquesuzaà</strong> — IUT de Bayonne et du Pays Basque (Campus d'Anglet)</span>
-                    </p>
-                </div>
-            </div>
-            <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 text-sm text-slate-700 leading-relaxed">
-                Méthodes d'organisation personnelle du travail en BUT Informatique, gestion rigoureuse du temps (Pomodoro), neurosciences de l'apprentissage (rappel actif, boîtes de Leitner), prise de notes structurée (Cornell) et préparation sereine et méthodique des partiels universitaires.
-            </div>
-        </div>
-    </div>
-    
+        <article class="ks-chap-card">
+          <div class="ks-chap-top">
+            <span class="ks-chap-num">CHAPITRE 02 · Chapitre</span>
+            <span class="ks-chap-meta">3174 mots · ~14 min</span>
+          </div>
+          <h3>Mémorisation Active, Répétition Espacée (Leitner) &amp; Fiches Cornell</h3>
+          <p class="ks-chap-sum">Enseignant Référent : Mme Pantxika Dagorret / M. Christophe Marquesuzaà — IUT de Bayonne et du Pays Basque (Campus d&#x27;Anglet)</p>
+          <div class="ks-sec-row"><span class="ks-sec-pill">1. Les Neurosciences de l&#x27;Apprentissage &amp; la Courbe de l&#x27;Oubli</span><span class="ks-sec-pill">2. Le Principe de la Récupération en Mémoire (Active Recall)</span><span class="ks-sec-pill">3. Le Système des Boîtes de Leitner &amp; Répétition Espacée (SRS)</span><span class="ks-sec-pill">4. Les 5 Règles d&#x27;Or pour Rédiger des Flashcards Efficaces</span></div>
+          <div class="ks-chap-foot">
+            <a class="ks-btn-primary" href="MTU/chap2_memorisation_active_leitner.html">Étudier ce chapitre →</a>
+          </div>
+        </article>
 
-    <!-- Main Content Area -->
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex-1 w-full space-y-6">
-
-        <div class="flex items-center justify-between flex-wrap gap-4">
-            <h2 class="text-lg font-black text-slate-900 flex items-center gap-2">
-                <i data-lucide="book-open" class="w-5 h-5" style="color: #4A5D6E;"></i>
-                <span>Programme & Chapitres d'Apprentissage (3 chapitres)</span>
-            </h2>
-            <div class="flex items-center gap-2 flex-wrap">
-                <a href="MTU/chap1_organisation_travail_pomodoro.html" class="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-2xs flex items-center gap-2 transition hover:brightness-95" style="background-color: #4A5D6E;">
-                    <i data-lucide="play" class="w-4 h-4"></i>
-                    <span>Démarrer le Chapitre 1</span>
-                </a>
-                
-                <a href="../revision/MTU.html" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 shadow-2xs transition">
-                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
-                    <span>Fiche Révision (3 niveaux)</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- Grille des Chapitres -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            
-        <div class="glass-card rounded-2xl p-5 border border-slate-200 hover:border-slate-300 flex flex-col justify-between shadow-2xs group bg-white" style="border-left: 4px solid #4A5D6E;">
-            <div>
-                <div class="flex items-center justify-between text-xs">
-                    <span class="px-2.5 py-0.5 rounded-full font-mono font-bold" style="background-color: #EDF1F4; color: #4A5D6E; border: 1px solid #C4D0D9;">
-                        CHAPITRE 1
-                    </span>
-                    <span class="text-slate-400 font-mono text-[11px] font-semibold">30 min</span>
-                </div>
-                <h3 class="font-bold text-slate-900 text-sm sm:text-base mt-2.5 group-hover:text-slate-950 transition">
-                    Organisation du Temps, Gestion de l'Attention & Méthode Pomodoro
-                </h3>
-                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                    Vaincre la procrastination, planification hebdomadaire équilibrée entre CM/TD/TP et sessions d'étude en blocs Pomodoro de 25 minutes.
-                </p>
-                <div class="flex flex-wrap gap-1.5 mt-3">
-                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">MTU</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Organisation</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Pomodoro</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Gestion du temps</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Attention</span>
-                </div>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                <a href="MTU/chap1_organisation_travail_pomodoro.html" class="min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-semibold text-white shadow-2xs flex items-center gap-1.5 hover:brightness-95 transition" style="background-color: #4A5D6E;">
-                    <span>Étudier ce chapitre</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </a>
-            </div>
-        </div>
-        
-        <div class="glass-card rounded-2xl p-5 border border-slate-200 hover:border-slate-300 flex flex-col justify-between shadow-2xs group bg-white" style="border-left: 4px solid #4A5D6E;">
-            <div>
-                <div class="flex items-center justify-between text-xs">
-                    <span class="px-2.5 py-0.5 rounded-full font-mono font-bold" style="background-color: #EDF1F4; color: #4A5D6E; border: 1px solid #C4D0D9;">
-                        CHAPITRE 2
-                    </span>
-                    <span class="text-slate-400 font-mono text-[11px] font-semibold">30 min</span>
-                </div>
-                <h3 class="font-bold text-slate-900 text-sm sm:text-base mt-2.5 group-hover:text-slate-950 transition">
-                    Mémorisation Active, Répétition Espacée (Leitner) & Fiches Cornell
-                </h3>
-                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                    La courbe de l'oubli d'Ebbinghaus, système de flashcards de Leitner, rappel actif (active recall) et fiches de révision universitaires.
-                </p>
-                <div class="flex flex-wrap gap-1.5 mt-3">
-                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">MTU</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Mémorisation</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Répétition espacée</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Leitner</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Active Recall</span>
-                </div>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                <a href="MTU/chap2_memorisation_active_leitner.html" class="min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-semibold text-white shadow-2xs flex items-center gap-1.5 hover:brightness-95 transition" style="background-color: #4A5D6E;">
-                    <span>Étudier ce chapitre</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </a>
-            </div>
-        </div>
-        
-        <div class="glass-card rounded-2xl p-5 border border-slate-200 hover:border-slate-300 flex flex-col justify-between shadow-2xs group bg-white" style="border-left: 4px solid #4A5D6E;">
-            <div>
-                <div class="flex items-center justify-between text-xs">
-                    <span class="px-2.5 py-0.5 rounded-full font-mono font-bold" style="background-color: #EDF1F4; color: #4A5D6E; border: 1px solid #C4D0D9;">
-                        CHAPITRE 3
-                    </span>
-                    <span class="text-slate-400 font-mono text-[11px] font-semibold">30 min</span>
-                </div>
-                <h3 class="font-bold text-slate-900 text-sm sm:text-base mt-2.5 group-hover:text-slate-950 transition">
-                    Prise de Notes Structurée (Méthode Cornell) & Stratégie d'Examen
-                </h3>
-                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                    Découpage de la page Cornell (mots-clés, notes, synthèse), gestion du stress d'examen et rétro-planning de révision des partiels.
-                </p>
-                <div class="flex flex-wrap gap-1.5 mt-3">
-                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Cornell</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Prise de notes</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Examens</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Partiels</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">Méthodologie</span>
-                </div>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                <a href="MTU/chap3_prise_notes_cornell_partiels.html" class="min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-semibold text-white shadow-2xs flex items-center gap-1.5 hover:brightness-95 transition" style="background-color: #4A5D6E;">
-                    <span>Étudier ce chapitre</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </a>
-            </div>
-        </div>
-        
-        </div>
-
-        
-        <div class="glass-card rounded-2xl p-6 border border-slate-200 bg-white shadow-xs">
-            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
-                <h2 class="text-base font-black text-slate-900 flex items-center gap-2">
-                    <i data-lucide="folder-down" class="w-5 h-5 text-blue-600"></i>
-                    <span>Documents & Supports Enseignants (46 fichiers vérifiés)</span>
-                </h2>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-mono">
-                    Supports Officiels Moodle & IUT
-                </span>
-            </div>
-            
-                <div class="mt-4 pt-3 border-t border-slate-100 first:mt-0 first:pt-0 first:border-0">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full" style="background-color: #4A5D6E;"></span>
-                        <span>Cours & Diaporamas</span>
-                        <span class="text-[10px] font-mono text-slate-400 font-normal">(3 documents)</span>
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        
-                <a href="../supports/MTU/DiaporamaAccueilDevenirEtudiant2026.pptx" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="presentation" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="DiaporamaAccueilDevenirEtudiant2026">DiaporamaAccueilDevenirEtudiant2026</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PPTX</span>
-                                <span>•</span>
-                                <span class="font-mono">115.6 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Diaporama_Accueil_Devenir_Etudiant2026.pptx" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="presentation" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Diaporama Accueil Devenir Etudiant2026">Diaporama Accueil Devenir Etudiant2026</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PPTX</span>
-                                <span>•</span>
-                                <span class="font-mono">115.6 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/MTU%20-%20Diaporama%20Accueil%20-%20Devenir%20%C3%89tudiant.pptx" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="presentation" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="MTU - Diaporama Accueil - Devenir Étudiant">MTU - Diaporama Accueil - Devenir Étudiant</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PPTX</span>
-                                <span>•</span>
-                                <span class="font-mono">115.6 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                    </div>
-                </div>
-                
-                <div class="mt-4 pt-3 border-t border-slate-100 first:mt-0 first:pt-0 first:border-0">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full" style="background-color: #4A5D6E;"></span>
-                        <span>Travaux Dirigés (TD)</span>
-                        <span class="text-[10px] font-mono text-slate-400 font-normal">(10 documents)</span>
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        
-                <a href="../supports/MTU/Activite1Testdepositionnement-reponsesetsynthese.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Activite1Testdepositionnement-reponsesetsynthese">Activite1Testdepositionnement-reponsesetsynthese</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">266.2 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Activit%C3%A9%203%20-%20groupe%20TD%20I%20-%20tableau%20partag%C3%A9%20%C3%A0%20la%20fin%20de%20la%20s%C3%A9ance%20de%20travail%20encadr%C3%A9%20Fitxategia.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Activité 3 - groupe TD I - tableau partagé à la fin de la séance de travail encadré Fitxategia">Activité 3 - groupe TD I - tableau partagé à la fin de la séance de travail encadré Fitxategia</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">155.0 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Activit%C3%A9%203%20-%20groupe%20TD%20II%20-%20tableau%20partag%C3%A9%20%C3%A0%20la%20fin%20de%20la%20s%C3%A9ance%20de%20travail%20encadr%C3%A9%20Fitxategia.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Activité 3 - groupe TD II - tableau partagé à la fin de la séance de travail encadré Fitxategia">Activité 3 - groupe TD II - tableau partagé à la fin de la séance de travail encadré Fitxategia</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">155.2 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Activit%C3%A9%203%20-%20groupe%20TD%20III%20-%20tableau%20partag%C3%A9%20%C3%A0%20la%20fin%20de%20la%20s%C3%A9ance%20de%20travail%20encadr%C3%A9%20Fitxategia.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Activité 3 - groupe TD III - tableau partagé à la fin de la séance de travail encadré Fitxategia">Activité 3 - groupe TD III - tableau partagé à la fin de la séance de travail encadré Fitxategia</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">155.1 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/synthese_tableau_partage_groupe_TD_I.png" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="image" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="synthese tableau partage groupe TD I">synthese tableau partage groupe TD I</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PNG</span>
-                                <span>•</span>
-                                <span class="font-mono">60.0 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/synthese_tableau_partage_groupe_TD_II.png" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="image" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="synthese tableau partage groupe TD II">synthese tableau partage groupe TD II</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PNG</span>
-                                <span>•</span>
-                                <span class="font-mono">40.8 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/synthese_tableau_partage_groupe_TD_III.png" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="image" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="synthese tableau partage groupe TD III">synthese tableau partage groupe TD III</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PNG</span>
-                                <span>•</span>
-                                <span class="font-mono">50.4 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/synthesetableaupartagegroupeTDI.png" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="image" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="synthesetableaupartagegroupeTDI">synthesetableaupartagegroupeTDI</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PNG</span>
-                                <span>•</span>
-                                <span class="font-mono">60.0 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/synthesetableaupartagegroupeTDII.png" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="image" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="synthesetableaupartagegroupeTDII">synthesetableaupartagegroupeTDII</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PNG</span>
-                                <span>•</span>
-                                <span class="font-mono">40.8 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/synthesetableaupartagegroupeTDIII.png" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="image" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="synthesetableaupartagegroupeTDIII">synthesetableaupartagegroupeTDIII</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PNG</span>
-                                <span>•</span>
-                                <span class="font-mono">50.4 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                    </div>
-                </div>
-                
-                <div class="mt-4 pt-3 border-t border-slate-100 first:mt-0 first:pt-0 first:border-0">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full" style="background-color: #4A5D6E;"></span>
-                        <span>Travaux Pratiques (TP)</span>
-                        <span class="text-[10px] font-mono text-slate-400 font-normal">(2 documents)</span>
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        
-                <a href="../supports/MTU/MTU%20-%20Guide%20Pratique%20-%20Authentification%20OTP%20Bureaux%20Virtuels.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="MTU - Guide Pratique - Authentification OTP Bureaux Virtuels">MTU - Guide Pratique - Authentification OTP Bureaux Virtuels</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">342.1 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Notice-OTP-Bureaux-virtuels-IUT.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Notice-OTP-Bureaux-virtuels-IUT">Notice-OTP-Bureaux-virtuels-IUT</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">342.1 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                    </div>
-                </div>
-                
-                <div class="mt-4 pt-3 border-t border-slate-100 first:mt-0 first:pt-0 first:border-0">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full" style="background-color: #4A5D6E;"></span>
-                        <span>Évaluations, Annales & Corrigés</span>
-                        <span class="text-[10px] font-mono text-slate-400 font-normal">(10 documents)</span>
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        
-                <a href="../supports/MTU/Activite_1_Test_de_positionnement_-_reponses_et_synthese.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Activite 1 Test de positionnement - reponses et synthese">Activite 1 Test de positionnement - reponses et synthese</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">266.2 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Activit%C3%A9%201%20Test%20de%20positionnement%20-%20reponses%20et%20synthese.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Activité 1 Test de positionnement - reponses et synthese">Activité 1 Test de positionnement - reponses et synthese</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">266.2 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/DEVOIR_Activit%C3%A9%203%20-%20Travail%20%C3%A0%20rendre%20au%20plus%20tard%20le%2018_09_2026%20%C3%A0%2023h59%20-%20Document%20partag%C3%A9%20Devoir.md" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="DEVOIR Activité 3 - Travail à rendre au plus tard le 18 09 2026 à 23h59 - Document partagé Devoir">DEVOIR Activité 3 - Travail à rendre au plus tard le 18 09 2026 à 23h59 - Document partagé Devoir</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">MD</span>
-                                <span>•</span>
-                                <span class="font-mono">0.7 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/DEVOIR_Activit%C3%A9%203%20-%20Travail%20%C3%A0%20rendre%20au%20plus%20tard%20le%2025_09_2026%20%C3%A0%2023h59%20-%20Document%20partag%C3%A9%20Devoir.md" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="DEVOIR Activité 3 - Travail à rendre au plus tard le 25 09 2026 à 23h59 - Document partagé Devoir">DEVOIR Activité 3 - Travail à rendre au plus tard le 25 09 2026 à 23h59 - Document partagé Devoir</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">MD</span>
-                                <span>•</span>
-                                <span class="font-mono">0.6 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/DEVOIR_Travail%20%C3%A0%20rendre%20-%20Partie%203%20_%20Synth%C3%A8se%20organisation%20personnelle%20-%20version%20finale%20Assignment.md" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="DEVOIR Travail à rendre - Partie 3   Synthèse organisation personnelle - version finale Assignment">DEVOIR Travail à rendre - Partie 3   Synthèse organisation personnelle - version finale Assignment</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">MD</span>
-                                <span>•</span>
-                                <span class="font-mono">0.6 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/DEVOIR_Travail%20%C3%A0%20rendre%20-%20Partie%203%20_%20Synth%C3%A8se%20organisation%20personnelle%20-%20version%20finale%20Devoir.md" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="DEVOIR Travail à rendre - Partie 3   Synthèse organisation personnelle - version finale Devoir">DEVOIR Travail à rendre - Partie 3   Synthèse organisation personnelle - version finale Devoir</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">MD</span>
-                                <span>•</span>
-                                <span class="font-mono">0.7 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/DEVOIR_Travail%20%C3%A0%20rendre%20-%20Partie%203%20_%20Synth%C3%A8se%20organisation%20personnelle%20-%20version%20finale%20Zeregina.md" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="DEVOIR Travail à rendre - Partie 3   Synthèse organisation personnelle - version finale Zeregina">DEVOIR Travail à rendre - Partie 3   Synthèse organisation personnelle - version finale Zeregina</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">MD</span>
-                                <span>•</span>
-                                <span class="font-mono">0.4 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/MTU%20-%20Activit%C3%83%C2%A9%201%20Test%20de%20positionnement%20-%20R%C3%A9ponses%20et%20Synth%C3%A8se.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="MTU - ActivitÃ© 1 Test de positionnement - Réponses et Synthèse">MTU - ActivitÃ© 1 Test de positionnement - Réponses et Synthèse</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">266.2 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/MTU%20-%20Activit%C3%A9%201%20-%20Test%20de%20Positionnement%20%28R%C3%A9ponses%20et%20Synth%C3%A8se%29.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="MTU - Activité 1 - Test de Positionnement (Réponses et Synthèse)">MTU - Activité 1 - Test de Positionnement (Réponses et Synthèse)</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">266.2 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Synth%C3%A8se%20des%20r%C3%A9ponses%20Fitxategia.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Synthèse des réponses Fitxategia">Synthèse des réponses Fitxategia</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">154.8 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                    </div>
-                </div>
-                
-                <div class="mt-4 pt-3 border-t border-slate-100 first:mt-0 first:pt-0 first:border-0">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full" style="background-color: #4A5D6E;"></span>
-                        <span>Codes Sources, Notebooks & Scripts</span>
-                        <span class="text-[10px] font-mono text-slate-400 font-normal">(1 document)</span>
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        
-                <a href="../supports/MTU/Script%20de%20cr%C3%A9ation%20des%20dossiers%20%28ressources%20semestre%201%29%20Archivo.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Script de création des dossiers (ressources semestre 1) Archivo">Script de création des dossiers (ressources semestre 1) Archivo</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">3.7 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                    </div>
-                </div>
-                
-                <div class="mt-4 pt-3 border-t border-slate-100 first:mt-0 first:pt-0 first:border-0">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full" style="background-color: #4A5D6E;"></span>
-                        <span>Supports & Ressources Officielles</span>
-                        <span class="text-[10px] font-mono text-slate-400 font-normal">(20 documents)</span>
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        
-                <a href="../supports/MTU/Consignes%20Activit%C3%A9%203%20v2026.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Consignes Activité 3 v2026">Consignes Activité 3 v2026</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">3.91 Mo</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Consignes%20pour%20l%27activit%C3%A9%203%20Campus%20Expedition%20Archivo.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Consignes pour l'activité 3 Campus Expedition Archivo">Consignes pour l'activité 3 Campus Expedition Archivo</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">160.4 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/ConsignesActivite3v2026.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="ConsignesActivite3v2026">ConsignesActivite3v2026</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">3.91 Mo</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Consignes_Activite_3_v2026.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Consignes Activite 3 v2026">Consignes Activite 3 v2026</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">3.91 Mo</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/MTU%20-%20Activit%C3%A9%203%20-%20Consignes%20Officielles.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="MTU - Activité 3 - Consignes Officielles">MTU - Activité 3 - Consignes Officielles</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">3.91 Mo</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/MTU%20-%20Consignes%20Activit%C3%A9%203%20v.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="MTU - Consignes Activité 3 v">MTU - Consignes Activité 3 v</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">3.91 Mo</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/MTU%20-%20Recommandations%20M%C3%A9thodologiques%20pour%20%C3%89viter%20les%20Erreurs.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="MTU - Recommandations Méthodologiques pour Éviter les Erreurs">MTU - Recommandations Méthodologiques pour Éviter les Erreurs</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">119.1 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/MTU%20-%20Sc%C3%A9nario%20P%C3%A9dagogique%20-%20Savoir%20S%27Organiser.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="MTU - Scénario Pédagogique - Savoir S'Organiser">MTU - Scénario Pédagogique - Savoir S'Organiser</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">170.3 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/MTU%20-%20Sc%C3%A9nario%20p%C3%A9dagogique%20S%20Organiser.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="MTU - Scénario pédagogique S Organiser">MTU - Scénario pédagogique S Organiser</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">170.3 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/MTU%20-%20recommandations%20pour%20%C3%A9viter%20des%20erreurs%20fr%C3%A9quentes.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="MTU - recommandations pour éviter des erreurs fréquentes">MTU - recommandations pour éviter des erreurs fréquentes</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">119.1 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Pr%C3%A9sentation%20des%20activit%C3%A9s%20_%20Devenir%20%C3%A9tudiant%28e%29%20Archivo.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Présentation des activités   Devenir étudiant(e) Archivo">Présentation des activités   Devenir étudiant(e) Archivo</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">160.4 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/README.md" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="README">README</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">MD</span>
-                                <span>•</span>
-                                <span class="font-mono">0.2 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Scenario_pedagogique_S_Organiser.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Scenario pedagogique S Organiser">Scenario pedagogique S Organiser</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">170.3 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/ScenariopedagogiqueSOrganiser.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="ScenariopedagogiqueSOrganiser">ScenariopedagogiqueSOrganiser</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">170.3 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Sc%C3%A9nario%20p%C3%A9dagogique.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Scénario pédagogique">Scénario pédagogique</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">155.0 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/Sc%C3%A9nario_p%C3%A9dagogique_S_Organiser.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="Scénario pédagogique S Organiser">Scénario pédagogique S Organiser</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">170.3 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/erreurs%20fr%C3%A9quentes%20et%20recommandations%20pour%20les%20%C3%A9viter%20Fitxategia.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="erreurs fréquentes et recommandations pour les éviter Fitxategia">erreurs fréquentes et recommandations pour les éviter Fitxategia</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">155.0 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/recommandations_pour_eviter_des_erreurs_frequentes.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="recommandations pour eviter des erreurs frequentes">recommandations pour eviter des erreurs frequentes</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">119.1 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/recommandations_pour_%C3%A9viter_des_erreurs_fr%C3%A9quentes.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="recommandations pour éviter des erreurs fréquentes">recommandations pour éviter des erreurs fréquentes</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">119.1 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                <a href="../supports/MTU/recommandationspoureviterdeserreursfrequentes.pdf" target="_blank" download class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs flex items-center justify-between gap-3 transition group">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition" title="recommandationspoureviterdeserreursfrequentes">recommandationspoureviterdeserreursfrequentes</h4>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                <span class="font-mono font-semibold">PDF</span>
-                                <span>•</span>
-                                <span class="font-mono">119.1 Ko</span>
-                            </div>
-                        </div>
-                    </div>
-                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition"></i>
-                </a>
-                
-                    </div>
-                </div>
-                
-        </div>
-        
-
-    </main>
-
-    <script>
-        lucide.createIcons();
-    </script>
+        <article class="ks-chap-card">
+          <div class="ks-chap-top">
+            <span class="ks-chap-num">CHAPITRE 03 · Chapitre</span>
+            <span class="ks-chap-meta">3600 mots · ~16 min</span>
+          </div>
+          <h3>Prise de Notes Structurée (Méthode Cornell) &amp; Stratégie d&#x27;Examen</h3>
+          <p class="ks-chap-sum">Enseignant Référent : Mme Pantxika Dagorret / M. Christophe Marquesuzaà — IUT de Bayonne et du Pays Basque (Campus d&#x27;Anglet)</p>
+          <div class="ks-sec-row"><span class="ks-sec-pill">1. La Méthode de Prise de Notes de Cornell</span><span class="ks-sec-pill">2. Stratégie Tactique de Révision des Partiels à J-30</span><span class="ks-sec-pill">3. Gestion du Temps et du Stress Pendant l&#x27;Épreuve</span><span class="ks-sec-pill">Comprendre ce Chapitre en Partant de Zéro (Méthodologie Pas-à-Pas)</span></div>
+          <div class="ks-chap-foot">
+            <a class="ks-btn-primary" href="MTU/chap3_prise_notes_cornell_partiels.html">Étudier ce chapitre →</a>
+          </div>
+        </article>
+    </section>
+  </main>
 </body>
 </html>
