@@ -939,7 +939,7 @@
 
                 const optionsHtml = q.options.map((opt, oIdx) => {
                     let btnStyle = "border-slate-200 bg-slate-50/70 hover:bg-slate-100 text-slate-800";
-                    let iconHtml = `<span class="w-6 h-6 rounded-lg border border-slate-300 bg-white flex items-center justify-center text-xs font-mono font-bold shrink-0">${String.fromCharCode(65 + oIdx)}</span>`;
+                    let iconHtml = `<span class="w-6 h-6 rounded-lg border border-slate-300 bg-white flex items-center justify-center text-xs font-mono font-bold shrink-0">${String.fromCharCode(65 + oIdx)}$</span>`;
                     if (isAnswered) {
                         if (oIdx === q.correct) {
                             btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
@@ -953,7 +953,7 @@
                     }
                     return `<button onclick="answerQuestion(${q.id}, ${oIdx})" ${isAnswered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border ${btnStyle} transition flex items-start gap-3 text-xs sm:text-sm">
                         ${iconHtml}
-                        <span class="pt-0.5 leading-relaxed">${opt}</span>
+                        <span class="pt-0.5 leading-relaxed">${opt}$</span>
                     </button>`;
                 }).join('');
 
@@ -961,7 +961,7 @@
                     <div class="mt-4 p-4 rounded-xl border ${answered === q.correct ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950' : 'bg-amber-50/80 border-amber-200 text-slate-900'} text-xs sm:text-sm space-y-1.5">
                         <div class="font-bold flex items-center gap-2">
                             <span>${answered === q.correct ? '✅ Bonne réponse !' : '⚠️ Attention au piège — Correction détaillée :'}</span>
-                            <span class="px-2 py-0.5 rounded bg-white/80 border border-slate-200 font-mono text-[10px] text-slate-600">Source : ${q.source}</span>
+                            <span class="px-2 py-0.5 rounded bg-white/80 border border-slate-200 font-mono text-[10px] text-slate-600">Source : ${q.source}$</span>
                         </div>
                         <p class="leading-relaxed">${q.explanation}</p>
                     </div>
@@ -973,10 +973,10 @@
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-md text-[11px] font-black font-mono" style="background-color: #F5EBE4; color: #B85042; border: 1px solid #E6BFB8;">
                                 QUESTION #${q.id}
-                            </span>
-                            <span class="text-xs font-bold text-slate-500">${badgeColor}</span>
+                            $</span>
+                            <span class="text-xs font-bold text-slate-500">${badgeColor}$</span>
                         </div>
-                        <span class="text-[11px] font-mono text-slate-400">${q.source}</span>
+                        <span class="text-[11px] font-mono text-slate-400">${q.source}$</span>
                     </div>
                     <div class="text-sm sm:text-base font-bold text-slate-900 mb-4 leading-relaxed">
                         ${q.question}
@@ -1114,19 +1114,19 @@
                             const rowBg = isPgcdRow ? 'style="background-color: #F5EBE4;" class="font-bold"' : '';
                             const hideUV = trainingMode && row.step >= 2 && row.r !== 0;
                             const cellU = hideUV
-                                ? `<button onclick="this.outerHTML='<span class=\\'font-mono font-bold text-slate-900\\'>${row.u} <span class=\\'text-[10px] text-slate-500\\'>(${row.formulaU})</span></span>'" class="px-2 py-1 rounded bg-amber-100 text-amber-900 font-bold text-[11px]">👁️ Révéler u_${row.step}</button>`
-                                : `<span class="font-mono font-bold">${row.u}</span> <span class="text-[10px] text-slate-500 ml-1">${row.step >= 2 && row.r !== 0 ? `(${row.formulaU})` : ''}</span>`;
+                                ? `<button onclick="this.outerHTML='<span class=\\'font-mono font-bold text-slate-900\\'>${row.u} <span class=\\'text-[10px] text-slate-500\\'>(${row.formulaU})$</span></span>'" class="px-2 py-1 rounded bg-amber-100 text-amber-900 font-bold text-[11px]">👁️ Révéler u_${row.step}</button>`
+                                : `<span class="font-mono font-bold">${row.u}$</span> <span class="text-[10px] text-slate-500 ml-1">${row.step >= 2 && row.r !== 0 ? `(${row.formulaU})` : ''}$</span>`;
                             const cellV = hideUV
-                                ? `<button onclick="this.outerHTML='<span class=\\'font-mono font-bold text-slate-900\\'>${row.v} <span class=\\'text-[10px] text-slate-500\\'>(${row.formulaV})</span></span>'" class="px-2 py-1 rounded bg-amber-100 text-amber-900 font-bold text-[11px]">👁️ Révéler v_${row.step}</button>`
-                                : `<span class="font-mono font-bold">${row.v}</span> <span class="text-[10px] text-slate-500 ml-1">${row.step >= 2 && row.r !== 0 ? `(${row.formulaV})` : ''}</span>`;
+                                ? `<button onclick="this.outerHTML='<span class=\\'font-mono font-bold text-slate-900\\'>${row.v} <span class=\\'text-[10px] text-slate-500\\'>(${row.formulaV})$</span></span>'" class="px-2 py-1 rounded bg-amber-100 text-amber-900 font-bold text-[11px]">👁️ Révéler v_${row.step}</button>`
+                                : `<span class="font-mono font-bold">${row.v}$</span> <span class="text-[10px] text-slate-500 ml-1">${row.step >= 2 && row.r !== 0 ? `(${row.formulaV})` : ''}$</span>`;
                             const verif = row.r === 0 ? '—' : `$${a}\\times(${row.u}) + ${b}\\times(${row.v}) = ${row.r}$`;
                             return `<tr ${rowBg}>
-                                <td class="p-3 font-mono font-bold">${row.step}</td>
+                                <td class="p-3 font-mono font-bold">${row.step}$</td>
                                 <td class="p-3 font-mono">$${row.div}$</td>
-                                <td class="p-3 font-mono font-bold">${row.q}</td>
+                                <td class="p-3 font-mono font-bold">${row.q}$</td>
                                 <td class="p-3 font-mono font-bold ${isPgcdRow ? 'text-rose-800 underline' : ''}">${row.r} ${isPgcdRow ? ' (PGCD)' : ''}</td>
-                                <td class="p-3">${cellU}</td>
-                                <td class="p-3">${cellV}</td>
+                                <td class="p-3">${cellU}$</td>
+                                <td class="p-3">${cellV}$</td>
                                 <td class="p-3 font-mono text-[11px]">${hideUV ? '<em>Masqué</em>' : verif}</td>
                             </tr>`;
                         }).join('')}
