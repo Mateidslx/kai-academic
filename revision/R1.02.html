@@ -302,7 +302,796 @@
             </div>
         </div>
 
-    </main>
+    <!-- OBSIDIAN_PERSONAL_NOTES_START -->
+<section id="obsidian-personal-notes" class="mt-8 p-6 rounded-2xl border border-slate-200 bg-white shadow-xs">
+<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4"><h2 class="text-lg font-bold text-slate-900">Notes de cours personnelles — R1.02</h2><span class="text-xs font-mono text-slate-500">Synchronisé depuis Obsidian le 30/11/2026 (10 note(s))</span></div>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TD — Mardi 06-10 14h00-15h30 Salle TP 015-017 • M. VOISIN <span class="text-xs font-normal text-slate-500">(2270 mots)</span></summary><div class="mt-3"><h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  Client[Navigateur Client Firefox/Chrome] --&gt;|1. Requête HTTP GET /index.html| Serveur[Serveur Web Apache/Nginx]
+  Serveur --&gt;|2. Traitement &amp; Accès Fichiers/Scripts| DB[(Base de Données)]
+  Serveur --&gt;|3. Réponse HTTP 200 OK + Fichier HTML| Client
+  Client --&gt;|4. Requête HTTP GET /images/logo.png| Serveur
+  Serveur --&gt;|5. Réponse HTTP 200 OK + Fichier Image| Client
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">L&#x27;Architecture Client-Serveur et le Principe Stateless (Sans État)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;architecture client-serveur est le pilier central du Web. La communication repose sur un cycle strict de &#x27;Requête-Réponse&#x27; initié systématiquement par le client. Lorsque l&#x27;utilisateur saisit une adresse web, le navigateur agit comme client actif : il traduit la demande en un message textuel (la requête HTTP) et l&#x27;envoie à travers le réseau à l&#x27;adresse IP du serveur cible. Le serveur web, en attente passive sur son port d&#x27;écoute, reçoit ce message, effectue les traitements nécessaires (lecture de fichiers statiques, exécution de scripts PHP/Node.js, requêtes vers une base de données) et retourne une réponse HTTP au client.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Une caractéristique majeure de HTTP est sa nature &#x27;stateless&#x27; (sans état). Chaque transaction entre le client et le serveur est totalement indépendante et isolée. Une fois la réponse envoyée, la connexion est fermée ou réinitialisée et le serveur oublie intégralement le client. Ce fonctionnement sans mémoire présente un avantage considérable : il simplifie l&#x27;architecture matérielle et permet aux serveurs de traiter des millions de requêtes par seconde sans accumuler de surcharge mémoire pour chaque utilisateur connecté (scalabilité). Cependant, cette amnésie pose un problème majeur pour le Web moderne : comment se souvenir qu&#x27;un utilisateur est authentifié ou qu&#x27;il a ajouté un article dans son panier d&#x27;achat ? Pour résoudre ce problème, les développeurs utilisent des mécanismes de session. Le serveur génère un identifiant unique qu&#x27;il transmet au client sous forme de &#x27;cookie&#x27;. Le navigateur enregistre ce cookie et le renvoie automatiquement dans le header de chaque requête ultérieure, permettant ainsi au serveur d&#x27;associer la requête à une session utilisateur existante.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Client Web (Navigateur) : Processus logiciel actif (Firefox, Chrome) qui prend l&#x27;initiative de solliciter des ressources via le réseau.</li>
+<li>Serveur Web : Processus logiciel passif (Apache, Nginx, IIS) en écoute permanente sur un port réseau (80 pour HTTP, 443 pour HTTPS) qui traite et répond aux requêtes.</li>
+<li>Asymétrie de Communication : Modèle strict où seul le client peut initier un échange, contrairement aux réseaux Peer-to-Peer (P2P).</li>
+<li>Protocole Stateless : Caractéristique fondamentale de HTTP où le serveur n&#x27;enregistre aucune mémoire ni contexte des échanges précédents avec un même client.</li>
+<li>Mécanismes de Session : Utilisation de cookies (stockés côté client) et de sessions (côté serveur) pour simuler un état persistant (ex: maintien d&#x27;une connexion ou panier d&#x27;achat).</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Structure des Messages HTTP et Méthodes Fondamentales (GET vs POST)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Toute communication HTTP repose sur des messages textuels strictement formatés. Une requête HTTP se découpe en quatre parties successives :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. La Ligne de Requête : Elle contient la méthode HTTP (verbe définissant l&#x27;action), l&#x27;URI (chemin de la ressource recherchée) et la version du protocole (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">GET /index.html HTTP/1.1</code>).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Les En-têtes (Headers) : Des paires &#x27;Nom: Valeur&#x27; fournissant des informations de contexte. L&#x27;en-tête <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">Host</code> (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">Host: iutbayonne.univ-pau.fr</code>) est obligatoirement requis en HTTP/1.1 pour permettre le &#x27;Virtual Hosting&#x27; (héberger plusieurs sites sur une même adresse IP). L&#x27;en-tête <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">User-Agent</code> décrit le navigateur et le système d&#x27;exploitation du client.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Une Ligne Vide : Indispensable selon la norme, elle indique au serveur que la transmission des en-têtes est terminée.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Le Corps (Body) : Optionnel, il contient les données transmises.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le choix entre les méthodes GET et POST est une décision de conception capitale pour un développeur :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>GET est destinée à la lecture de ressources. Elle est dite &#x27;idempotente&#x27; car répéter la requête plusieurs fois produit le même effet sans altérer les données sur le serveur. Ses paramètres transmettent leurs valeurs directement dans l&#x27;URL (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">/recherche.php?mot=informatique</code>). Cela limite le volume de données transmissible (environ 2048 caractères) et pose un problème majeur de confidentialité.</li>
+<li>POST est destinée à la modification d&#x27;état (création d&#x27;un compte, insertion en BDD). Ses données sont encapsulées dans le corps (body) de la requête. Elle permet de transférer des volumes illimités (fichiers, images) et masque les variables dans l&#x27;URL.</li>
+</ul>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Format Textuel Brut : Un message HTTP est entièrement composé de lignes de texte brut lisibles directement sans conversion binaire.</li>
+<li>Ligne de Requête : Première ligne d&#x27;une requête comprenant la Méthode (GET, POST), l&#x27;URI ciblée et la version du protocole (ex: HTTP/1.1).</li>
+<li>En-têtes (Headers) : Métadonnées sous forme de paires &#x27;Clé: Valeur&#x27; fournissant le contexte (Host, User-Agent, Content-Type, Cookie, etc.).</li>
+<li>Ligne Vide Obligatoire : Séparateur physique strict (CRLF) marquant la fin des en-têtes et le début du corps du message.</li>
+<li>Corps (Body) : Zone optionnelle transportant les données brutes envoyées au serveur (données de formulaire, JSON, fichiers).</li>
+<li>Méthode GET : Conçue pour demander/consulter une ressource. Les paramètres passent dans l&#x27;URL. Méthode sûre et idempotente.</li>
+<li>Méthode POST : Conçue pour soumettre des données modifiant l&#x27;état du serveur. Les paramètres passent de manière invisible dans le body.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">La Classification des Codes de Statut HTTP pour le Diagnostic</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En réponse à une requête, le serveur envoie un message dont la première ligne est la &#x27;Ligne de Statut&#x27; (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">HTTP/1.1 200 OK</code>). Le code de statut à trois chiffres permet au navigateur de déterminer immédiatement le résultat de l&#x27;opération sans devoir lire l&#x27;intégralité du contenu.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La classification des codes s&#x27;organise en 5 catégories :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>1xx (Informations) : Requête reçue, traitement en cours.</li>
+<li>2xx (Succès) : L&#x27;action a été exécutée avec succès (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">200 OK</code> pour une requête classique, <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">201 Created</code> après une création via POST).</li>
+<li>3xx (Redirection) : La ressource a changé d&#x27;adresse. Le serveur renvoie un code <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">301 Moved Permanently</code> accompagné d&#x27;un en-tête <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">Location</code> contenant la nouvelle URL vers laquelle le navigateur est automatiquement réorienté.</li>
+<li>4xx (Erreurs Client) : Le client a émis une requête incorrecte. Les exemples classiques sont <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">404 Not Found</code> (l&#x27;URI demandée n&#x27;existe pas sur le serveur), <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">403 Forbidden</code> (accès refusé par manque de droits) ou <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">400 Bad Request</code> (erreur de syntaxe).</li>
+<li>5xx (Erreurs Serveur) : La requête du client était valide, mais le serveur a rencontré un problème lors de son exécution. Le code le plus fréquent est <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">500 Internal Server Error</code> (crash du code PHP/Node.js, exception non gérée, perte de connexion à la base de données) ou <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">503 Service Unavailable</code> (serveur surchargé).</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour un développeur, la distinction entre 4xx et 5xx est cruciale pour localiser un bug : un code 4xx exige une correction de l&#x27;URL ou du code de l&#x27;application cliente, tandis qu&#x27;un code 5xx nécessite une correction du script sur le serveur ou une reconfiguration de l&#x27;infrastructure backend.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Ligne de Statut : Première ligne de la réponse HTTP contenant la version du protocole, un code numérique à trois chiffres et un texte explicatif (ex: HTTP/1.1 200 OK).</li>
+<li>Famille 2xx (Succès) : La requête a été reçue, comprise et traitée avec succès (ex: 200 OK, 201 Created).</li>
+<li>Famille 3xx (Redirection) : Des actions supplémentaires du client sont nécessaires pour obtenir la ressource (ex: 301 Moved Permanently, 302 Found).</li>
+<li>Famille 4xx (Erreurs Client) : Anomalie dans la demande formulée par le client. Responsabilité du client/développeur front-end.</li>
+<li>Famille 5xx (Erreurs Serveur) : Défaillance interne du serveur lors du traitement d&#x27;une requête pourtant valide. Responsabilité du développeur back-end/admin sys.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TP 4 — Mercredi 07-10 09h30-11h00 Salle TP Informatique • VOISIN <span class="text-xs font-normal text-slate-500">(1580 mots)</span></summary><div class="mt-3"><ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>[[R1.02 — IDEE site web CASINO|IDEE site web CASINO]]</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>&lt;u&gt;faire ZONING et site map &lt;/u&gt;</strong></p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>[[R1.02 — IDEE BRUTES ET PLAN BROULLON|IDEE BRUTES ET PLAN BROULLON]]</li>
+</ul>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>[[R1.02 — RAPPORT R1.02|RAPPORT R1.02]]</li>
+</ul>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>[[R1.02 — RAPPORT|RAPPORT]]</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Conception Web R1.02] --&gt; B[1. Arborescence / Site Map]
+  A --&gt; C[2. Zoning Fonctionnel]
+  B --&gt; B1[Organisation Hiérarchique N0 à N2]
+  B --&gt; B2[Ergonomie UX: Règle des 3 clics]
+  B --&gt; B3[Optimisation SEO et Exploration]
+  C --&gt; C1[Découpage Macroscopique Neutre]
+  C --&gt; C2[Séparation Forme / Fonction]
+  C --&gt; C3[Correspondance Sémantique HTML5]
+  C3 --&gt; D[header / nav / main / section / article / aside / footer]
+  C1 --&gt; E[Étape suivante : Wireframe fil de fer]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. L&#x27;Arborescence et le Plan de Site (Site Map)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;arborescence (ou Site Map) constitue la charpente architecturale d&#x27;un site web. Avant de rédiger la moindre ligne de code HTML ou d&#x27;élaborer une charte graphique, il est indispensable de lister l&#x27;intégralité des pages du site et d&#x27;établir leurs relations d&#x27;emboîtement et de dépendance.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La structure s&#x27;organise rigoureusement par niveaux de profondeur :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Niveau 0 : La racine absolue du site web, matérialisée par la page d&#x27;accueil (conventionnellement nommée index.html).</li>
+<li>Niveau 1 : Les rubriques principales directement accessibles depuis le menu de navigation global.</li>
+<li>Niveau 2 et suivants : Les sous-rubriques et pages de détail spécifique.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Une arborescence rigoureusement pensée répond à un double enjeu :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Ergonomie (UX - User Experience) : L&#x27;utilisateur doit naviguer intuitivement sans risquer de se perdre. La règle ergonomique standard exige qu&#x27;une information clé soit à portée de 3 clics au maximum.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Référencement (SEO - Search Engine Optimization) : Les robots d&#x27;indexation des moteurs de recherche (comme Googlebot) explorent la structure selon sa hiérarchie. Une arborescence trop profonde (plus de 3 ou 4 niveaux) empêche l&#x27;exploration correcte et pénalise l&#x27;indexation des pages profondes.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Site Map / Arborescence : Représentation schématique sous forme d&#x27;arbre de l&#x27;ensemble des pages d&#x27;un site web et de leurs liens hiérarchiques.</li>
+<li>Niveaux de profondeur : Organisation structurée depuis le Niveau 0 (Accueil - index.html) jusqu&#x27;aux sous-rubriques (Niveau 1, Niveau 2).</li>
+<li>Règle ergonomique des 3 clics : Règle UX stipulant que tout contenu essentiel doit être accessible en 3 clics maximum depuis l&#x27;accueil.</li>
+<li>Référencement naturel (SEO) : Traitement par les moteurs de recherche qui pénalisent les sites dont la profondeur de navigation dépasse 3 à 4 niveaux.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Le Zoning : Principes, Découpage Macroscopique et Neutralité</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le zoning représente la toute première étape du maquettage d&#x27;une page web. Il s&#x27;agit d&#x27;un découpage à grande échelle (macroscopique) matérialisant l&#x27;emplacement exact et les proportions des grands blocs fonctionnels (en-tête, navigation, contenu principal, zones annexes, pied de page).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pourquoi réaliser un zoning avant tout travail visuel ?</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Séparer la fonction de la forme : Le zoning impose une neutralité visuelle stricte. On utilise uniquement des blocs rectangulaires gris accompagnés de libellés fonctionnels rédigés de manière neutre (ex: &#x27;Zone de recherche&#x27;, &#x27;Navigation principale&#x27;, &#x27;Contenu principal&#x27;). Aucune couleur de charte, aucun logo, aucune typographie et aucun texte réel ne doivent figurer.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Agilité et gain de temps : Modifier l&#x27;emplacement ou la taille d&#x27;un rectangle sur un zoning prend quelques secondes, alors que modifier une maquette Photoshop/Figma aboutie ou restructurer du code CSS/HTML demande un temps considérable.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Analyse des flux d&#x27;attention : Le zoning permet de vérifier que les contenus prioritaires se situent dans la zone de balayage visuel naturel de l&#x27;utilisateur (en haut et à gauche).</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Zoning : Schéma abstrait composé de pavés rectangulaires anonymes matérialisant la disposition et la dimension relative des grandes zones fonctionnelles d&#x27;une page.</li>
+<li>Abstraction graphique : Absence délibérée de couleurs, d&#x27;images, de typographies et de contenus textuels réels à ce stade.</li>
+<li>Validation fonctionnelle : Validation rapide de l&#x27;agencement avec le client ou l&#x27;équipe UX avant le maquettage détaillé (Wireframe) et l&#x27;intégration HTML.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Du Zoning à la Structuration Sémantique HTML5</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dès que le zoning d&#x27;une page est validé, sa traduction en code HTML5 s&#x27;effectue directement par une grille de correspondance stricte entre zones fonctionnelles et balises sémantiques HTML5 :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Zone d&#x27;en-tête (Logo, titre du site, bannière supérieure) &lt;header&gt;</li>
+<li>Zone de navigation principale (Menu principal) &lt;nav&gt;</li>
+<li>Zone de contenu principal de la page (exclusif au sujet traité) &lt;main&gt;</li>
+<li>Groupement thématique au sein du contenu principal &lt;section&gt;</li>
+<li>Bloc d&#x27;information autonome et réutilisable (ex: actualité, article de blog) &lt;article&gt;</li>
+<li>Zone latérale d&#x27;informations secondaires ou connexes &lt;aside&gt;</li>
+<li>Pied de page (Mentions légales, liens secondaires, copyright) &lt;footer&gt;</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Cette rigueur sémantique garantit la lisibilité du code par les moteurs de recherche et assure l&#x27;accessibilité numérique pour les personnes utilisatrices de synthèses vocales ou plages braille.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Correspondance bijective (1 pour 1) : 1 zone du zoning fonctionnel correspond exactement à 1 balise sémantique HTML5 structurante.</li>
+<li>Interdiction des &lt;div&gt; de structure : Proscription absolue de l&#x27;utilisation de &lt;div&gt; pour le découpage architectural de haut niveau.</li>
+<li>Accessibilité (a11y) &amp; SEO : Structuration sémantique indispensable au fonctionnement des lecteurs d&#x27;écran (malvoyants) et des moteurs de recherche.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TP 4 — Vendredi 06-11 11h00-12h30 Salle TP Informatique • VOISIN <span class="text-xs font-normal text-slate-500">(1570 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[R1.02 Interfaces Web] --&gt; B[HTML5 Sémantique &amp; DOM]
+  A --&gt; C[CSS3 Modèle de Boîte]
+  B --&gt; B1[Balises Structurantes: header, nav, main, article, section, footer]
+  B --&gt; B2[Règle d&#x27;or: 1 seul main par document]
+  B --&gt; B3[Bénéfices: Accessibilité a11y &amp; SEO Moteurs]
+  C --&gt; C1[4 Couches Concentriques: Content, Padding, Border, Margin]
+  C --&gt; C2[Gestion des dimensions via box-sizing]
+  C2 --&gt; ContentBox[content-box par défaut: Width + Padding + Border]
+  C2 --&gt; BorderBox[border-box optimisé: Width inclut Padding et Border]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Structuration Sémantique en HTML5, Arborescence du DOM &amp; Accessibilité (a11y)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Historiquement sous la norme HTML4, les pages web étaient construites quasi exclusivement à l&#x27;aide de conteneurs génériques &lt;div&gt; sans valeur explicite, identifiés de façon artificielle par des attributs (ex: &lt;div id=&#x27;header&#x27;&gt;). Cette approche présentait un défaut majeur : les moteurs de recherche et les outils d&#x27;assistance ne comprenaient pas le sens ni la priorité des informations affichées.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">HTML5 a introduit la sémantique native, où chaque balise attribue un rôle précis au sein du DOM :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>&lt;header&gt; : englobe l&#x27;en-tête du document ou le sommet d&#x27;une section (logo, titre principal, sous-titres).</li>
+<li>&lt;nav&gt; : regroupe la liste des liens de navigation principaux du site web.</li>
+<li>&lt;main&gt; : encapsule le cœur informatif unique et central du document. RÈGLE STRICTE DE PARTIEL : il est strictement interdit d&#x27;insérer plusieurs balises &lt;main&gt; actives dans un même document HTML.</li>
+<li>&lt;article&gt; : enveloppe une unité d&#x27;information autonome, indépendante et réutilisable dans un autre contexte (ex: fiche produit, billet de blog, article de presse).</li>
+<li>&lt;section&gt; : découpe le document en modules thématiques logiques, chaque section devant comporter impérativement son propre titre (h1 à h6).</li>
+<li>&lt;footer&gt; : contient les données de pied de page (mentions légales, liens juridiques, informations de contact).</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Cette structuration sémantique garantit un double bénéfice : elle permet aux moteurs de recherche d&#x27;accorder plus de poids hiérarchique aux contenus pertinents (SEO) et offre aux personnes déficientes visuelles munies d&#x27;un lecteur d&#x27;écran la capacité de naviguer par jalons dans la page sans subir la lecture linéaire de tous les menus.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Sémantique HTML5 vs conteneurs neutres &lt;div&gt; : donner une signification métier explicite aux éléments au lieu de simples conteneurs graphiques.</li>
+<li>Balises structurantes principales : &lt;header&gt; (en-tête), &lt;nav&gt; (navigation principale), &lt;main&gt; (contenu central unique), &lt;article&gt; (élément autonome réutilisable), &lt;section&gt; (découpe thématique titrée), &lt;footer&gt; (pied de page).</li>
+<li>Règle d&#x27;or de la balise &lt;main&gt; : un document HTML doit comporter STRICTEMENT un seul bloc &lt;main&gt; actif et visible.</li>
+<li>Arborescence du DOM (Document Object Model) : représentation hiérarchique sous forme d&#x27;arbre de l&#x27;ensemble des éléments de la page.</li>
+<li>Accessibilité (a11y) &amp; SEO : permettre aux lecteurs d&#x27;écran pour personnes déficientes visuelles de naviguer par repères (landmarks) et aux moteurs de recherche (Googlebot) d&#x27;indexer la structure logique.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Le Modèle de Boîte CSS3 (Box Model) et la Propriété box-sizing</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En CSS3, chaque composant HTML affiché par le moteur de rendu du navigateur est modélisé sous la forme d&#x27;une boîte rectangulaire constituée de quatre couches concentriques de l&#x27;intérieur vers l&#x27;extérieur :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Content : la zone d&#x27;affichage du contenu effectif (texte, images, éléments vidéo).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Padding (marge interne) : l&#x27;espace transparent situé entre le contenu et la bordure de la boîte.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Border (bordure) : la ligne rigide entourant le padding et le contenu.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Margin (marge externe) : l&#x27;espace transparent situé à l&#x27;extérieur de la bordure, repoussant les éléments adjacents sur la grille de mise en page.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Par défaut, les moteurs de rendu des navigateurs appliquent la propriété &#x27;box-sizing: content-box&#x27;. Dans ce mode, lorsque le développeur fixe une largeur &#x27;width: 300px&#x27;, cette dimension s&#x27;applique EXCLUSIVEMENT à la zone Content. Si un padding de 15px et une bordure de 5px sont ajoutés, la largeur visuelle totale de la boîte devient : 300px + (15px * 2) + (5px * 2) = 340px. Ce comportement par défaut est la cause majeure des bugs d&#x27;affichage : une &lt;div&gt; configurée à width: 100% avec du padding dépassera systématiquement de son conteneur parent (phénomène d&#x27;overflow).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour surmonter cette difficulté, la bonne pratique professionnelle universelle consiste à réinitialiser le comportement CSS au tout début de la feuille de style avec la règle : &#x27;* \{ box-sizing: border-box; \}&#x27;. Dans le mode &#x27;border-box&#x27;, la largeur spécifiée (300px) devient la largeur visuelle maximale rigide de l&#x27;élément. Le navigateur calcule automatiquement la réduction de la zone Content interne (300 - 30 - 10 = 260px), ce qui garantit la préservation parfaite des grilles de mise en page.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Modèle de Boîte (Box Model) : concept selon lequel tout élément HTML rendu à l&#x27;écran est modélisé sous la forme d&#x27;une boîte rectangulaire constituée de 4 couches concentriques.</li>
+<li>Les 4 Couches Concentriques : Content (contenu réel), Padding (marge interne transparente), Border (bordure), Margin (marge externe repoussant les voisins).</li>
+<li>Comportement par défaut &#x27;box-sizing: content-box&#x27; : la propriété width ne s&#x27;applique qu me zone Content ; le padding et la border s&#x27;ajoutent en surlargeur et provoquent des débordements (overflow).</li>
+<li>Comportement optimisé &#x27;box-sizing: border-box&#x27; : la propriété width englobe le Content, le Padding et la Border dans la dimension visuelle totale fixée.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">AMPHI 17-11 voisin <span class="text-xs font-normal text-slate-500">(214 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5">http = formalise les echanges entre un client et un serveur web souvent pour reccup la page html</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">html = permey d afficher ce qui doit apparaitre a l ecran</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">adresse web = permet d etre plus lisible et claire de ou on est, sur quel page</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">le web n est pas dans le cloud mais dans des gros tubes en metal dans l ocean</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">internet a un access directe</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">html es un language de structuration de document, peut etre interpreter par tout les navigateurs</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">le code html et souvent constitué de balise ( ouverte et fermee ) et entre deux l element a modifier</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">les balises peuvent etre ecrit en maj et minuscules mais pas les deux a la fois</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">ASTUCE</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">pour ecrire en html vaut mieux avoir le navigateur avec la page ouverrte et le code a coté pour pouvoir voir ce qui est fait en live</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">le html doit commencer avec le HEAD puis le BODY</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">HEAD = nom affiché par le navigateur</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">BODY =</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">les balises = permeytt d avoir architecture semantique</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">titres == de H1 a H6</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">H1 doit etre tres pret du titre de la page</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">pour tout les element graphiques et la mise en forme va etre mis dans un fichier en code CSS</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&lt;a&gt; … &lt;/a&gt; = balise hypertexte</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&lt;img “ “ … &gt; = balise pour les images</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&lt;TABLE&gt; … &lt;/TABLE&gt; = balise de creation de tables</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">tilde = petite vague</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">find ile_myesterieuse -name “*.log” -exec grep “2024” \{\} +</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">AMPHI 23-11 <span class="text-xs font-normal text-slate-500">(876 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5">technologie d affichaque composé d un carré</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">decorations</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Élément HTML] --&gt; B[Modèle de Boîte CSS]
+  B --&gt; C[1. Content : Contenu texte/image]
+  B --&gt; D[2. Padding : Marge interne / Aération]
+  B --&gt; E[3. Border : Bordure / Décoration]
+  B --&gt; F[4. Margin : Marge externe / Espacement]
+  B --&gt; G[Propriété box-sizing]
+  G --&gt; H[content-box : Largeur = Content seul par défaut]
+  G --&gt; I[border-box : Largeur = Content + Padding + Border]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Anatomie fondamentale du Modèle de Boîte (Box Model)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Lors de la phase de rendu d&#x27;une page HTML, le navigateur génère pour chaque balise une structure géométrique appelée Modèle de Boîte (Box Model). Cette structure se divise en 4 zones imbriquées de l&#x27;intérieur vers l&#x27;extérieur :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Le Contenu (Content) : Définit l&#x27;espace où s&#x27;affichent les données réelles (ex: du texte, une image). Sa dimension théorique est fixée par width et height.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. La Marge Interne (Padding) : Crée une zone de respiration interne entre le contenu et la bordure. Le fond (background) de l&#x27;élément s&#x27;étend sous le padding.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. La Bordure (Border) : S&#x27;ajoute autour du padding. C&#x27;est une propriété de décoration graphique (épaisseur, style, couleur).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. La Marge Externe (Margin) : Repousse la boîte par rapport à ses éléments voisins. Le fond de l&#x27;élément n&#x27;y est pas appliqué ; il s&#x27;agit d&#x27;un espace totalement transparent.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Boîte géométrique : Le moteur de rendu du navigateur traite chaque balise HTML comme un rectangle concentrique.</li>
+<li>Content (Contenu) : Zone centrale recevant le texte, les images ou les balises enfants.</li>
+<li>Padding (Marge interne) : Espace d&#x27;aération situé entre le contenu et la bordure.</li>
+<li>Border (Bordure) : Éléments de décoration ou de séparation entourant le padding.</li>
+<li>Margin (Marge externe) : Espace vide repoussant les éléments voisins adjacents.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Calcul du dimensionnement : content-box vs border-box</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Par défaut, le navigateur applique la règle <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">box-sizing: content-box;</code>. Avec ce mode, si un développeur attribue <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">width: 200px; padding: 20px; border: 5px solid black;</code>, la largeur réelle occupée par le composant à l&#x27;écran sera de 200 + (2 × 20) + (2 × 5) = 250px. Ce comportement historique engendre fréquemment des cassures de mise en page. Pour résoudre ce problème, la standardisation moderne préconise l&#x27;utilisation de <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">box-sizing: border-box;</code>. Dans ce cas, les valeurs attribuées à <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">width</code> et <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">height</code> représentent la taille totale perçue (bordure et padding inclus), la zone de contenu se réduisant automatiquement pour absorber ces marges.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>content-box (par défaut) : width = Content uniquement. La taille réelle affichée est plus grande.</li>
+<li>border-box (recommandé) : width = Content + Padding + Border. La taille globale est maîtrisée.</li>
+<li>Prévention du débordement (overflow) dans les grilles et layouts réactifs.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">IDEE BRUTES ET PLAN BROULLON <span class="text-xs font-normal text-slate-500">(450 mots)</span></summary><div class="mt-3"><ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>connexion a compte client</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">OBJECTIFs</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">page d accueille présente le principe du site et des établissements</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">quand compte établissement : permettre aux casinos de sponso le site pour qu’ils apparaissent au dessus des autres ( mettre logos quand sponso )</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>permettre de trier les établissements selon les jeux et spécificité qu’ils ont</li>
+<li>présentations des établissements ( géolocalisations ou via maps )</li>
+<li>quand compte client : permettre aux gens de choisir leurs établissement et de prepayer les jeton pour les avoir a l arriver</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">SCENARIOs</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">dans création de compte, deux types: client/établissement</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">compte CLIENT</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>on demande a l utilisateur de les choses qu’il souhaite comme jeux dans une grille de sélection a choix multiples et selon les choix on enlève les établissement qui n y corresponde pas ( jeu nb de client ( bondé ) nb Etoiles de l établissement etc ) permet ensuite via pop up pour affichage rapide une petite description de l établissement, BOUTON “VOIR PLUS” avec infos complémentaire, BOUTON “RESERVER SA PLACE”, BOUTON “COMPARER” pour comparer des établissement qu’on sélectionne ensuite</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">compte ETABLISSEMENT</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>accède a une interface permettant de payer une certaine somme d argent calculé par le nombre de client moyen de l établissement, la taille de l établissent, sa notoriété ( plus elle est connue moins c est chère et inversement du a risque ) et la durée qu’on veut le laisser sponsorisé avec ensuite liens vers page de payement ou plusieurs options, AUTOMATIQUE si on veut le laisser sponsorisé jusqu&#x27;à annuellement, OU, DUREE pour une certaine durée en jours, semaines ou mois</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">COULEURs</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">rouge et noir, images de établissement dans leurs présentations, moderne</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">client, cherche dans grille les choses qu’il veut de son établissement, si plusieurs établissement reste, il peut comparer les établissement, rendu en texte, il peut ensuite réserver ce qu’il veut,</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">client, après réserver selon le jour ou il vas et le nombre de personne avec lui, peut prépayer pour lui en avance pour avoir directe ces jetons ou une carte spéciale plutôt que jetons</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Scénario 1 : Réservation le fait d aller dans un casino </strong></p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>page casinos</li>
+<li>liste casinos</li>
+<li>filtres</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&lt;li&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">fréquentation</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>jeux ( roulettes etc )</li>
+<li>évènements spéciaux</li>
+<li>activités secondaires</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&lt;/li&gt;</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>listes casinos</li>
+<li>choix casinos</li>
+<li>demande a réserver</li>
+<li>proposition de date</li>
+<li>choisir date</li>
+<li>créditer son compte</li>
+<li>payer</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>scenario 2 : booster référencement établissement </strong></p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>demande a booster établissement</li>
+<li>proposition de mise a jours des infos de l établissement</li>
+<li>saisie des infos a modifier</li>
+<li>demande de devis de boost de référencement personnalisé ( quel classement, jeux, durée etc )</li>
+<li>proposition du devis avec prix et confirmation de tout ce qui voulais</li>
+<li>affichage aperçu avec boost</li>
+<li>affichage stats de ce que ca lui rapportera de booster quoi ou quoi</li>
+<li>valide</li>
+<li>système demande de payer</li>
+<li>paye</li>
+<li>confirmation de payement</li>
+<li>remettre a la page d accueil pour qu’ils puissent voir ce qui a ete fait</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Scenario 3 - Réserver un salon privé</strong></p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>[[R1.02 — Scénario 3 - Réserver un salon privé|Scénario 3 - Réserver un salon privé]]</li>
+</ul></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">IDEE site web CASINO <span class="text-xs font-normal text-slate-500">(970 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># MINI-PROJET R1.02 – Développement d&#x27;interfaces Web</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Projet : CasinoConnect – Comparateur et plateforme de réservation de casinos</h3>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">1. CONTEXTE D&#x27;UTILISATION</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">CasinoConnect est un projet de site web permettant de découvrir, rechercher, comparer et consulter les offres de différents établissements de casino.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le site s&#x27;adresse à deux catégories d&#x27;utilisateurs :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li><strong>Les clients :</strong> personnes majeures souhaitant découvrir des casinos, comparer leurs services et réserver des activités.</li>
+<li><strong>Les établissements :</strong> casinos souhaitant présenter leurs services, leurs équipements, leurs activités et éventuellement bénéficier d&#x27;une meilleure visibilité sur le site.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;objectif principal est de centraliser les informations des établissements sur une plateforme unique, afin de faciliter leur consultation et leur comparaison.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le projet concerne principalement la conception d&#x27;une interface web intuitive, moderne et accessible.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les fonctionnalités de réservation, de prépaiement et de sponsoring seront représentées sous forme de simulations dans le prototype.</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">2. PERSONAS – UTILISATEURS CIBLES</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Persona 1 : Client</strong></p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Prénom : Thomas</li>
+<li>Âge : 32 ans</li>
+<li>Situation : Salarié souhaitant organiser une sortie entre amis.</li>
+<li>Besoins : Trouver un établissement correspondant à ses préférences et connaître les activités proposées.</li>
+<li>Difficultés : Les informations sont dispersées sur plusieurs sites et les services varient selon les établissements.</li>
+<li>Objectif : Comparer rapidement plusieurs casinos et organiser sa visite.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Persona 2 : Responsable d&#x27;établissement</strong></p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Prénom : Sophie</li>
+<li>Âge : 45 ans</li>
+<li>Situation : Responsable de communication d&#x27;un casino.</li>
+<li>Besoins : Présenter son établissement, mettre en avant ses activités et développer sa visibilité.</li>
+<li>Difficultés : Difficulté à se différencier des établissements concurrents.</li>
+<li>Objectif : Disposer d&#x27;une page de présentation et gérer ses informations et ses offres de visibilité.</li>
+</ul>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">3. OBJECTIFS DU SITE</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>3.1. Page d&#x27;accueil</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La page d&#x27;accueil devra :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Présenter le principe et les principales fonctionnalités du site.</li>
+<li>Mettre en avant une sélection d&#x27;établissements.</li>
+<li>Présenter les établissements sponsorisés avec une indication visible.</li>
+<li>Proposer un accès rapide à la recherche de casinos.</li>
+<li>Permettre aux visiteurs de consulter les établissements sans obligation de créer un compte.</li>
+<li>Proposer la connexion ou la création d&#x27;un compte client ou établissement.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>3.2. Recherche d&#x27;établissements</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le système proposera une grille de filtres à choix multiples.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les utilisateurs pourront rechercher des établissements selon :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>La localisation géographique.</li>
+<li>Les jeux disponibles (roulette, blackjack, poker, machines à sous, etc.).</li>
+<li>Les services proposés (restaurant, bar, hôtel, animations, etc.).</li>
+<li>Les horaires d&#x27;ouverture.</li>
+<li>Les évaluations des établissements.</li>
+<li>Les disponibilités des activités.</li>
+<li>L&#x27;affluence estimée, uniquement lorsque cette information est disponible.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les résultats seront actualisés en fonction des critères choisis.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Si aucun établissement ne correspond à la recherche, le système affichera un message explicatif et proposera de modifier les filtres.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>3.3. Présentation des établissements</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Chaque établissement disposera d&#x27;une fiche de présentation contenant :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Le nom et le logo.</li>
+<li>Une photographie principale.</li>
+<li>Une description de l&#x27;établissement.</li>
+<li>Son adresse et sa géolocalisation sur une carte.</li>
+<li>Ses horaires d&#x27;ouverture.</li>
+<li>Les jeux et activités proposés.</li>
+<li>Les services disponibles.</li>
+<li>Ses évaluations, si elles sont disponibles.</li>
+<li>Ses éventuelles offres et événements.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Une fenêtre d&#x27;aperçu rapide permettra de consulter les principales informations.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Trois actions seront proposées :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li><strong>Voir plus :</strong> consulter la fiche détaillée.</li>
+<li><strong>Comparer :</strong> ajouter l&#x27;établissement à une comparaison.</li>
+<li><strong>Réserver :</strong> consulter les activités et les disponibilités.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>3.4. Comparaison des établissements</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;utilisateur pourra sélectionner plusieurs établissements pour les comparer.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Une page présentera les établissements côte à côte selon des critères communs :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Localisation.</li>
+<li>Activités disponibles.</li>
+<li>Services proposés.</li>
+<li>Horaires.</li>
+<li>Évaluations.</li>
+<li>Disponibilités annoncées.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les informations seront organisées dans un tableau comparatif pour faciliter leur lecture.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;utilisateur pourra ensuite consulter la fiche d&#x27;un établissement ou accéder à ses propositions de réservation.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>3.5. Création de compte et connexion</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Deux catégories de comptes seront proposées :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Compte client :</strong></p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Création et connexion à un compte personnel.</li>
+<li>Consultation et modification du profil.</li>
+<li>Enregistrement d&#x27;établissements favoris.</li>
+<li>Consultation des réservations.</li>
+<li>Modification ou annulation des réservations selon les conditions indiquées.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Compte établissement :</strong></p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Création et connexion à un espace professionnel.</li>
+<li>Gestion de la fiche de présentation.</li>
+<li>Modification des informations et des activités.</li>
+<li>Consultation des demandes de réservation simulées.</li>
+<li>Gestion des offres de sponsoring.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les deux catégories disposeront d&#x27;interfaces adaptées à leurs besoins.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>3.6. Réservation d&#x27;activités</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le client pourra organiser sa visite en indiquant :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>L&#x27;établissement choisi.</li>
+<li>La date souhaitée.</li>
+<li>L&#x27;heure d&#x27;arrivée.</li>
+<li>L&#x27;heure de départ, si nécessaire.</li>
+<li>Le nombre de participants.</li>
+<li>L&#x27;activité souhaitée.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le système présentera les disponibilités simulées.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Avant confirmation, un récapitulatif affichera toutes les informations.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le client pourra confirmer, modifier ou annuler sa demande.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Une confirmation de réservation sera ensuite affichée et ajoutée à son espace personnel.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>3.7. Prépaiement fictif et préparation de la visite</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Une fonctionnalité complémentaire permettra de représenter un éventuel prépaiement proposé par l&#x27;établissement, dans la limite des services légalement autorisés.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le prototype pourra afficher :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Les prestations réservées.</li>
+<li>Le montant total fictif.</li>
+<li>Un récapitulatif.</li>
+<li>Une confirmation simulée.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Aucune transaction réelle ne sera effectuée.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La préparation de jetons de jeu ou de cartes de casino ne sera pas intégrée aux parcours principaux du prototype, car elle dépend de réglementations et de vérifications propres aux établissements.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>3.8. Sponsoring des établissements</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les établissements professionnels pourront consulter des offres de mise en avant.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les établissements sponsorisés apparaîtront dans des emplacements spécifiques, notamment sur la page d&#x27;accueil et dans certains résultats de recherche.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Ils seront clairement identifiés par la mention « Sponsorisé ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;interface proposera plusieurs offres fictives :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Une durée déterminée en jours.</li>
+<li>Une durée déterminée en semaines.</li>
+<li>Une durée déterminée en mois.</li>
+<li>Une formule à renouvellement automatique avec possibilité d&#x27;annulation.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le prix sera présenté en fonction de la formule choisie.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Un récapitulatif permettra de vérifier l&#x27;offre, sa durée et son prix avant confirmation fictive.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les résultats classiques resteront consultables indépendamment des résultats sponsorisés.</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">4. SCÉNARIOS D&#x27;UTILISATION</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Scénario 1 : Rechercher et comparer des établissements</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Acteur primaire : Client.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Préconditions : L&#x27;utilisateur se trouve sur la page d&#x27;accueil.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Séquence nominale :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Le client demande à rechercher des établissements.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Le système présente les critères de recherche.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Le client définit ses préférences.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Le système affiche les établissements correspondants.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">5. Le client demande les informations d&#x27;un établissement.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">6. Le système affiche son aperçu détaillé.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">7. Le client demande à ajouter cet établissement à une comparaison.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">8. Le système confirme son ajout.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">9. Le client ajoute un deuxième établissement.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">10. Le système actualise la sélection.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">11. Le client demande à comparer les établissements.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">12. Le système affiche un tableau comparatif.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">13. Le client demande à consulter un établissement.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">14. Le système affiche sa fiche détaillée.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Extension :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Si aucun établissement ne correspond aux critères, le système informe l utilisateur</li>
+</ul></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">RAPPORT R1.02 <span class="text-xs font-normal text-slate-500">(4484 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># CasinoConnect — Partie 1 : Interface (Rapport R1.02)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&lt;quote&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>IUT de Bayonne et du Pays Basque — Département Informatique</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Ressource :</strong> R1.02 Développement d&#x27;interfaces web · <strong>Groupe :</strong> TD2 – TP4</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Site web :</strong> CasinoConnect (format desktop) · <strong>Document :</strong> Partie 1 : Interface</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Étudiants :</strong> Matéi de Saint Léger, Florian Colom, Gabin Conesa-Vielle</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Enseignante :</strong> Sophie Voisin (&lt;code&gt;sophie.voisin@iutbayonne.univ-pau.fr&lt;/code&gt;)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Rendu :</strong> Unique fichier PDF déposé sur eLearn + invitation Figma (sans rappel) avant le lundi 23 novembre 2026 à 8 h</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&lt;/quote&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Présentation générale, personas et charte graphique (TD1 – TP2)</h3>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">1.1. En-tête &amp; liens du projet Figma</h4>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li><strong>Équipe Figma :</strong> &lt;code&gt;Equipe CasinoConnect&lt;/code&gt; (Matéi de Saint Léger, Florian Colom, Gabin )</li>
+<li><strong>Dossier / Projet Figma :</strong> &lt;code&gt;Projet CasinoConnect&lt;/code&gt; (&lt;code&gt;TP1 R102 · Figma · Matei&lt;/code&gt;)</li>
+<li><strong>Fichier Bibliothèque (éléments communs uniquement) :</strong> [&lt;code&gt;Bibliothèque CasinoConnect&lt;/code&gt;](https://www.figma.com/design/GHXlM9LZQzYTlToNlLsyDy)</li>
+<li><strong>Fichier Écrans (zonings, wireframes &amp; mock-ups) :</strong> [&lt;code&gt;Projet CasinoConnect — Zonings, Wireframes &amp; Mock-ups&lt;/code&gt;](https://www.figma.com/design/g6LiwYXMzCb8199kMhgOMu)</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&lt;h3&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1.2. Description synthétique du site</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&lt;/h3&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Domaine (loisirs, divertissement et hôtellerie-casinos) :</strong> <strong>CasinoConnect</strong> est une plateforme web desktop fictive destinée aux personnes majeures (18+) permettant de découvrir les casinos partenaires en France, de comparer leurs offres et de préparer une visite ou une privatisation de groupe. Elle répond aux besoins de deux personas : <strong>Thomas (32 ans)</strong>, client salarié souhaitant filtrer les établissements selon les jeux disponibles (roulette, poker, blackjack), l&#x27;affluence ou la restauration et prépayer ses jetons en amont ; et <strong>Sophie (45 ans)</strong>, responsable communication d&#x27;un casino cherchant à accroître la fréquentation en semaine grâce au sponsoring payant. Toutes les transactions (prépaiement de jetons, devis, paiement pro) sont simulées. Trois scénarios structurent l&#x27;interface : <strong>(1)</strong> rechercher un casino, consulter son aperçu rapide et réserver une visite avec prépaiement de jetons (<strong>Matéi de Saint Léger</strong>), <strong>(2)</strong> configurer une campagne publicitaire et activer le badge « Sponsorisé » (<strong>Florian</strong>), et <strong>(3)</strong> rechercher et privatiser un salon privé VIP pour une soirée de groupe (<strong>Gabin</strong>).</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">1.3. Personas cibles</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| Persona | Profil &amp; situation | Objectifs &amp; attentes sur CasinoConnect | Scénarios associés |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| --- | --- | --- | --- |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Thomas (Client)</strong> | 32 ans, salarié majeur, sort régulièrement au casino entre amis le soir ou le week-end. | Filtrer rapidement les établissements par jeux (roulette, poker, blackjack) et affluence estimée, comparer deux casinos, gagner du temps à l&#x27;arrivée grâce au prépaiement fictif de jetons et privatiser un salon VIP. | Scénario 1, Scénario 3 |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Sophie (Établissement)</strong> | 45 ans, responsable communication d&#x27;un casino partenaire. | Augmenter la fréquentation de son établissement en semaine, ajuster la durée d&#x27;une mise en avant selon un budget maîtrisé et prévisualiser le badge doré « Sponsorisé » avant le paiement simulé. | Scénario 2 | ### 1.4. Charte graphique — Couleurs et polices (TP2)</p>
+<h5 class="font-semibold text-slate-800 mt-3 mb-1 text-sm">Jeu de couleurs retenu</h5>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| Aplat couleur | Nom &amp; code hexadécimal | Rôle dans l&#x27;interface | Justification du choix |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| --- | --- | --- | --- |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| | <strong>Rouge Rubis feutré</strong> (&lt;code&gt;#8B1E1E&lt;/code&gt;) | Boutons d&#x27;action principaux (CTA : *Réserver ma visite*, *Valider la recherche*, *Confirmer*) et appels visuels prioritaires. | Rappelle le velours et les tapis de jeux traditionnels ; attire immédiatement l&#x27;attention sur l&#x27;action principale sans agresser le regard. |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| | <strong>Noir Onyx sombre</strong> (&lt;code&gt;#121418&lt;/code&gt;) | Fond principal de l&#x27;interface, barre d&#x27;en-tête et pied de page. | Installe une ambiance feutrée, sobre et haut de gamme cohérente avec l&#x27;univers des casinos tout en assurant un meilleur confort visuel (scotopique) lors de la consultation des cartes. |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| | <strong>Or Laiton</strong> (&lt;code&gt;#D4AF37&lt;/code&gt;) | Exclusivement réservé au badge « Sponsorisé », aux étoiles d&#x27;évaluation (1 à 5 ), aux filets d&#x27;accent et à l&#x27;état sélectionné. | Évoque le prestige et crée un repère chromatique unique permettant au visiteur de distinguer instantanément les établissements mis en avant et les notes clients. |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| | <strong>Blanc Crème</strong> (&lt;code&gt;#FAF8F5&lt;/code&gt;) | Titres, paragraphes, libellés de champs et informations tarifaires sur fond sombre. | Offre un taux de contraste élevé sur fond Onyx &lt;code&gt;#121418&lt;/code&gt; tout en adoucissant l&#x27;éblouissement par rapport à un blanc pur &lt;code&gt;#FFFFFF&lt;/code&gt;. | ![Image](notion-file-block://420286d9-2e71-8080-b39e-fce3d09229a8/b88726d8-2849-486b-9bc0-56e98bd3a244?space_id=b82286d9-2e71-816e-93da-0003b6b1bb7e&amp;name=image.png)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">![Image](notion-file-block://420286d9-2e71-80ce-acbd-e04a08657aaa/4b5509b6-27f4-423b-88e6-a31e4b4768f2?space_id=b82286d9-2e71-816e-93da-0003b6b1bb7e&amp;name=image.png)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">![Image](notion-file-block://420286d9-2e71-8072-b828-faff7d499c68/d8b7cd82-b83e-41d4-b2ed-ed02d1315a40?space_id=b82286d9-2e71-816e-93da-0003b6b1bb7e&amp;name=image.png)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">![Image](notion-file-block://420286d9-2e71-80e7-852c-eb769268de64/e5631d88-7c7b-4aa4-8a2c-ceb9115c33a8?space_id=b82286d9-2e71-816e-93da-0003b6b1bb7e&amp;name=image.png)</p>
+<h5 class="font-semibold text-slate-800 mt-3 mb-1 text-sm">Polices typographiques retenues (minimum 2 polices)</h5>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| Usage | Police | Extrait visuel | Justification du choix |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| --- | --- | --- | --- |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Grands titres, bannières &amp; boutons</strong> | <strong>Montserrat</strong> *(graisses 600, 700, 800)* | | Typographie géométrique structurée et élégante qui affirme clairement la hiérarchie visuelle entre le nom des établissements, les titres de sections et les boutons d&#x27;action. |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Textes courants, descriptions &amp; formulaires</strong> | <strong>Lexend</strong> *(graisses 400, 500, 600)* | | Police spécialement conçue pour réduire la fatigue de lecture et améliorer le déchiffrage dans les tableaux comparatifs, les filtres multicritères et les formulaires denses. | ![Image](notion-file-block://420286d9-2e71-8053-ac8e-e3ddf7fdffe4/6cbe86b4-c28b-4524-b337-904a83fc909b?space_id=b82286d9-2e71-816e-93da-0003b6b1bb7e&amp;name=image.png)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">![Image](notion-file-block://420286d9-2e71-80f6-8054-ce74f1e2aebb/1cf307ec-0cf9-42a1-9951-8e60778c9dce?space_id=b82286d9-2e71-816e-93da-0003b6b1bb7e&amp;name=image.png)</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">1.5. Liste et attribution des scénarios d&#x27;utilisation choisis</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| Scénario | Cas d&#x27;utilisation choisi | Persona principal | Étudiant responsable |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| --- | --- | --- | --- |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Scénario 1</strong> | Aller dans un casino — Recherche multicritères, aperçu rapide, réservation de visite et prépaiement fictif de jetons | Thomas (Client, 32 ans) | <strong>Matéi de Saint Léger</strong> |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Scénario 2</strong> | Booster le référencement d&#x27;un établissement — Configuration du sponsoring, devis dynamique et paiement simulé | Sophie (Responsable, 45 ans) | <strong>Florian Colom</strong> |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Scénario 3</strong> | Réserver un salon privé VIP — Filtrage des salons, configuration de soirée de groupe et demande VIP | Thomas (Client, 32 ans) | <strong>Gabin </strong> | ---</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Scénarios d&#x27;utilisation détaillés (TP3 — modèle officiel)</h3>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">2.1. Scénario 1 — Aller dans un casino : Réservation de visite &amp; Prépaiement de jetons</h4>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li><strong>Auteur responsable :</strong> Matéi de Saint Léger</li>
+<li><strong>Écran choisi :</strong> Page d&#x27;accueil *(avec liaison directe vers Recherche multicritères &amp; Réservation de visite)*</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| Champ | Valeur |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| --- | --- |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Cas d&#x27;utilisation</strong> | Aller dans un casino et préparer sa visite (Réservation &amp; Prépaiement de jetons) |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Acteur primaire</strong> | Client (Thomas, 32 ans) |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Système</strong> | CasinoConnect |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Acteur secondaire</strong> | Établissement de casino partenaire (ex. Casino Grand Sud) |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Niveau</strong> | Objectif utilisateur |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Préconditions</strong> | Le client se trouve sur la page d&#x27;accueil de CasinoConnect (connecté ou visiteur). | #### Déroulement nominal (12 interactions)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| N° | Acteur (Client : Thomas) | Système (CasinoConnect) | Écran |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| --- | --- | --- | --- |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>1</strong> | Clique sur « Trouver un casino &amp; Réserver une visite ». | Affiche la page de recherche avec la grille de filtres (zone géographique, date, affluence estimée, jeux, événements spéciaux, restauration). | Page d&#x27;accueil → Recherche multicritères |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>2</strong> | Consulte les critères disponibles dans la colonne de gauche. | Met à disposition les listes déroulantes et cases à cocher multiples. | Page de recherche multicritères |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>3</strong> | *(Saisie complexe)* Renseigne la ville (Biarritz / Nice), choisit la date de visite, sélectionne l&#x27;affluence modérée, coche les jeux Roulette et Poker, puis valide la recherche. | Affiche la liste des casinos correspondants avec les établissements ayant le badge « Sponsorisé » mis en évidence en tête de liste. | Page de recherche multicritères |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>4</strong> | Parcourt les cartes d&#x27;établissements retournées (horaires, note, jeux). | Met en avant les boutons « Aperçu rapide », « Comparer » et « Réserver ma visite » sur chaque fiche. | Page de recherche multicritères |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>5</strong> | Clique sur « Aperçu rapide » de l&#x27;établissement Casino Grand Sud. | Affiche la modale d&#x27;aperçu rapide avec les photos, les horaires, les avis et les 3 boutons d&#x27;action (« Voir plus », « Comparer », « Réserver »). | Modale Aperçu rapide |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>6</strong> | Consulte la galerie photos, les horaires et les avis clients récents. | Propose l&#x27;extension de la comparaison ou le passage direct vers la préparation de visite. | Modale Aperçu rapide |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>7</strong> | Clique sur le bouton « Réserver ma visite ». | Affiche le formulaire de visite (établissement présélectionné, date, heure d&#x27;arrivée estimée, nombre de participants, prépaiement de jetons). | Page de récapitulatif et prépaiement de jetons |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>8</strong> | Vérifie l&#x27;établissement sélectionné et l&#x27;option de retrait au guichet. | Initialise les montants rapides de jetons (0 €, 50 €, 100 €, 200 €). | Page de récapitulatif et prépaiement de jetons |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>9</strong> | Indique 3 participants, choisit une arrivée à 20 h 30 et sélectionne un montant de prépaiement de 100 € en jetons pour les avoir dès l&#x27;arrivée. | Vérifie les disponibilités d&#x27;accueil du casino et affiche le récapitulatif complet de la visite (date, horaire, participants, montant fictif des jetons réservés). | Page de récapitulatif et prépaiement de jetons |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>10</strong> | Contrôle le récapitulatif affiché à côté du formulaire. | Active le bouton « Confirmer et prépayer ma visite simulée ». | Page de récapitulatif et prépaiement de jetons |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>11</strong> | Clique sur « Confirmer et prépayer ma visite simulée ». | Enregistre la réservation de visite simulée, génère le bon de retrait des jetons avec QR code fictif et affiche la confirmation. | Page de récapitulatif et prépaiement de jetons |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>12</strong> | Clique sur « Consulter dans mon espace client ». | Affiche la visite confirmée et le QR code de retrait dans le tableau de bord personnel. | Espace client — Tableau de bord | #### Extension &lt;code&gt;4.A&lt;/code&gt; — Aucun établissement ne correspond aux critères</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| N° | Acteur (Client) | Système (CasinoConnect) | Écran |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| --- | --- | --- | --- |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>4.A</strong> | Aucun établissement ne correspond aux critères saisis à l&#x27;étape 3. | Affiche un message explicatif bienveillant indiquant qu&#x27;aucun casino ne correspond exactement aux filtres et propose d&#x27;élargir le rayon géographique ou de réinitialiser les critères. | Page de recherche multicritères |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>4.A.1</strong> | Clique sur « Élargir la zone de recherche » pour inclure les communes voisines. | Actualise instantanément la liste des casinos disponibles sans réinitialiser les autres critères saisis. | Page de recherche multicritères | ---</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">2.2. Scénario 2 — Booster le référencement d&#x27;un établissement (Sponsoring pro)</h4>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li><strong>Auteur responsable :</strong> Florian Colom</li>
+<li><strong>Écran choisi :</strong> Page de configuration du sponsoring et devis personnalisé</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| Champ | Valeur |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| --- | --- |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Cas d&#x27;utilisation</strong> | Booster le référencement et la visibilité d&#x27;un établissement (Sponsoring) |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Acteur primaire</strong> | Responsable communication d&#x27;établissement (Sophie, 45 ans</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">RAPPORT <span class="text-xs font-normal text-slate-500">(1264 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Groupe :</strong> TD2 — TP4</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Nom du site :</strong> CasinoConnect</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Membres du groupe :</strong> Gabin, Matéi, Floriant</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Présentation du site</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">CasinoConnect est une plateforme web fictive dédiée à la découverte des casinos et à la préparation de visites ou d&#x27;événements privés. Elle s&#x27;adresse principalement aux clients qui souhaitent comparer les établissements et organiser leur venue, ainsi qu&#x27;aux responsables de casinos qui veulent promouvoir leur établissement. Les réservations et paiements présentés dans les scénarios sont simulés : le site sert ici de support à la conception de l&#x27;interface.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Objectifs utilisateurs — scénarios d&#x27;utilisation :</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. reserver son entrée (Rechercher un casino selon plusieurs critères, consulter sa fiche, puis réserver une visite avec un prépaiement fictif de jetons.)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. être mis en avant (En tant que responsable d&#x27;un casino, choisir une formule de mise en avant, configurer sa durée, consulter un devis et activer une mise en avant simulée.)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. privatiser salle VIP (Rechercher un établissement proposant des salons privés, configurer une soirée de groupe et envoyer une demande de réservation VIP.)à</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Personas</h3>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Persona 1 — Thomas, 32 ans : client salarié</h4>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li><strong>Profil :</strong> Client majeur qui souhaite organiser une sortie au casino entre amis.</li>
+<li><strong>Besoins :</strong> Trouver un établissement adapté à ses envies, comparer les casinos et préparer sa visite.</li>
+<li><strong>Objectifs :</strong> Filtrer les établissements selon ses jeux préférés (poker, roulette), consulter les services disponibles et réserver sa visite.</li>
+<li><strong>Attentes vis-à-vis de CasinoConnect :</strong> Gagner du temps à l&#x27;arrivée grâce à la réservation et au prépaiement fictif de jetons.</li>
+<li><strong>Scénarios concernés :</strong> Scénario 1 (réservation d&#x27;une visite) et scénario 3 (réservation d&#x27;un salon privé).</li>
+</ul>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Persona 2 — Sophie, 45 ans : responsable communication d&#x27;un casino</h4>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li><strong>Profil :</strong> Responsable de la communication d&#x27;un établissement partenaire.</li>
+<li><strong>Besoins :</strong> Améliorer la visibilité de son casino et attirer davantage de visiteurs, notamment en semaine.</li>
+<li><strong>Objectifs :</strong> Mettre en avant son établissement sur CasinoConnect grâce à une offre de sponsoring.</li>
+<li><strong>Attentes vis-à-vis de CasinoConnect :</strong> Choisir une formule de visibilité, personnaliser sa durée, consulter un devis et prévisualiser le badge « Sponsorisé » avant validation.</li>
+<li><strong>Scénario concerné :</strong> Scénario 2 (sponsoring professionnel).</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"># Scénario 1 : Aller dans un casino — Réservation de visite et prépaiement de jetons</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Étudiant responsable :</strong> Matéi</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Déroulement du scénario</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Le client clique sur « Trouver un casino &amp; Réserver une visite ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Le système affiche une page de recherche avec plusieurs filtres : zone géographique, affluence estimée, types de jeux, événements spéciaux et restauration.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Le client renseigne la ville, la date, l&#x27;affluence souhaitée, sélectionne les jeux Roulette et Poker, puis valide sa recherche. <strong>(Saisie complexe de données)</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Le système affiche les casinos correspondant aux critères. Les établissements sponsorisés sont mis en évidence.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">5. Le client clique sur « Aperçu rapide » pour consulter le Casino Grand Sud.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">6. Le système affiche les photos, les horaires, les avis et les actions possibles : « Voir plus », « Comparer » et « Réserver ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">7. Le client clique sur « Réserver ma visite ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">8. Le système affiche un formulaire comprenant l&#x27;heure d&#x27;arrivée estimée, le nombre de participants et une option de prépaiement de jetons.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">9. Le client indique 3 participants, une arrivée à 20 h 30 et un prépaiement fictif de 100 € en jetons.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">10. Le système vérifie les disponibilités d&#x27;accueil et affiche un récapitulatif de la réservation.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">11. Le client vérifie les informations et clique sur « Confirmer et prépayer ma visite simulée ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">12. Le système enregistre la réservation simulée, génère un bon de retrait de jetons fictif avec un QR code et affiche la confirmation dans l&#x27;espace client.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"># Scénario 2 : Booster le référencement d&#x27;un établissement — Sponsoring professionnel</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Étudiant responsable :</strong> Floriant</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Déroulement du scénario</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Le responsable de l&#x27;établissement clique sur l&#x27;onglet « Booster mon référencement / Sponsoring ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Le système affiche la page de configuration du sponsoring, avec les statistiques du casino et les offres de visibilité disponibles.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Le responsable met à jour les informations promotionnelles et choisit l&#x27;emplacement « Pack Accueil &amp; Tête de Recherche ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Le système affiche un panneau de devis personnalisé permettant de régler la durée et les options de renouvellement.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">5. Le responsable règle la durée sur « 1 mois », active le renouvellement automatique et clique sur « Calculer le devis personnalisé ». <strong>(Saisie complexe de données)</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">6. Le système calcule le montant selon la fréquentation moyenne, la notoriété et la durée choisie, puis affiche le devis et une projection des retombées.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">7. Le responsable clique sur « Prévisualiser le boost ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">8. Le système affiche un aperçu de la carte du casino avec un badge doré « Sponsorisé ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">9. Le responsable valide les conditions du devis et clique sur « Valider et payer le sponsoring ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">10. Le système affiche une page de paiement simulé avec le récapitulatif de facturation.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">11. Le responsable saisit des coordonnées bancaires fictives et clique sur « Confirmer le paiement ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">12. Le système valide la transaction fictive, active la mise en avant avec le badge « Sponsorisé » et redirige le responsable vers la page d&#x27;accueil.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"># Scénario 3 : Réserver un salon privé — Privatisation d&#x27;une salle VIP</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Étudiant responsable :</strong> Gabin</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Déroulement du scénario</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Le client clique sur « Réserver un salon privé VIP ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Le système affiche des filtres propres aux salons privés : secteur géographique, budget maximal, ambiance souhaitée et date.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Le client renseigne la ville, son budget maximal, choisit une ambiance haut de gamme, indique la date et lance la recherche.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Le système affiche les casinos partenaires proposant des salons privés disponibles.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">5. Le client sélectionne un établissement, par exemple le Casino Bellevue.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">6. Le système affiche les salons privés disponibles avec leur capacité maximale et leurs équipements.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">7. Le client sélectionne le « Salon Impérial ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">8. Le système affiche les caractéristiques du salon et un formulaire de configuration de la réservation de groupe.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">9. Le client indique 8 participants, sélectionne les jeux Roulette et Blackjack, choisit une durée de 3 heures et ajoute la prestation « Service de restauration VIP », puis valide sa demande. <strong>(Saisie complexe de données)</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">10. Le système vérifie la capacité du salon ainsi que la disponibilité des croupiers et des équipements, puis affiche un récapitulatif de la soirée privée.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">11. Le client vérifie les informations et clique sur « Confirmer ma demande de réservation ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">12. Le système enregistre la demande VIP simulée, bloque le créneau et affiche une confirmation dans le tableau de bord du client.</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Charte graphique</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La palette reprend les codes visuels associés à l&#x27;univers des casinos — élégance, sobriété et prestige — tout en conservant une interface lisible. Le fond reste sombre, les actions importantes ressortent en rouge et l&#x27;or est réservé aux éléments de mise en valeur.</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Palette de couleurs</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">*Remarque : les fonds colorés de ces encadrés sont des aperçus réalisés avec les couleurs prédéfinies de Notion. Les codes hexadécimaux indiqués sont les références exactes à reprendre dans Figma.*</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Polices de texte</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Titres — Montserrat</strong></p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Utilisation : grands titres, titres de sections et intitulés importants.</li>
+<li>Justification : ses formes géométriques et affirmées donnent une identité visuelle moderne et structurée, adaptée aux titres qui doivent être rapidement repérés.</li>
+<li>Caracteristiques :</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Textes et formulaires — Lexend</strong></p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Utilisation : paragraphes, descriptions des établissements, libellés de champs, formulaires et textes d&#x27;aide.</li>
+<li>Justification : cette police a été conçue pour favoriser le confort de lecture. Elle convient aux textes d&#x27;interface que l&#x27;utilisateur doit parcourir facilement.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">Scénario 3 - Réserver un salon privé <span class="text-xs font-normal text-slate-500">(418 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Acteur primaire :</strong> Client</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Système :</strong> CasinoConnect</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Schéma de l&#x27;écran de configuration</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Maquette fonctionnelle simplifiée — les valeurs sont illustratives.</p>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+┌──────────────────────────────────────────────────────┐
+│                    CASINOCONNECT                     │
+│                                                      │
+│           CONFIGURER VOTRE RÉSERVATION               │
+│                                                      │
+│  NOMBRE DE PARTICIPANTS                              │
+│  [  8  ]                                             │
+│                                                      │
+│  JEUX SOUHAITÉS                                      │
+│  [x] Roulette   [x] Blackjack   [ ] Poker            │
+│                                                      │
+│  DURÉE DE RÉSERVATION                                │
+│  [  2 heures  v ]                                    │
+│                                                      │
+│  PRESTATIONS COMPLÉMENTAIRES                         │
+│  [ ] Équipement supplémentaire                       │
+│  [ ] Service de restauration                         │
+│                                                      │
+│             [ VALIDER LA RÉSERVATION ]               │
+└──────────────────────────────────────────────────────┘
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Séquence nominale — 12 interactions</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Le client sélectionne la fonctionnalité « Réserver un salon privé ».</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Le système affiche les filtres de recherche des établissements.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Le client renseigne la zone géographique, son budget, l&#x27;ambiance recherchée et la date, puis lance la recherche.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Le système affiche les établissements correspondant aux critères.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">5. Le client sélectionne un établissement.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">6. Le système présente les salons privés disponibles dans cet établissement.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">7. Le client sélectionne un salon.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">8. Le système affiche les caractéristiques du salon et le formulaire de configuration de la réservation.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">9. Le client indique le nombre de participants, les jeux souhaités, la durée et les éventuelles prestations complémentaires, puis valide le formulaire. <strong>(Écran de saisie complexe)</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">10. Le système vérifie la capacité du salon et la disponibilité des éléments demandés, puis affiche un récapitulatif.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">11. Le client vérifie les informations et confirme sa demande.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">12. Le système enregistre la demande de réservation simulée et affiche une confirmation.</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Extension — Capacité du salon insuffisante</h3>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Si le nombre de participants indiqué dépasse la capacité maximale du salon sélectionné, le système affiche un message précisant la capacité maximale.</li>
+<li>Le système propose au client de consulter des salons plus grands, y compris dans un autre établissement.</li>
+<li>Le client choisit de changer d&#x27;établissement et sélectionne une nouvelle proposition.</li>
+<li>Le système affiche les informations du nouveau salon et actualise le récapitulatif.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Cette extension permet au client de conserver son projet de sortie en groupe sans devoir réduire le nombre de participants.</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma du parcours général</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+[Le client demande à réserver un salon privé]
+                    |
+                    v
+[Le système affiche les filtres de recherche]
+                    |
+                    v
+[Le client choisit la zone, le budget,
+ l&#x27;ambiance et la date]
+                    |
+                    v
+[Le système propose des établissements]
+                    |
+                    v
+[Le client sélectionne un établissement]
+                    |
+                    v
+[Le système affiche les salons privés disponibles]
+                    |
+                    v
+[Le client sélectionne un salon]
+                    |
+                    v
+[Le système affiche ses caractéristiques et le formulaire]
+                    |
+                    v
+[Le client configure la réservation de groupe
+ (participants, jeux, durée, prestations)]
+          (une seule interaction de saisie)
+                    |
+                    v
+[Le système vérifie la capacité et la disponibilité]
+                    |
+                    v
+[Le système affiche le récapitulatif]
+                    |
+                    v
+[Le client confirme la demande]
+                    |
+                    v
+[Le système enregistre et confirme]
+</code></pre>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Branche alternative : capacité insuffisante</h4>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+[Le client valide le formulaire de configuration]
+                    |
+                    v
+[La capacité du salon est dépassée]
+                    |
+                    v
+[Le système propose d&#x27;autres salons
+ dans d&#x27;autres établissements]
+                    |
+                    v
+[Le client choisit un autre établissement/salon]
+                    |
+                    v
+[Le système actualise les informations
+ et le récapitulatif]
+</code></pre></div></details>
+</section>
+<!-- OBSIDIAN_PERSONAL_NOTES_END -->
+</main>
 
     <!-- Payload JSON contenant les 3 niveaux -->
     <script>

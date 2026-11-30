@@ -302,7 +302,720 @@
             </div>
         </div>
 
-    </main>
+    <!-- OBSIDIAN_PERSONAL_NOTES_START -->
+<section id="obsidian-personal-notes" class="mt-8 p-6 rounded-2xl border border-slate-200 bg-white shadow-xs">
+<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4"><h2 class="text-lg font-bold text-slate-900">Notes de cours personnelles — R1.01</h2><span class="text-xs font-mono text-slate-500">Synchronisé depuis Obsidian le 30/11/2026 (12 note(s))</span></div>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TD 2 — Lundi 02-11 09h30-11h00 Salle TD 129 • MASSON <span class="text-xs font-normal text-slate-500">(1855 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[R1.01 : Algorithmique Impérative] --&gt; B[1. Variables &amp; Mémoire RAM]
+  A --&gt; C[2. Structures de Contrôle]
+  A --&gt; D[3. Modularité Logicielle]
+  B --&gt; B1[Déclaration : Allocation d Octets]
+  B --&gt; B2[Typage Fort &amp; Affectation]
+  B --&gt; B3[Résidus Binaires / Garbage Values]
+  C --&gt; C1[Aiguillage Conditionnel SI / SINON]
+  C --&gt; C2[Boucle POUR : Nb Itérations Connu]
+  C --&gt; C3[Boucle TANT QUE : Condition Dynamique]
+  D --&gt; D1[Fonction avec Return vs Procédure Void]
+  D --&gt; D2[Portée / Scope &amp; Cadre de Pile]
+  D --&gt; D3[Passage par Valeur vs Référence]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Les Fondements des Variables, Allocation Mémoire RAM et Typage Fort</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En informatique et en programmation impérative, une variable ne doit jamais être assimilée à un symbole mathématique abstrait. Il s&#x27;agit de la réservation concrète d&#x27;un espace physique adressable au sein de la mémoire vive (RAM) de l&#x27;ordinateur. Lors de la déclaration, le compilateur réserve un bloc fixe d&#x27;octets consécutifs dont la taille dépend du type spécifié : un type entier standard (int) réserve généralement 4 octets (32 bits), tandis qu&#x27;un nombre à virgule en double précision (double) en requiert 8 (64 bits).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le typage fort est le mécanisme de sécurité qui impose des règles strictes sur la manipulation de cet espace mémoire. Si une zone est typée comme entier, le processeur utilisera le codage binaire en complément à deux pour lire son contenu. L&#x27;affectation est l&#x27;opération d&#x27;écriture qui transfère des bits (0 et 1) dans ce bloc d&#x27;octets.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Une règle algorithmique fondamentale impose de NE JAMAIS lire la valeur d&#x27;une variable avant de l&#x27;avoir explicitement initialisée. Si cette règle n&#x27;est pas respectée, le programme ne restitue pas 0 par défaut : il lit l&#x27;état binaire brut de la RAM tel qu&#x27;il a été laissé par d&#x27;autres applications ayant occupé cet emplacement au préalable. Ce phénomène engendre des résidus binaires (&#x27;garbage values&#x27;), entraînant des dysfonctionnements non déterministes, des calculs erronés et de lourdes pertes de points en partiel.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Variable et Adresse RAM : Une variable n&#x27;est pas une simple inconnue mathématique abstraite, mais l&#x27;adresse physique d&#x27;une plage d&#x27;octets consécutifs réservée en mémoire vive.</li>
+<li>Déclaration vs Affectation : Déclarer aloue un bloc d&#x27;octets en RAM selon le type spécifié (ex: 4 octets pour un int, 8 octets pour un double) ; affecter y écrit la représentation binaire de la valeur.</li>
+<li>Typage Fort : Mécanisme d&#x27;intégrité mémoire interdisant les opérations et conversions implicites incohérentes entre types incompatibles pour éviter la corruption de données.</li>
+<li>Résidus Binaires (Garbage Values) : Risque critique lié à la lecture d&#x27;une variable non initialisée qui contient encore d&#x27;anciennes données laissées en RAM par d&#x27;autres processus.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Pilotage du Flux d&#x27;Exécution : Conditionnelles et Arbitrage Rigoureux des Boucles</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Par défaut, les instructions d&#x27;un programme s&#x27;exécutent de manière séquentielle, ligne après ligne. Les structures de contrôle permettent de rompre cette linéarité.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les structures conditionnelles évaluent un prédicat logique (expression booléenne vraie ou fausse) pour orienter le processeur vers le bloc d&#x27;instructions de la branche &#x27;ALORS&#x27; ou de la branche &#x27;SINON&#x27;.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour la répétition d&#x27;instructions, le développeur doit arbitrer rigoureusement entre deux types de structures itératives :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. La boucle POUR (FOR) : Elle est exclusivement réservée aux cas où le nombre total d&#x27;itérations est déterminé à l&#x27;avance (par exemple, parcourir les N éléments d&#x27;un tableau). Le compteur est géré de manière explicite et automatique à chaque tour.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. La boucle TANT QUE (WHILE) : Elle s&#x27;impose lorsque le nombre de répétitions est imprévisible et dépend d&#x27;une condition dynamique évaluée à chaque itération (ex: attente d&#x27;une saisie utilisateur conforme ou lecture jusqu&#x27;à une valeur sentinelle). La variable intervenant dans le test doit impérativement évoluer au sein du corps de la boucle. Si cette mise à jour est omise, la condition reste éternellement vraie, ce qui bloque le programme dans une boucle infinie saturant le processeur.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Aiguillage Conditionnel (SI... ALORS... SINON) : Interruption du flux séquentiel pour exécuter une branche de code spécifique selon l&#x27;évaluation logique d&#x27;une expression booléenne.</li>
+<li>Boucle POUR (FOR) : Structure itérative à compteur automatique, obligatoire lorsque le nombre d&#x27;itérations est fixe et connu avant d&#x27;entrer dans la boucle.</li>
+<li>Boucle TANT QUE (WHILE) : Structure itérative subordonnée à l&#x27;évaluation d&#x27;une condition logique avant chaque tour, indispensable lorsque le nombre de répétitions dépend d&#x27;un événement dynamique.</li>
+<li>Boucle Infinie : Dysfonctionnement majeur survenant lorsque la condition d&#x27;arrêt d&#x27;un TANT QUE ne subit aucune modification au sein du corps de la boucle.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Modularité Logicielle : Fonctions, Procédures, Portée (Scope) et Passage de Paramètres</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La modularité est une bonne pratique essentielle permettant de diviser un problème global en sous-problèmes élémentaires traités par des sous-programmes autonomes afin d&#x27;éviter le code monolithique illisible.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">On distingue deux types de sous-programmes :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>La Fonction : Elle produit un résultat et le renvoie à l&#x27;appelant via l&#x27;instruction &#x27;return&#x27;. Une fonction doit être considérée comme une expression possédant un type de retour bien défini.</li>
+<li>La Procédure : Elle ne retourne aucune valeur (type void en C++). Elle est utilisée pour exécuter des suites d&#x27;actions, comme l&#x27;affichage d&#x27;informations ou la modification directe de structures de données.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La Portée des variables (Scope) régit leur cycle de vie. Toute variable déclarée à l&#x27;intérieur d&#x27;un sous-programme est dite &#x27;locale&#x27;. Elle est allouée dans le cadre de pile (stack frame) du sous-programme au moment de son appel, puis automatiquement libérée de la mémoire lors de sa sortie.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le Passage de Paramètres détermine le comportement mémoire lors du transfert de données :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Passage par VALEUR : Le système effectue une copie binaire du contenu dans une nouvelle cellule mémoire. Toute modification opérée dans le sous-programme reste purement locale et n&#x27;impacte pas l&#x27;appelant.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Passage par RÉFÉRENCE : Le système transmet l&#x27;adresse mémoire (référence) de la variable d&#x27;origine. Le sous-programme agit directement sur le bloc mémoire de l&#x27;appelant : toute modification y est immédiate et définitive.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Modularité : Principe d&#x27;ingénierie logicielle visant à décomposer un problème complexe en sous-programmes autonomes, testables et réutilisables.</li>
+<li>Fonction vs Procédure : Une fonction effectue un calcul et retourne obligatoirement une valeur unique via l&#x27;instruction &#x27;return&#x27; ; une procédure réalise des traitements sans retour (type &#x27;void&#x27; en C++).</li>
+<li>Portée (Scope) &amp; Pile : Zone de visibilité d&#x27;une variable. Les variables locales sont allouées temporairement dans le cadre de pile (stack frame) à l&#x27;appel du sous-programme et détruites dès sa terminaison.</li>
+<li>Passage par Valeur vs Référence : Le passage par valeur travaille sur une copie binaire isolée ; le passage par référence transmet l&#x27;adresse mémoire directe de l&#x27;argument (dénoté &#x27;&amp;&#x27; en C++), autorisant la modification permanente de la variable originale.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TP 4 — Lundi 02-11 15h30-17h00 Salle TP Informatique • MASSON <span class="text-xs font-normal text-slate-500">(1462 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[R1.01 Algorithmique &amp; Développement] --&gt; B[Variables &amp; Mémoire RAM]
+  B --&gt; B1[Identificateur vs Adresse Hexadécimale]
+  B --&gt; B2[Typage Statique: Entier, Réel, Booléen, Chaîne]
+  B --&gt; B3[Déclaration vs Initialisation &amp; Bruit RAM]
+  A --&gt; C[Instruction d&#x27;Affectation :=]
+  C --&gt; C1[1. Évaluation de l&#x27;expression à droite]
+  C --&gt; C2[2. Écrasement irréversible à gauche]
+  A --&gt; D[Structures Conditionnelles]
+  D --&gt; D1[Aiguillage SI... ALORS... SINON]
+  D --&gt; D2[Évaluation Paresseuse / Court-Circuit]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Variables, Typage Statique et Modélisation de la Mémoire Vive (RAM)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En informatique impérative, le processeur manipule exclusivement des données stockées temporairement dans la mémoire vive (RAM). Pour affranchir le développeur de la gestion complexe d&#x27;adresses hexadécimales physiques illisibles, les langages de programmation introduisent la notion de variable. Déclarer une variable consiste à demander au système d&#x27;exploitation et au compilateur de réserver un emplacement mémoire et de lui associer un nom explicite (identificateur). Le type attribué remplit deux fonctions vitales : déterminer la quantité précise d&#x27;octets allouée en RAM et spécifier l&#x27;algorithme d&#x27;interprétation des bits par l&#x27;Unité Arithmétique et Logique (UAL). Déclarer une variable ne nettoie pas la mémoire : l&#x27;emplacement conserve les résidus binaires laissés par les applications précédentes. Tenter d&#x27;exploiter une variable non initialisée conduit à récupérer ce &#x27;bruit mémoire&#x27;, provoquant des dysfonctionnements imprévisibles et non reproductibles. Il s&#x27;agit d&#x27;une faute grave de logique sanctionnée en TP et lors des évaluations.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Identificateur vs Adresse RAM : Abstraction d&#x27;un emplacement hexadécimal complexe (ex: 0x7FFF5FBFF01C) par un nom explicite et lisible par l&#x27;humain.</li>
+<li>Typage statique : Contrat fixant la quantité d&#x27;octets réservée en RAM et la règle de décodage binaire par le processeur (ex: différencier l&#x27;entier 65 du caractère ASCII &#x27;A&#x27;).</li>
+<li>Déclaration vs Initialisation : Allouer la case mémoire (déclaration) versus y écrire sa toute première valeur explicitement garantie (initialisation).</li>
+<li>Bruit mémoire : Danger absolu des variables non initialisées qui contiennent des résidus de traitements antérieurs, entraînant un comportement indéterminé du programme.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. L&#x27;Instruction d&#x27;Affectation et le Séquencement Mémoire</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;affectation est l&#x27;instruction fondamentale qui modifie l&#x27;état interne de la mémoire RAM au cours de l&#x27;exécution d&#x27;un programme. Une écriture algorithmique telle que &#x27;x := x + 1&#x27; ne formalise aucunement une équation mathématique (qui n&#x27;aurait pas de solution), mais ordonne une séquence d&#x27;opérations matérielles strictes au processeur : 1. Extraire la valeur actuellement stockée à l&#x27;adresse &#x27;x&#x27;. 2. Additionner 1 à cette valeur au sein de l&#x27;UAL. 3. Écrire le nouveau résultat dans l&#x27;emplacement mémoire &#x27;x&#x27;, en écrasant irréversiblement l&#x27;ancienne valeur. Le membre de gauche doit impérativement désigner une variable réceptrice unique et ne peut jamais être une expression arithmétique.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Sens d&#x27;évaluation strict : L&#x27;affectation s&#x27;exécute impérativement de la DROITE vers la GAUCHE (Évaluation de l&#x27;expression -&gt; Stockage dans la variable à gauche).</li>
+<li>Écrasement irréversible : L&#x27;écriture d&#x27;une nouvelle valeur détruit la donnée qui était précédemment stockée dans la case mémoire.</li>
+<li>Opérateur d&#x27;affectation (:=) : Symbolique algorithmique choisie pour dissocier l&#x27;action séquentielle d&#x27;affecter de la relation d&#x27;égalité mathématique d&#x27;équilibre.</li>
+<li>Règle de la variable réceptrice : Seul un identificateur unique de variable réceptrice peut figurer à gauche d&#x27;une affectation (ex: &#x27;a + b := x&#x27; est une faute de syntaxe grave).</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Structures Conditionnelles et Évaluation Paresseuse (Court-Circuit Logique)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les structures conditionnelles (SI... ALORS... SINON) permettent à un programme d&#x27;adopter des comportements dynamiques fondés sur l&#x27;état des données. L&#x27;expression testée doit impérativement s&#x27;évaluer sous forme booléenne. Pour optimiser les cycles processeur et sécuriser l&#x27;exécution, les compilateurs appliquent le principe d&#x27;évaluation paresseuse (court-circuit) : dans une condition &#x27;A ET B&#x27;, si &#x27;A&#x27; est évalué à FAUX, la condition globale est irrévocablement FAUSSE, et &#x27;B&#x27; n&#x27;est même pas examiné par le processeur. Réciproquement, dans un &#x27;A OU B&#x27;, si &#x27;A&#x27; est VRAI, &#x27;B&#x27; est ignoré. Ce mécanisme permet de sécuriser le code, par exemple dans l&#x27;expression &#x27;SI (x != 0) ET (10 / x &gt; 1) ALORS&#x27;, où le second membre évitera le crash par division par zéro si x est nul.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Aiguillage logique : Branchement du flux d&#x27;instructions exécuté selon le résultat booléen (VRAI ou FAUX) d&#x27;une expression conditionnelle.</li>
+<li>Évaluation paresseuse (Court-circuit) : Optimisation processeur arrêtant l&#x27;évaluation logique dès que le résultat global de la condition est garanti.</li>
+<li>Sécurité à l&#x27;exécution : Emploi stratégique du court-circuit pour prévenir des erreurs critiques comme la division par zéro (ex: &#x27;SI x != 0 ET (10 / x) &gt; 1&#x27;).</li>
+<li>Indentation et style Allman : Alignement visuel strict et obligatoire pour délimiter la portée et l&#x27;imbrication des blocs d&#x27;instructions.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TP 4 — Mardi 03-11 14h00-15h30 Salle TP Informatique • MASSON <span class="text-xs font-normal text-slate-500">(1783 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Besoin : Répéter un bloc d instructions] --&gt; B{Nombre d itérations connu à l avance ?}
+  B -- Oui --&gt; C[Boucle POUR / for]
+  B -- Non --&gt; D{Exécution au moins 1 fois obligatoire ?}
+  D -- Oui --&gt; E[Boucle FAIRE... TANT QUE / do...while]
+  D -- Non --&gt; F[Boucle TANT QUE / while]
+  C --&gt; G[En-tête condensé : init, cond, inc]
+  E --&gt; H[Post-condition : point-virgule final obligatoire]
+  F --&gt; I[Pré-condition : initialisation préalable requise]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Utilité des structures itératives et principe DRY</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En programmation algorithmique et en langage C, répéter un bloc d&#x27;instructions ne doit jamais s&#x27;effectuer par du copier-coller de code. Si l&#x27;on doit traiter 10 000 éléments d&#x27;un tableau ou redemander une saisie jusqu&#x27;à obtenir une valeur correcte, dupliquer manuellement des lignes rend le programme lourd, illisible, impossible à maintenir et extrêmement vulnérable aux bogues. Les structures itératives (ou boucles) permettent d&#x27;exécuter de façon automatisée et répétée un même bloc d&#x27;instructions tant qu&#x27;une condition logique (expression booléenne) reste vérifiée.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Toute boucle algorithmique repose sur une mécanique à trois piliers indissociables :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. L&#x27;initialisation préalable : Définition des variables de contrôle avant d&#x27;entrer dans la boucle.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. La condition de maintien / sortie : Expression booléenne évaluée avant ou après chaque itération.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. La mise à jour de la variable de contrôle : Modification explicite (incrémentation, décrémentation, re-saisie) à l&#x27;intérieur du corps de la boucle.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Si le corps de la boucle omet de modifier la variable intervenant dans la condition d&#x27;arrêt, la condition reste indéfiniment VRAIE. Le programme s&#x27;exécute alors sans fin : c&#x27;est la boucle infinie, une erreur majeure fortement sanctionnée en contrôle continu et en partiel.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Principe DRY (Don&#x27;t Repeat Yourself) : Règle d&#x27;ingénierie logicielle interdisant la duplication manuelle de lignes de code.</li>
+<li>Condition d&#x27;arrêt : Expression booléenne évaluée pour déterminer la poursuite (VRAI) ou l&#x27;arrêt (FAUX) de l&#x27;itération.</li>
+<li>Variable de contrôle / Compteur : Variable modifiée au sein du corps de la boucle pour faire évoluer l&#x27;expression booléenne vers sa condition de sortie.</li>
+<li>Boucle infinie : Dysfonctionnement critique provoqué par l&#x27;omission de la mise à jour de la variable de contrôle, gelant le programme et saturant le processeur à 100%.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. La structure TANT QUE (while) : Pré-conditionnement</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La structure &#x27;while&#x27; est la boucle de référence lorsque le nombre exact d&#x27;itérations n&#x27;est pas connu à l&#x27;avance et dépend d&#x27;un événement dynamique externe (une saisie utilisateur, la lecture d&#x27;un fichier jusqu&#x27;à la fin, ou la réception d&#x27;un signal réseau).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Sa syntaxe en langage C respecte la structure suivante :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">while (condition)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">\{</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">/* Bloc d&#x27;instructions à répéter */</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">\}</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le test logique s&#x27;effectuant en amont de l&#x27;entrée dans le bloc, si la condition est évaluée à FAUX dès le premier contrôle, le corps de la boucle est totalement ignoré (exactement 0 itération). Deux erreurs fréquentes doivent être proscrites : l&#x27;omission d&#x27;initialiser la variable de condition avant la boucle (qui amène à tester des détritus mémoire) et l&#x27;oubli de sa réitération ou incrémentation au sein du corps du loop (qui provoque un blocage indéfini).</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Pré-conditionnement : L&#x27;expression booléenne est évaluée AVANT d&#x27;exécuter le bloc d&#x27;instructions.</li>
+<li>Intervalle d&#x27;itérations : De 0 à N passages (le corps peut ne jamais s&#x27;exécuter si la condition est fausse dès le départ).</li>
+<li>Initialisation préalable obligatoire : Les variables de condition doivent posséder une valeur définie avant l&#x27;instruction while.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. La structure FAIRE... TANT QUE (do-while) : Post-conditionnement</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">À la différence de la boucle &#x27;while&#x27;, la structure &#x27;do-while&#x27; garantit que l&#x27;ensemble des instructions contenues dans son bloc s&#x27;exécutera au moins une première fois avant que la condition logique ne soit contrôlée.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Sa syntaxe en langage C s&#x27;écrit :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">do</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">\{</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">/* Bloc d&#x27;instructions */</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">\}</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">while (condition);</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Cette boucle est l&#x27;outil algorithmique tout désigné pour la saisie sécurisée de données (validation de bornes numériques) et la gestion de menus interactifs. En effet, il est logiquement impossible de contrôler la validité d&#x27;une valeur saisie par un utilisateur avant de lui avoir demandé au moins une première fois de l&#x27;entrer au clavier.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le piège de syntaxe classique consiste à oublier le point-virgule final juste après <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">while (condition);</code>. Cet oubli constitue une faute de syntaxe stricte qui empêche la compilation du programme.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Post-conditionnement : L&#x27;expression booléenne est évaluée APRÈS chaque exécution du bloc d&#x27;instructions.</li>
+<li>Garantie d&#x27;exécution minimale : Le bloc d&#x27;instructions s&#x27;exécute au minimum 1 fois (intervalle de 1 à N itérations).</li>
+<li>Syntaxe C stricte : Obligation absolue d&#x27;apposer un point-virgule &#x27;;&#x27; immédiatement après la parenthèse fermante du while.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">4. La structure POUR (for) : Itération déterminée</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La structure &#x27;for&#x27; rationalise la mécanique itérative en réunissant les trois composantes clés d&#x27;une boucle sur une ligne d&#x27;en-tête unique.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Sa syntaxe en langage C s&#x27;écrit :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">for (initialisation ; condition ; incrémentation)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">\{</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">/* Bloc d&#x27;instructions */</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">\}</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le séquenceur interne d&#x27;une boucle &#x27;for&#x27; s&#x27;exécute selon un ordre immuable :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Exécution unique de l&#x27;expression d&#x27;initialisation.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Évaluation de la condition booléenne.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Si la condition est VRAIE, exécution du corps de la boucle.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Exécution de l&#x27;incrémentation (ou décrémentation).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">5. Retour à l&#x27;étape 2.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Bien que le langage C autorise l&#x27;omission de certaines parties (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">for(;;)</code> créant une boucle infinie), la norme d&#x27;écriture à l&#x27;IUT d&#x27;Anglet impose d&#x27;expliciter systématiquement les trois expressions afin de garantir une lisibilité optimale et d&#x27;éviter des comportements indéterminés.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>En-tête condensé : Centralise l&#x27;initialisation, la condition de maintien et la mise à jour sur une seule ligne.</li>
+<li>Nombre d&#x27;itérations déterminé : Structure privilégiée lorsque le nombre exact de répétitions est connu avant d&#x27;entrer dans la boucle.</li>
+<li>Portée (scope) : Possibilité de déclarer la variable d&#x27;itération directement dans l&#x27;en-tête (standard C99).</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TP 4 — Vendredi 23-10 09h30-11h00 Salle TP Informatique • MASSON <span class="text-xs font-normal text-slate-500">(1536 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Algorithmique &amp; Programmation R1.01] --&gt; B[Mémoire RAM &amp; Variables]
+  A --&gt; C[Structures Conditionnelles]
+  A --&gt; D[Structures Répétitives]
+  B --&gt; B1[Identificateur &amp; Typage Statique]
+  B --&gt; B2[Allocation Mémoire en Octets]
+  B --&gt; B3[Affectation Destructive &lt;-]
+  C --&gt; C1[Évaluation Booléenne VRAI/FAUX]
+  C --&gt; C2[Aiguillage SI / ALORS / SINON]
+  C --&gt; C3[Opérateurs Logiques ET / OU / NON]
+  D --&gt; D1[Boucle POUR : Itérations connues]
+  D --&gt; D2[Boucle TANT QUE : Condition dynamique]
+  D2 --&gt; D3[Prévention de la Boucle Infinie]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Les Variables, le Typage Statique et la Représentation en Mémoire RAM</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En programmation impérative, le processeur effectue l&#x27;ensemble de ses calculs et traitements sur des données conservées temporairement dans la mémoire vive (RAM). Pour éviter au développeur la manipulation d&#x27;adresses hexadécimales physiques complexes (ex: 0x7FFF5FBFF058), l&#x27;algorithmique introduit l&#x27;abstraction de la variable.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Toute variable doit obligatoirement être déclarée avant sa première utilisation. La déclaration ordonne au système de réserver un espace mémoire spécifique en associant un identificateur (son nom) à un type de donnée. Le typage fixe l&#x27;espace physique réservé : un entier standard (int) requiert 4 octets (32 bits), alors qu&#x27;un nombre réel à virgule flottante double précision (double) nécessite 8 octets (64 bits).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;opération d&#x27;affectation (notée &#x27;&lt;-&#x27; en pseudo-code ou &#x27;=&#x27; en C++) s&#x27;exécute selon une chronologie stricte en deux phases :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Évaluation complète : L&#x27;expression située à droite de l&#x27;opérateur est intégralement calculée par le processeur.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Écriture en mémoire : Le résultat obtenu est inscrit dans la case mémoire réservée à la variable située à gauche.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Cette seconde étape est dite &#x27;destructive&#x27; car l&#x27;ancienne valeur qui y était conservée est définitivement effacée et ne peut plus être récupérée.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Variable : Emplacement mémoire nommé (adresse abstraite dans la RAM) permettant de stocker et modifiere une valeur au cours de l&#x27;exécution.</li>
+<li>Typage Statique : Spécification explicite de la nature d&#x27;une donnée (ex: int, double, bool) fixant sa taille allouée en octets et les opérations valides dès la compilation.</li>
+<li>Affectation Destructive : Opération séquentielle évaluant d&#x27;abord intégralement l&#x27;expression de droite puis écrasant de façon irréversible la valeur contenue dans la variable de gauche.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Les Structures Conditionnelles et la Logique Booléenne</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Par défaut, l&#x27;exécution d&#x27;un programme s&#x27;effectue de manière linéaire et séquentielle, ligne après ligne. Les structures conditionnelles rompent cette séquentualité en offrant des branchements d&#x27;exécution alternatifs conditionnés par le résultat d&#x27;une évaluation booléenne.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le processeur évalue en premier lieu la condition logique : si celle-ci renvoie VRAI, les instructions contenues dans le bloc ALORS (if) sont exécutées et le bloc SINON (else) est complètement ignoré. Si la condition renvoie FAUX, l&#x27;exécution saute directement au bloc SINON (s&#x27;il existe) ou poursuit la suite séquentielle du code.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Lors de la conception algorithmique, il est fondamental de garantir l&#x27;exhaustivité des cas. Une erreur fréquente en partiel consiste à oublier de traiter des cas limites (ex: égalités exactes, valeurs négatives ou nulles), ce qui entraîne des comportements indéterminés de l&#x27;application.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Condition Booléenne : Expression logique s&#x27;évaluant exclusivement à VRAI (True) ou FAUX (False).</li>
+<li>Bloc SI / ALORS / SINON : Structure de branchement orientant le flux d&#x27;instructions selon le résultat du test booléen.</li>
+<li>Opérateurs Logiques (ET / &amp;&amp;, OU / ||, NON / !) : Connecteurs servant à combiner plusieurs conditions simples pour exprimer une décision complexe.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Les Structures Répétitives (Boucles POUR et TANT QUE)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les structures répétitives ou itératives permettent de réexécuter un même ensemble d&#x27;instructions sans dupliquer le code source. Le choix d&#x27;architecture entre une boucle POUR et une boucle TANT QUE dépend de la déterminabilité des itérations :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. La boucle POUR est préconisée lorsque le nombre de répétitions est fixé au départ (ex: parcourir les 500 étudiants d&#x27;une promotion). La variable de contrôle y est incrémentée automatiquement à chaque passage.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. La boucle TANT QUE s&#x27;impose lorsque la fin de la répétition dépend d&#x27;un événement dynamique ou d&#x27;une saisie utilisateur. La condition est contrôlée AVANT chaque itération : si elle est fausse dès le premier contrôle, le corps du TANT QUE s&#x27;exécute exactement 0 fois.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Règle d&#x27;or d&#x27;ingénierie : dans une boucle TANT QUE, au moins une variable engagée dans la condition de test doit obligatoirement être modifiée à l&#x27;intérieur du corps de la boucle pour garantir l&#x27;arrêt du programme et éviter le blocage du système.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Boucle POUR (FOR) : Structure itérative déterministe avec compteur automatique, réservée aux situations où le nombre d&#x27;itérations est fixe et connu au départ.</li>
+<li>Boucle TANT QUE (WHILE) : Structure itérative conditionnelle répétée tant qu&#x27;une expression reste vraie, adaptée aux répétitions indéterminées.</li>
+<li>Prévention de la Boucle Infinie : Règle d&#x27;ingénierie imposant de modifier au moins une variable de la condition de test à l&#x27;intérieur du corps du TANT QUE.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TP 4 — Vendredi 23-10 11h00-12h30 Salle TP Informatique • MASSON <span class="text-xs font-normal text-slate-500">(1513 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Recherche dans un Tableau] --&gt; B[Tableau Non Trié]
+  A --&gt; C[Tableau Trié]
+  B --&gt; D[Recherche Séquentielle / Linéaire]
+  D --&gt; E[Parcours case par case: 0 à n-1]
+  E --&gt; F[Complexité Pire Cas: O-n]
+  C --&gt; G[Recherche Dichotomique]
+  G --&gt; H[Paradigme Diviser pour Régner]
+  H --&gt; I[Pointeurs: debut, fin, milieu]
+  I --&gt; J[Réduction de l espace de 50% par itération]
+  J --&gt; K[Complexité Pire Cas: O-log2 n]
+  A --&gt; L[Arbitrage Algorithmique]
+  L --&gt; M[Recherche unique: Séquentielle O-n préférable]
+  L --&gt; N[Recherches multiples: Tri initial O-n log n amorti]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. La Recherche Séquentielle (ou Linéaire)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La recherche séquentielle est la méthode algorithmique la plus intuitive et universelle pour localiser un élément au sein d&#x27;un tableau. L&#x27;algorithme initialise un pointeur d&#x27;indice à 0 et parcourt successivement chaque case de la structure à l&#x27;aide d&#x27;une boucle. À chaque étape, une comparaison logique est effectuée entre la valeur contenue dans la case courante et la valeur recherchée (la cible).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Deux issues sont possibles :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Succès : La valeur contenue dans la case courante est égale à la cible. L&#x27;algorithme interrompt immédiatement son parcours et renvoie l&#x27;indice correspondant.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Échec : L&#x27;intégralité du tableau (de l&#x27;indice 0 à n-1) a été examinée sans trouver la cible. L&#x27;algorithme se termine et renvoie une valeur conventionnelle signifiant l&#x27;absence (généralement -1).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dans le pire des cas — c&#x27;est-à-dire si le tableau contient n éléments et que l&#x27;élément recherché se trouve à la toute dernière position (indice n-1) ou n&#x27;existe tout simplement pas —, l&#x27;algorithme doit réaliser exactement n comparaisons. La complexité temporelle est donc qualifiée de linéaire et notée O(n). Le principal avantage stratégique de cette approche réside dans son universalité : elle n&#x27;impose aucune contrainte de pré-traitement ni d&#x27;organisation préalable des données.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Parcours exhaustif et séquentiel du tableau du premier indice (0) au dernier (n-1)</li>
+<li>Absence totale de précondition : utilisable sur tableau trié ou non trié</li>
+<li>Complexité temporelle linéaire O(n) dans le pire des cas (élément en fin de tableau ou absent)</li>
+<li>Arrêt précoce dès que l&#x27;élément recherché est localisé (succès)</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. La Recherche Dichotomique (Principe du Diviser pour Régner)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La recherche dichotomique exploite la propriété de tri d&#x27;un tableau pour éliminer massivement des sous-ensembles d&#x27;éléments sans avoir à les examiner un par un. L&#x27;algorithme délimite la fenêtre de recherche active grâce à deux pointeurs d&#x27;indices : &#x27;debut&#x27; (initialisé à 0) et &#x27;fin&#x27; (initialisé à n-1).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">À chaque itération de la boucle de recherche, l&#x27;algorithme calcule l&#x27;indice central par division entière : milieu = (debut + fin) / 2. Il compare ensuite la valeur T[milieu] avec la cible recherchée :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Si T[milieu] == cible : L&#x27;élément est localisé, la recherche s&#x27;arrête avec succès (pos = milieu).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Si cible &lt; T[milieu] : La valeur recherchée ne peut se trouver que dans la moitié gauche du sous-tableau. On restreint la zone active en déplaçant le pointeur de fin : fin = milieu - 1.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Si cible &gt; T[milieu] : La valeur recherchée ne peut résider que dans la moitié droite. On adapte le pointeur de début : debut = milieu + 1.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le processus s&#x27;itère tant que debut &lt;= fin et que l&#x27;élément n&#x27;a pas été trouvé. En divisant par deux la zone de recherche à chaque itération, l&#x27;algorithme atteint une complexité logarithmique O(log2 n). Par exemple, pour un tableau trié de 1 000 000 d&#x27;éléments, 20 comparaisons suffisent au maximum (car 2\^20 ≈ 1 048 576), contre 1 000 000 d&#x27;opérations pour une recherche séquentielle classique.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Précondition stricte et obligatoire : le tableau doit être préalablement trié</li>
+<li>Paradigme Diviser pour Régner : réduction de 50 % de la zone de recherche à chaque itération</li>
+<li>Gestion dynamique de 3 pointeurs d&#x27;indices : debut, fin et milieu = (debut + fin) / 2</li>
+<li>Complexité temporelle logarithmique O(log2 n) au pire des cas (20 comparaisons max pour 1 000 000 d&#x27;éléments)</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Arbitrage Algorithmique et Analyse de Performance</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En informatique et en ingénierie logicielle, le choix d&#x27;un algorithme ne dépend pas uniquement de sa vitesse idéale dans le meilleur des cas, mais exige l&#x27;évaluation du contexte opérationnel global. Bien que la recherche dichotomique présente une complexité logarithmique très favorable O(log n), elle impose la précondition d&#x27;un tableau trié. Or, trier un tableau désordonné coûte au mieux O(n log n) opérations (via le Tri Fusion ou le Tri Rapide).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Trois scénarios guident le choix de l&#x27;ingénieur :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Recherche ponctuelle (unique) sur un tableau non trié : Exécuter directement une recherche séquentielle O(n) est plus économique que de trier le tableau pour n&#x27;effectuer qu&#x27;une seule recherche dichotomique, car O(n) &lt; O(n log n + log n).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Tableau déjà trié : La recherche dichotomique en O(log n) s&#x27;impose comme le choix optimal absolu.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Tableau statique soumis à de très nombreuses requêtes (k recherches) : Effectuer le tri initial en O(n log n) une fois pour toutes est hautement rentable, car le coût total O(n log n + k * log n) devient extrêmement inférieur à k * O(n) lorsque le nombre k de requêtes grandit.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Coût du tri préalable : trier un tableau non ordonné nécessite au mieux une complexité O(n log n)</li>
+<li>Recherche ponctuelle (unique) : la recherche séquentielle O(n) est plus rapide que de trier puis chercher (O(n log n + log n))</li>
+<li>Recherches multiples (k requêtes) : l&#x27;investissement d&#x27;un tri initial O(n log n) est rapidement amorti par k recherches dichotomiques en O(log n)</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">AMPHI MASSON 16-11 R1.01 partie 2 <span class="text-xs font-normal text-slate-500">(1642 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5">une eval en janvier</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">au total coef 40</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">comment separer code dans plusieurs fichiers</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">modules = separer un gros code en plus petits fichiers et regroupe plusieurs sous problemes dans un fichier unique</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">ensuite l appli va appeller</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">TAD =</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">#include NomDuFichier</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">perdet de reajouter la compilation du fichier a l endroit ou la directive apparait</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">le fichier d entete on l appelle interface et ont y met les modules</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">include .ch.cpp</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">dans .h qus kes declarations des sous problemes</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">limite arborressance non existante ( a voir selon les exploitations )</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">connaitres regles de portes page 23 tres IMPORTANT</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">fracsom dans main il a une porte que du moment declarée jusqu a la fin du clode</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">i dans for donc valide que dans for</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">racine de 2 dans le corps du module</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">fract parametre de la fonction</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">le type fraction ligne ou definiy jusqu en bas</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">aistream au debut du corps</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">type abstrait de donnée =</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">primitive d un int =</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">PARTIE 2</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Architecture Logicielle C++] --&gt; B[Modularité &amp; Fichiers]
+  A --&gt; C[Types Abstraits de Données - TAD]
+  A --&gt; D[Règles de Portée - Scope]
+  B --&gt; B1[Fichier Interface .h
+Declarations &amp; Prototypes]
+  B --&gt; B2[Fichier Implémentation .cpp
+Code des sous-problèmes]
+  C --&gt; C1[Structure de données
+ex: struct Fraction]
+  C --&gt; C2[Primitives &amp; Opérations
+ex: additionner, afficher]
+  D --&gt; D1[Portée Bloc / Locale
+main, corps de boucle for]
+  D --&gt; D2[Portée Paramètre
+Fonctions et sous-problèmes]
+  D --&gt; D3[Portée Fichier / Global
+Définitions de types struct]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. La Modularité : Structuration en Fichiers d&#x27;Interface (.h) et d&#x27;Implémentation (.cpp)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En informatique algorithmique, concevoir une application professionnelle exige de diviser un problème complexe en sous-problèmes plus simples. Conserver l&#x27;ensemble du code dans le fichier <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">main.cpp</code> engendre une dette technique majeure et empêche le travail en équipe. La modularité apporte une solution en isolant chaque responsabilité.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Chaque module C++ se décompose en deux fichiers distincts :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. L&#x27;Interface (.h) : Elle constitue le contrat d&#x27;utilisation du module. Elle permet à l&#x27;utilisateur du module de connaître les sous-problèmes disponibles sans se soucier du détail d&#x27;exécution. On y place exclusivement les définitions de types (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">struct</code>) et les prototypes des fonctions.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. L&#x27;Implémentation (.cpp) : Elle héberge le code algorithmique réel. Elle doit impérativement inclure son propre fichier d&#x27;en-tête via <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">#include &quot;NomDuModule.h&quot;</code> afin de garantir la cohérence des signatures.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Il est fondamental d&#x27;éviter d&#x27;inclure des fichiers d&#x27;implémentation (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">.cpp</code>) via <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">#include</code>. Inclure un fichier d&#x27;implémentation recopie le code exécutable, ce qui provoque des erreurs de redéfinition (double symbole) lors de l&#x27;édition de liens (linker).</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Module : Regroupement cohérent de sous-problèmes répondant à un besoin fonctionnel spécifique.</li>
+<li>Fichier d&#x27;Interface (.h) : Fichier d&#x27;en-tête contenant la déclaration &#x27;ce que fait le module&#x27; (prototypes des sous-problèmes et structures de données).</li>
+<li>Fichier d&#x27;Implémentation (.cpp) : Fichier source contenant le corps des sous-problèmes &#x27;comment le fait le module&#x27;.</li>
+<li>Directive #include : Commande du préprocesseur qui recopie textuellement le contenu d&#x27;un fichier source à l&#x27;endroit exact de son appel avant la phase de compilation.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Types Abstraits de Données (TAD) et Primitives</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les types primitifs fournis nativement par le langage (comme <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">int</code>, <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">float</code>, <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">bool</code>, <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">char</code>) disposent d&#x27;opérateurs arithmétiques prédéfinis (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">+</code>, <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">-</code>, <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">*</code>, <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">/</code>). Dès qu&#x27;un problème algorithmique nécessite une représentation plus riche (par exemple une <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">Fraction</code>, une <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">Date</code>, ou un <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">CompteBancaire</code>), il devient nécessaire de créer un Type Abstrait de Données (TAD).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Un TAD se définit par deux composantes indissociables :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Sa représentation de données : Généralement une <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">struct</code> regroupant les variables membres (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">numerateur</code> et <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">denominateur</code> pour une fraction).</li>
+<li>Ses primitives : Les sous-problèmes associés qui réalisent les opérations (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">creerFraction</code>, <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">additionner</code>, <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">afficher</code>).</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;intérêt principal du TAD est d&#x27;empêcher les manipulations invalides ou incohérentes (par exemple, autoriser la création d&#x27;une fraction avec un dénominateur nul).</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Type Abstrait de Données (TAD) : Encapsulation logique regroupant une structure de données et les opérations autorisées sur celle-ci.</li>
+<li>Primitives : Ensemble de sous-problèmes fondamentaux conçus pour manipuler et modifier la structure d&#x27;un TAD en préservant son intégrité mathématique ou logique.</li>
+<li>Abstraction : Principe consistant à cacher la complexité interne des données pour ne manipuler les objets qu&#x27;à travers un ensemble d&#x27;opérations sécurisées.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Règles de Portée des Identificateurs (Scoping)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le respect des règles de portée (référencées page 23 du support de cours) est crucial pour la gestion de la mémoire et la prévention des bugs d&#x27;écrasement de données. Le compilateur attribue une durée de vie et un espace de visibilité à chaque identificateur selon son lieu de déclaration :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Variable locale dans <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">main</code> (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">fracsom</code>) : Accessible de sa ligne de déclaration jusqu&#x27;à la fin du bloc <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">main</code>.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Variable d&#x27;itération (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">i</code> dans <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">for (int i = 0; ...)</code> ) : Valide exclusivement à l&#x27;intérieur des accolades de la boucle <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">for</code>. Dès la fin du traitement de la boucle, la variable <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">i</code> est détruite de la mémoire.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Paramètre de fonction (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">fract</code>) : N&#x27;existe que pendant l&#x27;exécution du sous-problème.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Portée des définitions de types (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">struct Fraction</code>) : Déclaré généralement dans le fichier d&#x27;en-tête <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">.h</code>, le type est utilisable dès sa déclaration et sur toute la suite du fichier.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Portée (Scope) : Zone du code source où un identificateur (variable, paramètre, type) est connu, accessible et valide en mémoire.</li>
+<li>Portée Locale / Bloc : Variable déclarée dans un bloc de code limité par des accolades <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">\{\}</code>. Elle naît à sa ligne de déclaration et meurt à l&#x27;accolade fermante du bloc.</li>
+<li>Portée de Boucle for : Variable d&#x27;itération déclarée dans le contrôle d&#x27;une boucle (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">int i</code>). Sa portée est strictement limitée aux instructions de la boucle.</li>
+<li>Portée de Paramètre : Argument de fonction valide uniquement du début jusqu&#x27;à la fin de l&#x27;exécution du sous-problème.</li>
+<li>Portée de Type : Structure de données (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">struct</code>) valide de sa ligne de définition jusqu&#x27;au bas du fichier source ou des fichiers l&#x27;incluant.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">AMPHI MASSON 24-11 <span class="text-xs font-normal text-slate-500">(927 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5">complexité temporelle = temps que mes un programme a s executer</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">complexité spaciale = la place que prends le programme</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">complexite cyclomatique = nombre de chemin d execution</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">complexite tres importante quand on traite un gros code/fichier</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">la complexite permet de choisir entre deux programme similaire ex echanges de valeurs</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">echanger( a, b )</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">z←a, a←b, b←z</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Complexité Algorithmique] --&gt; B[Complexité Temporelle]
+  A --&gt; C[Complexité Spatiale]
+  A --&gt; D[Complexité Cyclomatique]
+  B --&gt; B1[Nombre d&#x27;instructions / Temps d&#x27;exécution]
+  C --&gt; C1[Occupation mémoire / Variables tampons]
+  D --&gt; D1[Nombre de chemins d&#x27;exécution / Maintenabilité]
+  A --&gt; E[Critère de choix]
+  E --&gt; E1[Permutation de variables O 1]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Les trois dimensions de la complexité algorithmique</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Lorsqu&#x27;on développe un algorithme, l&#x27;exactitude fonctionnelle n&#x27;est que la première étape. Pour traiter de grands volumes de données (fichiers de plusieurs millions de lignes ou bases de données volumineuses), l&#x27;efficacité de l&#x27;algorithme devient critique. La complexité temporelle permet d&#x27;anticiper la croissance du temps d&#x27;exécution lorsque le volume d&#x27;entrée augmente. La complexité spatiale garantit que le programme ne saturera pas la mémoire vive (RAM) de l&#x27;ordinateur, évitant ainsi le plantage du système. Enfin, la complexité cyclomatique évalue la qualité structurelle du code : un algorithme comportant une multitude de conditions imbriquées possède un nombre très élevé de chemins d&#x27;exécution, ce qui le rend extrêmement difficile à tester intégralement, à maintenir et à déboguer.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Complexité Temporelle : Mesure quantitative du nombre d&#x27;opérations élémentaires effectuées en fonction de la taille des données d&#x27;entrée N.</li>
+<li>Complexité Spatiale : Quantité de mémoire (RAM, variables simples, tableaux) réquisitionnée pendant l&#x27;exécution du programme.</li>
+<li>Complexité Cyclomatique : Métrique quantifiant le nombre de chemins d&#x27;exécution linéairement indépendants dans le graphe de contrôle (liée aux IF, SWITCH, boucles).</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Comparaison et choix algorithmique : Le cas de la permutation de deux valeurs</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour illustrer comment la complexité guide nos choix algorithmiques, nous étudions le problème classique de la permutation de deux variables &#x27;a&#x27; et &#x27;b&#x27;. Si l&#x27;on affecte directement &#x27;b&#x27; dans &#x27;a&#x27; (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">a = b</code>), la valeur initiale de &#x27;a&#x27; est définitivement perdue. Il est donc indispensable d&#x27;utiliser une variable temporaire &#x27;z&#x27; pour sauvegarder l&#x27;ancienne valeur de &#x27;a&#x27;. Le processus s&#x27;effectue en trois étapes séquentielles : 1) Sauvegarde de &#x27;a&#x27; dans &#x27;z&#x27; (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">z &lt;- a</code>), 2) Copie de &#x27;b&#x27; dans &#x27;a&#x27; (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">a &lt;- b</code>), 3) Restitution de &#x27;z&#x27; dans &#x27;b&#x27; (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">b &lt;- z</code>). Ce traitement possède une complexité temporelle constante de 3 affectations élémentaires et une complexité spatiale additionnelle constante correspondant à la réservation d&#x27;une unique variable entière.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Variable tampon (ou variable temporaire) : Emplacement mémoire intermédiaire utilisé pour sauvegarder temporairement une valeur avant d&#x27;écraser la variable source.</li>
+<li>Coût d&#x27;exécution constant O(1) : Algorithme dont le nombre d&#x27;instructions et la mémoire consommée ne dépendent pas de la taille d&#x27;une structure de données extérieure.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">CC — Jeudi 05-11 08h00-08h30 Salle TP Informatique • Contrôle Continu <span class="text-xs font-normal text-slate-500">(1714 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Programmation impérative R1.01] --&gt; B[Variables &amp; Mémoire RAM]
+  A --&gt; C[Types Primitifs &amp; Capacité]
+  A --&gt; D[Structures Conditionnelles]
+  B --&gt; B1[Adresse Mémoire Hexadécimale]
+  B --&gt; B2[Nom Symbolique &amp; Typage]
+  B --&gt; B3[Affectation Destructive]
+  C --&gt; C1[Entiers: Dépassement / Overflow]
+  C --&gt; C2[Flottants: Norme IEEE 754 &amp; Imprécisions]
+  C --&gt; C3[Devises: Stockage en Centimes]
+  D --&gt; D1[Branchements SI / SINON SI / SINON]
+  D --&gt; D2[Évaluation Paresseuse Short-Circuit]
+  D2 --&gt; D3[Sécurisation contre Pointeurs Nuls &amp; Divisions par Zéro]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Le Concept de Variable et le Modèle Mémoire (RAM)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour qu&#x27;un programme informatique puisse exécuter des calculs et manipuler des données, le processeur doit lire et écrire temporairement des informations dans la mémoire vive (RAM). La variable est l&#x27;abstraction matérielle fondamentale qui permet au développeur d&#x27;interagir avec la RAM sans manipuler directement des adresses hexadécimales physiques complexes.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Une variable se définit obligatoirement par quatre propriétés indissociables :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Le Nom (ou identificateur) : réservé au développeur pour faire référence à l&#x27;information dans le code source.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. L&#x27;Adresse Mémoire : la position physique réelle sur la barrette de RAM attribuée par le système d&#x27;exploitation.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Le Type : indique au compilateur le nombre précis d&#x27;octets à réserver (ex: 4 octets pour un &#x27;int&#x27; 32 bits) et la règle de décodage des bits.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. La Valeur : la séquence binaire (motif de 0 et de 1) actuellement inscrite dans cet espace.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Lors d&#x27;une affectation (ex: &#x27;a = 5&#x27;), l&#x27;ordinateur se rend à l&#x27;adresse mémoire associée au nom &#x27;a&#x27; et y enregistre la représentation binaire de 5. Si une nouvelle affectation a lieu (&#x27;a = 12&#x27;), la valeur 5 est définitivement effacée et remplacée. La mémoire vive ne conserve aucun historique des états antérieurs.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Variable (Abstraction RAM) : Emplacement réservé en mémoire vive caractérisé par 4 propriétés indissociables.</li>
+<li>Les 4 propriétés d&#x27;une variable : Adresse physique (ex: 0x7FFF5FBFF05C), Nom symbolique (identificateur), Type (taille et décodage) et Valeur (contenu binaire).</li>
+<li>Affectation Destructive : Opération d&#x27;écriture binaire qui efface et remplace irréversiblement l&#x27;ancienne valeur contenue dans la case mémoire.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Types Primitifs, Représentation Binaire (IEEE 754) et Gestion du Dépassement (Overflow)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le choix du type de donnée conditionne la capacité mémoire allouée et la plage de valeurs représentables. Un octet (8 bits) permet de coder 2\^8 = 256 combinaisons distinctes. Un entier signé sur 32 bits (&#x27;int&#x27;) s&#x27;étend de -2 147 483 648 à +2 147 483 647. Lorsqu&#x27;un calcul dépasse cette limite maximale, le bit de poids fort est tronqué et la valeur &#x27;boucle&#x27; brutalement vers la limite négative minimale : c&#x27;est l&#x27;overflow.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Concernant les nombres réels à virgule, les ordinateurs mettent en œuvre la norme IEEE 754. De même que 1/3 n&#x27;a pas de représentation décimale finie en base 10 (0,3333...), des nombres réels simples comme 0.1 ou 0.2 n&#x27;ont pas d&#x27;équivalent exact en base 2 (fractions périodiques infinies en binaire). Ainsi, l&#x27;opération (0.1 + 0.2) produit 0.30000000000000004 dans la mémoire de la machine.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Il est par conséquent strictement proscrit de comparer deux flottants avec l&#x27;opérateur d&#x27;égalité stricte &#x27;==&#x27; en partiel ou en projet. Pour valider l&#x27;égalité entre deux réels, il faut vérifier que la valeur absolue de leur différence est inférieure à une tolérance epsilon (ex: std::abs(a - b) &lt; 0.00001). Enfin, pour éviter les erreurs accumulées d&#x27;arrondi binaire, toute application financière doit stocker les sommes sous forme d&#x27;entiers représentant des centimes.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Dépassement de capacité (Overflow) : Phénomène se produisant lors du dépassement de la borne maximale d&#x27;un type entier, provoquant le basculement brut du motif binaire vers la borne minimale négative.</li>
+<li>Norme IEEE 754 : Standard informatique d&#x27;encodage des flottants en base 2 causant des approximations d&#x27;arrondi sur les fractions décimales non représentables exactement.</li>
+<li>Interdiction de l&#x27;égalité stricte (==) sur les flottants : Obligation d&#x27;évaluer la différence absolue entre deux réels avec un seuil de tolérance epsilon (std::abs(a - b) &lt; epsilon).</li>
+<li>Règle de gestion financière : Interdiction d&#x27;utiliser des flottants pour représenter des montants monétaires ; obligation d&#x27;employer des entiers exprimés en centimes.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Structures Conditionnelles et Évaluation Paresseuse (Short-Circuit)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Par défaut, les instructions d&#x27;un programme s&#x27;exécutent de façon séquentielle, ligne par ligne de haut en bas. Les structures conditionnelles permettent d&#x27;introduire une logique décisionnelle en modifiant ce parcours selon la valeur de vérité (VRAI ou FAUX) d&#x27;une condition.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;évaluation paresseuse (ou court-circuit) est un mécanisme d&#x27;optimisation fondamentale du processeur lors du traitement des opérateurs logiques ET (&amp;&amp;) et OU (||) :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Dans une condition &#x27;(A &amp;&amp; B)&#x27;, si &#x27;A&#x27; est FAUX, l&#x27;expression globale est obligatoirement FAUSSE ; le processeur n&#x27;évalue même pas &#x27;B&#x27;.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Dans une condition &#x27;(A || B)&#x27;, si &#x27;A&#x27; est VRAI, l&#x27;expression globale est obligatoirement VRAIE ; le processeur n&#x27;évalue pas &#x27;B&#x27;.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Outre l&#x27;optimisation des temps de calcul, l&#x27;évaluation paresseuse sécurise l&#x27;exécution en empêchant des crashs graves (ex: tester qu&#x27;un pointeur ou un objet n&#x27;est pas nul avant d&#x27;accéder à ses membres, ou vérifier qu&#x27;un dénominateur est non nul avant une division).</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Branchements conditionnels (SI / SINON SI / SINON) : Structures de contrôle déviant le flux séquentiel naturel d&#x27;exécution selon l&#x27;évaluation d&#x27;une expression booléenne.</li>
+<li>Évaluation Paresseuse (Short-Circuit Evaluation) : Interruption immédiate de l&#x27;évaluation d&#x27;un test logique dès que son résultat global final est mathématiquement garanti.</li>
+<li>Sécurisation du code : Utilisation du short-circuit pour prévenir la lecture de pointeurs nuls ou les divisions par zéro.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">CC — Jeudi 05-11 08h30-09h00 Salle TP Informatique • Contrôle Continu <span class="text-xs font-normal text-slate-500">(1654 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Structures Répétitives / Boucles] --&gt; B[Itération Bornée]
+  A --&gt; C[Itération Non Bornée]
+  B --&gt; D[Boucle POUR : Nb d&#x27;itérations connu d&#x27;avance]
+  C --&gt; E[Boucle TANT QUE : Pré-condition, 0 à N itérations]
+  C --&gt; F[Boucle RÉPÉTER... JUSQU&#x27;À : Post-condition, 1 à N itérations]
+  A --&gt; G[Preuves Algorithmiques]
+  G --&gt; H[Variant de Boucle : Entier strictement décroissant &amp; minoré -&gt; Terminaison]
+  G --&gt; I[Invariant de Boucle : Propriété logique stable -&gt; Correction]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Typologie des Boucles et Critères de Choix Algorithmique</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En programmation, une structure de contrôle itérative permet de répéter un traitement un certain nombre de fois sans dupliquer le texte du code source. Le choix d&#x27;une structure itérative repose sur deux questions logiques fondamentales :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Connaît-on le nombre d&#x27;itérations à l&#x27;avance ?</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Si le nombre de tours est déterminé avant le début du traitement (ex: parcourir un tableau de 50 éléments ou traiter N étudiants), on utilise une boucle &#x27;POUR&#x27;. La structure gère automatiquement l&#x27;initialisation, l&#x27;incrémentation de l&#x27;indice et le test de sortie.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Si le nombre de tours dépend d&#x27;un événement dynamique, combien de fois au minimum le traitement doit-il s&#x27;exécuter ?</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Si la condition peut être fausse dès le début et que le traitement ne doit pas s&#x27;exécuter dans ce cas, on utilise la boucle &#x27;TANT QUE&#x27; (0 à N exécutions possible). Si le traitement doit obligatoirement être appliqué au moins une fois avant de pouvoir tester la condition de sortie (ex: afficher un menu interactivement ou effectuer un contrôle de saisie utilisateur), on utilise la boucle &#x27;RÉPÉTER... JUSQU&#x27;À&#x27; (1 à N exécutions).</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Anti-pattern du Copier-Coller : Dupliquer du code le rend rigide, illisible et inmaintenable face à des volumes de données variables.</li>
+<li>Itération Bornée (POUR) : Structure employée lorsque le nombre d&#x27;itérations est fixe et connu avant d&#x27;entrer dans la boucle.</li>
+<li>Itération Non Bornée à Pré-condition (TANT QUE) : La condition logique est évaluée AVANT chaque tour ; le bloc s&#x27;exécute de 0 à N fois.</li>
+<li>Itération Non Bornée à Post-condition (RÉPÉTER... JUSQU&#x27;À) : Le bloc d&#x27;instructions s&#x27;exécute D&#x27;ABORD, puis la condition d&#x27;arrêt est testée ; garantit au moins 1 exécution (1 à N fois).</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Preuve Formelle de Terminaison : Le Variant de Boucle</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour prouver scientifiquement qu&#x27;un algorithme ne restera pas bloqué indéfiniment dans une boucle non bornée, l&#x27;informaticien doit formaliser un &#x27;variant de boucle&#x27;. Mathématiquement, la preuve s&#x27;appuie sur le théorème du bon ordre des entiers naturels : il est impossible de construire une suite d&#x27;entiers naturels qui soit à la fois infinie, strictement décroissante et minorée.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour établir une preuve de terminaison valide, il faut démontrer deux propriétés :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Décroissance stricte : À chaque itération, la valeur du variant diminue strictement d&#x27;au moins une unité (\$V_\{k+1\} \\le V_k - 1\$).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Minoration / Seuil : Il existe une constante entière \$M\$ (souvent 0) telle que dès que \$V \\le M\$, la condition de continuation de la boucle devient obligatoirement fausse.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Si ces deux critères sont remplis, la terminaison de la boucle en un nombre fini d&#x27;étapes est mathématiquement garantie.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Boucle Infinie : Dysfonctionnement critique provoquant le gel complet d&#x27;une application lorsque la condition de sortie n&#x27;est jamais atteinte.</li>
+<li>Variant de Boucle : Grandeur entière calculée sur les variables de l&#x27;algorithme qui mesure la &#x27;distance&#x27; restante jusqu&#x27;à l&#x27;arrêt.</li>
+<li>Décroissance Stricte : Propriété imposant au variant de diminuer d&#x27;au moins 1 entier à chaque passage dans la boucle (V_\{k+1\} &lt; V_k).</li>
+<li>Minorant : Valeur plancher (généralement 0) en dessous de laquelle le variant ne peut descendre sans violer la condition de maintien.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Preuve Formelle de Correction : L&#x27;Invariant de Boucle</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Prouver qu&#x27;une boucle s&#x27;arrête (terminaison) est nécessaire mais insuffisant : il faut également prouver qu&#x27;elle produit le résultat exact attendu (correction). C&#x27;est le rôle de l&#x27;invariant de boucle, dont la logique s&#x27;apparente directement à une démonstration par récurrence :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Initialisation : On établit que la propriété \$P\$ est vraie avant d&#x27;entrer dans la boucle (\$k=0\$).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Conservation : On suppose \$P\$ vraie au début d&#x27;une itération \$k\$. On montre qu&#x27;après exécution des instructions du corps de la boucle, \$P\$ demeure vraie pour l&#x27;étape \$k+1\$.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Conclusion : Lorsque la boucle se termine, la condition de maintien \$C\$ devient fausse (soit \$\\neg C\$). Puisque l&#x27;invariant \$P\$ est toujours vrai, la conjonction logique \$(P \\land \\neg C)\$ permet de déduire formellement que la variable de sortie contient la valeur exacte exigée par le problème.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Invariant de Boucle : Assertion ou propriété logique qui demeure VRAIE avant le début de la boucle, après chaque itération, et à la sortie.</li>
+<li>Initialisation : Démonstration que l&#x27;invariant est vrai dès l&#x27;état initial des variables, avant la première itération.</li>
+<li>Conservation (Hérédité) : Démonstration que si l&#x27;invariant est vrai au début du tour k, il le reste à la fin du tour k après la mise à jour des variables.</li>
+<li>Conclusion (Correction) : Combinaison de l&#x27;invariant conservé et de la négation de la condition de boucle, prouvant que le résultat final calculé correspond exactement à la spécification.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">CC — Jeudi 05-11 09h00-09h30 Salle TP Informatique • Contrôle Continu <span class="text-xs font-normal text-slate-500">(1673 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Algorithmique Fondamentale R1.01] --&gt; B[Variables &amp; Mémoire RAM]
+  A --&gt; C[Structures Conditionnelles]
+  A --&gt; D[Structures Itératives / Boucles]
+  B --&gt; B1[Quadruplet: Nom, Type, Valeur, Adresse]
+  B --&gt; B2[Affectation Destructive: x &lt;- Expr]
+  B --&gt; B3[Initialisation &amp; Valeur Poubelle]
+  C --&gt; C1[Alternative: Si / Alors / Sinon]
+  C --&gt; C2[Logique Booléenne: ET, OU, NON]
+  D --&gt; D1[Boucle POUR: Bornée &amp; Déterminée]
+  D --&gt; D2[Boucle TANT QUE: Non Bornée &amp; Dynamique]
+  D --&gt; D3[Incrémentation &amp; Risque de Boucle Infinie]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Mémorisation et Manipulation des Données : Les Variables et la Mémoire RAM</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En informatique, le concept de variable se distingue radicalement de sa définition mathématique statique. Il ne s&#x27;agit pas d&#x27;une inconnue abstraite dans une équation équilibrée, mais d&#x27;une case mémoire physique concrète située dans la mémoire vive (RAM) de l&#x27;ordinateur.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Toute variable est impérativement définie par un quadruplet indissociable :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Le Nom (identificateur) : l&#x27;étiquette utilisée par le développeur pour désigner la case mémoire dans le code source.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Le Type : spécifie la nature de la donnée (Entier, Réel, Caractère, Booléen), ce qui indique au compilateur le nombre d&#x27;octets à réserver et les opérations autorisées.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. La Valeur : le contenu binaire réel résidant dans la mémoire à un instant précis t.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. L&#x27;Adresse mémoire : la localisation hexadécimale physique du premier octet alloué dans la RAM.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Lors de l&#x27;exécution d&#x27;une instruction d&#x27;affectation (par exemple x ← x + 1), le processeur (CPU) suit un protocole rigoureux en deux étapes chronologiques : premièrement, il évalue le membre de droite en lisant les valeurs actuelles des variables en RAM ; deuxièmement, il vient inscrire ce résultat dans la case mémoire identifiée à gauche. Ce processus est STRICTEMENT DESTRUCTIF : la nouvelle valeur écrase définitivement celle qui s&#x27;y trouvait auparavant.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En évaluation ou en partiel, le piège le plus critique réside dans l&#x27;absence d&#x27;initialisation. Si un algorithme tente d&#x27;évaluer une expression contenant une variable n&#x27;ayant reçu aucune affectation préalable, le processeur lit les octets résiduels laissés en mémoire par d&#x27;autres applications. Cette &#x27;valeur poubelle&#x27; fausse l&#x27;intégralité des calculs et mène à des dysfonctionnements majeurs.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Quadruplet d&#x27;une variable : Élément indissociable composé de son Nom (identificateur symbolique), son Type (format d&#x27;encodage et taille allouée en octets), sa Valeur (contenu binaire réel) et son Adresse physique (emplacement hexadécimal en RAM).</li>
+<li>Affectation destructive (← ou =) : Protocole d&#x27;écriture en deux temps chronologiques strictes : évaluation de l&#x27;expression située à droite, puis écriture du résultat dans la case mémoire à gauche, écrasant définitivement l&#x27;ancienne valeur.</li>
+<li>Valeur poubelle : Donnée binaire résiduelle non nettoyée présente en RAM, lue lorsqu&#x27;une variable est exploitée dans un calcul sans initialisation préalable.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Prise de Décision : Structures Conditionnelles et Logique Booléenne</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Par défaut, un processeur exécute les instructions d&#x27;un programme de façon purement séquentielle, ligne par ligne. Pour doter un algorithme d&#x27;un comportement adaptatif et intelligent, on fait appel aux structures conditionnelles.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Lorsqu&#x27;un bloc &#x27;Si (Condition) Alors [Bloc A] Sinon [Bloc B]&#x27; est rencontré, l&#x27;unité centrale commence par évaluer le prédicat booléen :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Si la condition s&#x27;évalue à VRAI, le processeur exécute exclusivement les instructions du [Bloc A], puis saute par-dessus le [Bloc B] pour reprendre le flux séquentiel.</li>
+<li>Si la condition s&#x27;évalue à FAUX, le [Bloc A] est totalement ignoré et seul le [Bloc B] (s&#x27;il existe) est exécuté.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour formaliser des critères décisionnels complexes, la maîtrise des tables de vérité des opérateurs de Boole est obligatoire :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>L&#x27;opérateur ET (AND) exige que l&#x27;ensemble des sous-conditions soient simultanément vraies pour valider le test global.</li>
+<li>L&#x27;opérateur OU (OR) requiert qu&#x27;au moins une des sous-conditions soit vraie.</li>
+<li>L&#x27;opérateur NON (NOT) inverse la valeur de vérité d&#x27;une proposition logique.</li>
+</ul>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Structure d&#x27;Alternative (Si / Alors / Sinon) : Aiguillage logique détournant le flux d&#x27;exécution séquentiel selon la valeur de vérité d&#x27;une condition.</li>
+<li>Prédicat booléen : Expression logique dont l&#x27;évaluation produit exclusivement l&#x27;une des deux valeurs : VRAI (True) ou FAUX (False).</li>
+<li>Connecteurs logiques (ET, OU, NON) : Opérateurs régis par les tables de vérité servant à composer des critères de décision complexes.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Répétition et Automatisation : Structures Itératives (Boucles Pour et TantQue)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La véritable puissance des systèmes informatiques repose sur leur capacité à exécuter des séries d&#x27;instructions répétitives à très haute vitesse et sans altération. On distingue deux grands types de structures itératives en algorithmique :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. La boucle POUR (Structure bornée) : Elle s&#x27;impose lorsque le nombre de répétitions est fixé et connu d&#x27;avance. Elle intègre de manière native l&#x27;initialisation du compteur, le test de borne supérieure et l&#x27;incrémentation automatique à chaque passage (ex: parcourir les N éléments d&#x27;un tableau).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. La boucle TANT QUE (Structure non bornée) : Elle est employée lorsque le nombre d&#x27;itérations dépend d&#x27;un événement dynamique évalué pendant l&#x27;exécution (ex: attendre qu&#x27;un utilisateur saisisse une entrée valide). La condition est vérifiée AVANT chaque passage. Si elle est vraie, le corps s&#x27;exécute ; si elle est fausse dès le départ, le corps n&#x27;est jamais exécuté.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La règle d&#x27;or d&#x27;une boucle TANT QUE est d&#x27;assurer impérativement la modification, à l&#x27;intérieur du corps de la boucle, d&#x27;au moins une variable engagée dans la condition de sortie. Dans le cas contraire, le test reste éternellement VRAI, ce qui provoque une &#x27;boucle infinie&#x27; bloquant l&#x27;exécution du programme.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Boucle Pour (FOR) : Structure itérative bornée et déterministe, privilégiée lorsque le nombre exact d&#x27;itérations est connu avant d&#x27;entrer dans la boucle.</li>
+<li>Boucle TantQue (WHILE) : Structure itérative non bornée et dynamique, répétée tant qu&#x27;une condition logique demeure VRAIE.</li>
+<li>Boucle Infinie : Dysfonctionnement critique lié à l&#x27;absence d&#x27;actualisation de la condition de sortie dans un TantQue, gelant le programme et consommant 100% des ressources CPU.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">CM — Lundi 02-11 08h30-09h30 Amphi • ETCHEVERRY <span class="text-xs font-normal text-slate-500">(1300 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Tableau Unidimensionnel int tab[N]] --&gt; B[Allocation Mémoire Contiguë]
+  A --&gt; C[Indexation de 0 à N-1]
+  A --&gt; D[Passage aux Fonctions]
+  B --&gt; E[&quot;Calcul d&#x27;adresse : Base + i * sizeof(type)&quot;]
+  E --&gt; F[Accès Direct O(1)]
+  D --&gt; G[Array Decay : Conversion en Pointeur type*]
+  G --&gt; H[Passage par Adresse : Modification de l&#x27;original]
+  G --&gt; I[Perte de dimensionnalité : Paramètre taille obligatoire]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Représentation mémoire, contiguïté et calcul d&#x27;adresse en O(1)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Lorsqu&#x27;un tableau statique est déclaré en C (par exemple <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">int tab[5];</code>), le compilateur réserve un bloc continu en mémoire vive sur la pile. Pour un tableau de 5 entiers codés sur 4 octets, 20 octets consécutifs sont alloués. L&#x27;accès à un élément via la syntaxe crochet <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">tab[i]</code> ne réalise aucun parcours séquentiel des cases précédentes : le processeur calcule directement l&#x27;emplacement exact en mémoire en additionnant à l&#x27;adresse de base du tableau le produit de l&#x27;indice par la taille en octets du type sous-jacent.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Puisque l&#x27;élément initial ne présente aucun décalage par rapport au début du bloc alloué, son indice est obligatoirement 0 (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">Adresse_Base + 0</code>). Il en résulte qu&#x27;un tableau de N éléments s&#x27;indexe exclusivement de 0 à N-1. Tenter d&#x27;accéder à l&#x27;indice N constitue un débordement de mémoire (Buffer Overflow) car le langage C n&#x27;effectue aucun contrôle des limites à l&#x27;exécution.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Tableau unidimensionnel : Séquence homogène d&#x27;éléments de même type stockés sous une taille fixe prédéterminée.</li>
+<li>Contiguïté mémoire : Allotissement sur la pile d&#x27;un bloc ininterrompu de N * sizeof(type) octets sans aucun espace intermédiaire.</li>
+<li>Indexation de 0 à N-1 : L&#x27;indice i représente le décalage (offset) par rapport à l&#x27;adresse mémoire de départ.</li>
+<li>Complexité O(1) : Accès direct instantané grâce au calcul d&#x27;adresse système Adresse(tab[i]) = Adresse_Base + (i * sizeof(type)).</li>
+<li>Buffer Overflow : Risque d&#x27;accès hors limites (ex: tab[N] pour un tableau de taille N) causant un comportement indéterminé ou une Segmentation Fault.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Passage de tableaux aux fonctions et mécanisme d&#x27;Array Decay</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En langage C, le passage par valeur (copie intégrale de la structure) est désactivé pour les tableaux afin d&#x27;optimiser l&#x27;utilisation de la mémoire et la vitesse d&#x27;exécution. Dès qu&#x27;un tableau est passé en paramètre à une fonction, son nom subit une dégradation appelée &#x27;Array Decay&#x27; : il se transforme en un simple pointeur <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">type*</code> pointant vers l&#x27;adresse du premier élément (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">&amp;tab[0]</code>).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Ce mécanisme a deux conséquences fondamentales :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Toute modification réalisée sur le tableau à l&#x27;intérieur de la fonction modifie directement le tableau d&#x27;origine situé dans la fonction appelante (passage par adresse).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Dans la fonction réceptrice, la notion de tableau disparaît au profit d&#x27;un pointeur. Par conséquent, l&#x27;opérateur <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">sizeof(tab)</code> dans la fonction renvoie la taille du pointeur (4 ou 8 octets selon l&#x27;architecture) et non la taille globale du tableau. Il est donc strictement obligatoire d&#x27;inclure la taille effective du tableau en tant que paramètre entier séparé dans la signature de la fonction.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Array Decay : Conversion implicite et automatique du nom d&#x27;un tableau en un pointeur vers son premier élément (&amp;tab[0]) lors de son passage en argument.</li>
+<li>Passage par adresse : Transmission de l&#x27;emplacement mémoire original évitant la copie lourde de structures de données volumineuses.</li>
+<li>Arithmétique des pointeurs : Équivalence stricte entre l&#x27;écriture crochet tab[i] et la déréférenciation *(tab + i).</li>
+<li>Perte d&#x27;information de taille : Impossibilité pour une fonction de calculer dynamiquement la taille d&#x27;un tableau reçu via sizeof.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">CM — Lundi 12-10 14h00-15h00 Amphi • ETCHEVERRY <span class="text-xs font-normal text-slate-500">(2087 mots)</span></summary><div class="mt-3"><h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Modèles Algorithmiques R1.01] --&gt; B[Analyse des Mécanismes d&#x27;Accès]
+  B --&gt; C[Accès Direct: Tableaux, Chaînes]
+  B --&gt; D[Accès Séquentiel: Fichiers texte, Flux CSV]
+  B --&gt; E[Accès Dynamique: Hybrides]
+  C --&gt; F[Modèle 1: Parcours complet systématique]
+  F --&gt; F1[Boucle bornée Pour i de 0 à N-1]
+  F --&gt; F2[Traitement inconditionnel de 100% des éléments]
+  C --&gt; G[Modèle 2: Parcours complet conditionné]
+  G --&gt; G1[Boucle Pour + Structure alternative Si]
+  G --&gt; G2[Inspection globale, traitement filtré par prédicat]
+  C --&gt; H[Modèle 3: Recherche de première occurrence]
+  H --&gt; H1[Pessimisme algorithmique: trouve = Faux]
+  H --&gt; H2[Double condition d&#x27;arrêt obligatoire]
+  H --&gt; I[Variante 1: Rupture immédiate / Indice exact conservé]
+  H --&gt; J[Variante 2: Tant que global / Test unique en tête de boucle]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Typologie et Analyse Préalable des Mécanismes d&#x27;Accès aux Données</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;étape zéro de toute démarche de conception algorithmique consiste à analyser les primitives d&#x27;accès exposées par la structure de données sous-jacente. Si l&#x27;on manipule une structure à accès direct (comme un tableau statique d&#x27;entiers ou une chaîne de caractères), l&#x27;adresse mémoire de n&#x27;importe quel élément situé à l&#x27;indice &#x27;i&#x27; est calculable immédiatement. En revanche, sur un flux séquentiel (tel qu&#x27;un fichier CSV lu ligne par ligne ou un fichier texte brut), l&#x27;ordinateur ne propose que trois opérations fondamentales : se positionner au début du flux, lire l&#x27;élément suivant, et tester si la fin du flux est atteinte. Il est physiquement et logiquement impossible de sauter directement à la 50ème ligne sans avoir lu les 49 premières. Appliquer une notation par indice de type T[i] sur un fichier séquentiel constitue un contre-sens algorithmique majeur qui invalide totalement la solution.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Accès Direct : Capacité matérielle ou logique d&#x27;atteindre instantanément n&#x27;importe quel élément via son indice &#x27;i&#x27; ou sa clé (ex: T[i]) en temps constant O(1), sans parcourir les éléments précédents.</li>
+<li>Accès Séquentiel : Contrainte matérielle ou logique imposant de démarrer obligatoirement au début de la structure et de progresser pas à pas via 3 opérations primitives : se positionner au début, passer à l&#x27;élément suivant, et tester la fin de structure.</li>
+<li>Accès Dynamique : Structure hybride proposant simultanément des primitives d&#x27;accès séquentiel et des mécanismes d&#x27;indexation directe.</li>
+<li>Incompatibilité structurelle : Règle stricte interdisant l&#x27;application d&#x27;un modèle nécessitant un accès direct sur une collection purement séquentielle.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Premier Modèle : Le Parcours Complet avec Traitement Systématique</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le modèle de parcours complet systématique est mis en œuvre lorsqu&#x27;aucune exclusion ni aucun filtrage n&#x27;est permis au sein du domaine d&#x27;exploration. Il répond à des problématiques telles que : initialiser toutes les cases d&#x27;un tableau à zéro, afficher le contenu intégral d&#x27;une collection, ou convertir chaque caractère d&#x27;une chaîne en majuscule. En notation informatique standard (indexation à zéro), pour un tableau de taille N, l&#x27;indice i démarre à 0 et termine impérativement à N - 1. Le traitement s&#x27;exécute de façon indifférenciée et automatique à chaque tour de boucle.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Structure canonique en pseudo-code :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour i allant de BorneDébut à BorneFin Faire</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Traiter(Collection[i])</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Fin Pour</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Exhaustivité du parcours : 100% des éléments situés entre une borne de début et une borne de fin subissent le traitement de manière inconditionnelle.</li>
+<li>Structure itérative bornée : Emploi obligatoire d&#x27;une boucle &#x27;Pour&#x27; (For) car le nombre d&#x27;itérations est calculable à l&#x27;avance : (Fin - Début + 1).</li>
+<li>Gestion stricte des bornes : Pour un tableau de N éléments indicé à partir de 0, la variable de boucle varie strictly de 0 à N - 1.</li>
+<li>Prévention de l&#x27;erreur Out of Bounds : Tenter d&#x27;accéder à l&#x27;indice N sur une structure de taille N provoque une exception critique de dépassement de capacité mémoire.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Second Modèle : Le Parcours Complet avec Traitement Conditionné</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le modèle du parcours complet conditionné conserve l&#x27;exploration exhaustive du modèle 1, mais encadre l&#x27;action de traitement par une condition de filtrage. Il est utilisé pour compter des occurrences particulières (ex: compter les voyelles d&#x27;une chaîne), afficher uniquement un sous-ensemble de données (ex: imprimer les nombres pairs d&#x27;un tableau) ou effectuer des calculs ciblés.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Structure canonique en pseudo-code :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour i allant de BorneDébut à BorneFin Faire</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Si Propriété(Collection[i]) Alors</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Traiter(Collection[i])</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Fin Si</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Fin Pour</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Si le prédicat compare l&#x27;élément courant à son voisin précédent (T[i] &gt; T[i-1]), le concepteur doit modifier la borne initiale (démarrer à i = 1 au lieu de 0) sous peine d&#x27;évaluer T[-1] qui provoque une exception d&#x27;accès mémoire hors limites.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Inspection globale et traitement sélectif : Tous les éléments de la zone sont visités, mais le traitement principal est protégé par un prédicat logique.</li>
+<li>Architecture algorithmique : Imbrication d&#x27;une structure alternative &#x27;Si ... Alors&#x27; au sein d&#x27;une boucle bornée &#x27;Pour&#x27;.</li>
+<li>Complexité des prédicats : La condition peut être simple (T[i] &gt; 0), composite (T[i] &gt; 0 ET T[i] mod 2 = 0), ou porter sur la comparaison d&#x27;éléments voisins.</li>
+<li>Ajustement des bornes d&#x27;indices : Si la condition compare T[i] à T[i-1], la boucle doit impérativement démarrer à i = 1 pour éviter l&#x27;accès interdit à T[-1].</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">4. Troisième Modèle : La Recherche de Première Occurrence &amp; Ses Variantes</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">À l&#x27;inverse des parcours complets, la recherche de première occurrence s&#x27;interrompt dès que le premier élément satisfaisant le critère est localisé. L&#x27;esprit de conception repose sur le principe du pessimisme : on initialise un booléen &#x27;trouve&#x27; à &#x27;Faux&#x27; avant d&#x27;engager l&#x27;exploration.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Comparatif stratégique des deux variantes d&#x27;implémentation :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Variante 1 (Sortie anticipée / Rupture) : Dès que la cible est vue, &#x27;trouve&#x27; passe à Vrai et la boucle s&#x27;interrompt immédiatement. L&#x27;indice &#x27;i&#x27; pointe pile sur la case trouvée. C&#x27;est la variante idéale si l&#x27;on doit retourner l&#x27;indice/position exacte de l&#x27;élément.</li>
+<li>Variante 2 (Boucle Tant que globale) : La boucle s&#x27;écrit &#x27;Tant que (i &lt; N et NON trouve) Faire&#x27;. Si l&#x27;élément est trouvé, &#x27;trouve&#x27; devient Vrai. Cependant, la boucle effectue l&#x27;incrémentation (i &lt;- i + 1) avant de réévaluer la condition de tête. À la sortie de la boucle, si l&#x27;élément a été trouvé, l&#x27;indice &#x27;i&#x27; a dépassé la cible de 1 et nécessite un réajustement (i - 1). Cette variante est plus simple à coder si seule la validation d&#x27;existence booléenne nous intéresse.</li>
+</ul>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Pessimisme algorithmique : Postulat de départ supposant que la cible est absente de la collection (initialisation systématique d&#x27;un booléen trouve &lt;- Faux).</li>
+<li>Itération non bornée : Emploi obligatoire d&#x27;une boucle &#x27;Tant que&#x27; (While) car le nombre d&#x27;itérations est imprévisible à l&#x27;avance.</li>
+<li>Double condition d&#x27;arrêt obligatoire : Un algorithme de recherche valide DOIT s&#x27;arrêter (1) si l&#x27;élément est trouvé (succès) OU (2) si la structure a été entièrement explorée sans succès (échec).</li>
+<li>Variante 1 (Rupture immédiate) : Interruption nette dès le succès ; conserve la variable d&#x27;indice &#x27;i&#x27; exactement positionnée sur l&#x27;élément trouvé.</li>
+<li>Variante 2 (Tant que global) : Condition unique en tête de boucle (&#x27;Tant que i &lt; N et NON trouve&#x27;) ; très propre syntaxiquement mais effectue une incrémentation ultime de &#x27;i&#x27; avant de sortir, exigeant un réajustement (i - 1) si l&#x27;on veut récupérer la position.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3></div></details>
+</section>
+<!-- OBSIDIAN_PERSONAL_NOTES_END -->
+</main>
 
     <!-- Payload JSON contenant les 3 niveaux -->
     <script>

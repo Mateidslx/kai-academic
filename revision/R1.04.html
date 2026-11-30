@@ -302,7 +302,74 @@
             </div>
         </div>
 
-    </main>
+    <!-- OBSIDIAN_PERSONAL_NOTES_START -->
+<section id="obsidian-personal-notes" class="mt-8 p-6 rounded-2xl border border-slate-200 bg-white shadow-xs">
+<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4"><h2 class="text-lg font-bold text-slate-900">Notes de cours personnelles — R1.04</h2><span class="text-xs font-mono text-slate-500">Synchronisé depuis Obsidian le 30/11/2026 (2 note(s))</span></div>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TP 4 — Mercredi 04-11 11h00-12h30 Salle TP Informatique • TIREL <span class="text-xs font-normal text-slate-500">(2055 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Programme Statique sur Disque] --&gt;|Appels système fork + exec| B[Processus Dynamique en RAM]
+  B --&gt; C[Attributs &amp; PCB: PID, PPID, UID, Registres]
+  B --&gt; D[Cycle de Vie &amp; États]
+  D --&gt; E[Élu / Running]
+  D --&gt; F[Prêt / Ready]
+  D --&gt; G[Bloqué / Waiting]
+  G --&gt;|Fin d&#x27;E/S ou Événement| F
+  F --&gt;|Quantum CPU attribué| E
+  E --&gt;|Fin du Quantum CPU| F
+  E --&gt;|Demande E/S ou Attente| G
+  B --&gt; H[Signaux POSIX IPC]
+  H --&gt; I[SIGINT - Signal 2 / Ctrl+C]
+  H --&gt; J[SIGTERM - Signal 15 / Demande d&#x27;arrêt propre]
+  H --&gt; K[SIGKILL - Signal 9 / Destruction directe Noyau]
+  H --&gt; L[SIGSTOP 19 / SIGCONT 18 - Suspension &amp; Reprise]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Du Programme Statique au Processus Dynamique : Cycle de Vie, Attributs et Multitâche</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour exécuter une application informatique, le système d&#x27;exploitation doit faire basculer le code d&#x27;un état statique sur le disque dur vers un état actif en mémoire vive (RAM). Ce passage crée une entité dynamique appelée processus.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dans un système informatique moderne, le nombre de programmes à exécuter dépasse largement le nombre de cœurs processeurs physiques. Le noyau Linux orchestre la simultanéité des tâches grâce au multitâche préemptif : l&#x27;ordonnanceur (scheduler) du noyau ne laisse pas un processus occuper le processeur indéfiniment. Il découpe le temps processeur en tranches ultra-courtes (quanta de temps) qu&#x27;il alloue successivement aux processus.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le cycle de vie d&#x27;un processus s&#x27;articule autour de trois états majeurs :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Élu (Running) : Le processus occupe physiquement un cœur du processeur et ses instructions machine sont exécutées.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Prêt (Ready) : Le processus possède l&#x27;intégralité de sa structure en mémoire RAM et attend que l&#x27;ordonnanceur lui attribue son prochain quantum de temps processeur.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Bloqué (Waiting / Blocked) : Le processus déclenche une requête nécessitant une attente externe (par exemple une lecture de fichier sur le disque dur, la réception d&#x27;un paquet réseau ou l&#x27;attente d&#x27;une saisie utilisateur au clavier). Le noyau libère immédiatement le processeur pour un autre processus et place la tâche en attente d&#x27;événement. Dès que l&#x27;événement survient et que la donnée devient disponible, le processus ne retourne JAMAIS directement à l&#x27;état Élu : il bascule impérativement dans l&#x27;état Prêt pour être réinscrit dans la file d&#x27;attente de l&#x27;ordonnanceur.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Programme vs Processus : Un programme est un fichier binaire passif enregistré sur disque dur (ex: /usr/bin/ls). Un processus est l&#x27;instance active et dynamique de ce programme chargée en mémoire RAM, consommant des cycles CPU et disposant de ressources allouées.</li>
+<li>Multitâche Préemptif &amp; Ordonnanceur : Mécanisme par lequel le noyau (kernel) découpe le temps processeur en tranches ultra-courtes appelées quanta de temps (quelques millisecondes). L&#x27;ordonnanceur (scheduler) alloue et retire autoritairement la main du CPU aux processus pour simuler une exécution parallèle simultanée.</li>
+<li>Process Control Block (PCB) : Structure de données interne au noyau regroupant toutes les métadonnées d&#x27;un processus : état du processeur, registres, carte mémoire (stack, heap, code, data), identifiants (PID, PPID, UID), priorité et descripteurs de fichiers ouverts.</li>
+<li>Cycle de Vie à 3 États : 1. Élu (Running) : le processus occupe le CPU et exécute son code. 2. Prêt (Ready) : le processus possède l&#x27;intégralité de ses ressources RAM et attend que l&#x27;ordonnanceur lui attribue un quantum CPU. 3. Bloqué (Waiting/Blocked) : le processus est suspendu en attente d&#x27;une entrée/sortie (lecture disque, paquet réseau, frappe clavier). RÈGLE D&#x27;OR : Un processus Bloqué repasse TOUJOURS par l&#x27;état Prêt une fois l&#x27;événement survenu, il ne repasse JAMAIS directement à l&#x27;état Élu.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Filiation, Arborescence et Mécanismes de Création (fork et exec)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Au sein des systèmes d&#x27;exploitation Unix/Linux, aucun processus ne peut apparaître de manière spontanée. Tous les processus utilisateurs s&#x27;inscrivent dans une généalogie stricte. Lors de l&#x27;initialisation de l&#x27;ordinateur, le noyau démarre le tout premier processus utilisateur, nommé systemd (ou init sur d&#x27;anciennes distributions), qui reçoit de façon garantie le PID 1.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Lorsqu&#x27;un utilisateur lance une commande dans un terminal Bash (comme &#x27;ls&#x27; ou &#x27;vim&#x27;), le shell interactif (processus parent) exécute la création de la sous-tâche en deux temps :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. fork() : Le processus père exécute l&#x27;appel système fork(). Le noyau duplique alors le père à l&#x27;identique. Un nouvel identifiant (PID) est assigné au fils, et le PPID du fils prend la valeur du PID du père.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. exec() : Immédiatement après la bifurcation, le processus fils appelle l&#x27;une des fonctions de la famille exec(). Le noyau remplace l&#x27;intégralité du code et des données hérités de l&#x27;enfant par les nouvelles instructions binaires du programme visé. Le processus conserve son PID mais exécute désormais le nouveau code.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Arborescence et Identifiants (PID / PPID) : Chaque processus possède un Process Identifier (PID) unique attribué par le noyau et pointe vers le Parent Process ID (PPID) du processus qui l&#x27;a engendré. Tous les processus forment un arbre généalogique dont la racine absolue est le processus initial systemd ou init (PID 1).</li>
+<li>Appel système fork() : Fonction du noyau qui duplique le processus parent à l&#x27;identique pour créer un processus enfant possédant son propre PID et une copie exacte du contexte mémoire.</li>
+<li>Appel système exec() : Fonction du noyau qui remplace l&#x27;image mémoire du processus appelant par le code binaire d&#x27;un nouveau programme à exécuter.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Contrôle des Tâches et Communication Inter-Processus : Les Signaux POSIX</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les signaux POSIX représentent la forme de communication inter-processus (IPC) la plus élémentaire sous Unix. Lorsqu&#x27;un signal est adressé à un processus cible, le noyau interrompt immédiatement le fil séquentiel des instructions pour exécuter l&#x27;action requise.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Face à un signal, trois comportements sont possibles pour le processus :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Exécuter l&#x27;action par défaut du système (souvent la terminaison de la tâche).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Ignorer le signal (ignore).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Intercepter le signal (catch) en associant une fonction personnalisée (le gestionnaire de signal). Cela permet par exemple à un traitement de texte d&#x27;intercepter SIGTERM pour afficher &#x27;Voulez-vous enregistrer votre document ?&#x27; avant d&#x27;éteindre l&#x27;application.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Toutefois, afin de préserver l&#x27;autorité absolue de l&#x27;administrateur système et permettre de neutraliser un programme défaillant ou bloqué dans une boucle infinie, la norme POSIX définit deux exceptions incapturables : SIGKILL (Signal 9) et SIGSTOP (Signal 19). Ces deux signaux sont traités en direct par le noyau lui-même. Aucun code applicatif ne peut les détourner ou les ignorer.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Signal POSIX : Interruption logicielle asynchrone transmise par le noyau à un processus pour lui notifier un événement système ou lui ordonner une instruction.</li>
+<li>Gestionnaire de signal (Signal Handler) : Routine logicielle enregistrée par le développeur pour intercepter (catch) un signal et en exécuter un traitement sur-mesure au lieu du comportement système par défaut.</li>
+<li>SIGINT (Signal 2) : Déclenché par la combinaison &#x27;Ctrl + C&#x27; dans le terminal. Demande une interruption douce et modérée d&#x27;une tâche interactive.</li>
+<li>SIGTERM (Signal 15) : Signal d&#x27;arrêt propre envoyé par défaut par la commande &#x27;kill &lt;PID&gt;&#x27;. Il invite le processus à libérer ses ressources, fermer ses connexions sockets et sauvegarder ses fichiers avant de s&#x27;éteindre.</li>
+<li>SIGKILL (Signal 9) : Ordre d&#x27;extinction inconditionnel et immédiat exécuté directement par le noyau Linux. STRICTEMENT IMPOSSIBLE à intercepter (catch), masquer ou ignorer par le programme.</li>
+<li>Job Control (SIGSTOP 19 / SIGCONT 18) : Raccourci &#x27;Ctrl + Z&#x27; émettant SIGSTOP pour suspendre l&#x27;exécution d&#x27;une tâche ; les commandes &#x27;fg&#x27; (foreground) ou &#x27;bg&#x27; (background) émettent SIGCONT pour reprendre son exécution.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TP4 <span class="text-xs font-normal text-slate-500">(18 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5">la variable \~ permet de savoir l emplacement d un dossier juste en indiquant son nom et echo permet de l afficher</p></div></details>
+</section>
+<!-- OBSIDIAN_PERSONAL_NOTES_END -->
+</main>
 
     <!-- Payload JSON contenant les 3 niveaux -->
     <script>

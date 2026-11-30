@@ -302,7 +302,403 @@
             </div>
         </div>
 
-    </main>
+    <!-- OBSIDIAN_PERSONAL_NOTES_START -->
+<section id="obsidian-personal-notes" class="mt-8 p-6 rounded-2xl border border-slate-200 bg-white shadow-xs">
+<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4"><h2 class="text-lg font-bold text-slate-900">Notes de cours personnelles — R1.03</h2><span class="text-xs font-mono text-slate-500">Synchronisé depuis Obsidian le 30/11/2026 (5 note(s))</span></div>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TD 18-11 BOUIZEM <span class="text-xs font-normal text-slate-500">(1872 mots)</span></summary><div class="mt-3"><h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Représentation binaire sur *N* bits</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Sur 3 bits, <strong>4 = </strong><strong>&lt;code&gt;100&lt;/code&gt;</strong>.</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice 2</h3>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Entiers naturels (12 bits)</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Conversions en binaire :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>26 : &lt;code&gt;0000 0001 1010&lt;/code&gt;</li>
+<li>96 : &lt;code&gt;0000 0110 0000&lt;/code&gt;</li>
+<li>2479 : &lt;code&gt;1001 1010 1111&lt;/code&gt;</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Valeurs représentables :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Minimum : <strong>0</strong></li>
+<li>Maximum : <strong>4095</strong> (&lt;code&gt;2¹² − 1&lt;/code&gt;)</li>
+</ul>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Entiers relatifs (complément à 2 sur 12 bits)</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Représentations :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>65 : &lt;code&gt;0000 0100 0001&lt;/code&gt;</li>
+<li>−65 : &lt;code&gt;1111 1011 1111&lt;/code&gt;</li>
+<li>96 : &lt;code&gt;0000 0110 0000&lt;/code&gt;</li>
+<li>−96 : &lt;code&gt;1111 1010 0000&lt;/code&gt;</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Interprétation des mots binaires :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>&lt;code&gt;0000 1011 0101&lt;/code&gt; = <strong>181</strong></li>
+<li>&lt;code&gt;1111 0101 1010&lt;/code&gt; = <strong>−166</strong></li>
+<li>&lt;code&gt;1111 1101 1011&lt;/code&gt; = <strong>−37</strong></li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Valeurs représentables :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Minimum : <strong>−2048</strong> (&lt;code&gt;−2¹¹&lt;/code&gt;)</li>
+<li>Maximum : <strong>2047</strong> (&lt;code&gt;2¹¹ − 1&lt;/code&gt;)</li>
+</ul>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Opérations logiques (C, M1, M2)</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">On a &lt;code&gt;C = 0011 0101&lt;/code&gt;, &lt;code&gt;M1 = 0000 1111&lt;/code&gt; et &lt;code&gt;M2 = 0011 0000&lt;/code&gt;.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. En ASCII (et en UTF-8 pour ce caractère), &lt;code&gt;C&lt;/code&gt; (&lt;code&gt;0011 0101&lt;/code&gt;) représente le caractère <strong>« 5 »</strong> (code décimal <strong>53</strong>).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. ET logique : &lt;code&gt;X = C ∧ M1 = 0000 0101&lt;/code&gt; (soit <strong>5</strong> en décimal).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. OU logique : &lt;code&gt;Y = X ∨ M2 = 0011 0101&lt;/code&gt;, ce qui correspond au caractère <strong>« 5 »</strong>.</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">OU exclusif (XOR)</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. &lt;code&gt;C ⊕ M1 = 0011 1010&lt;/code&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. &lt;code&gt;C ⊕ M2 = 0000 0101&lt;/code&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. La parité verticale s’obtient en calculant la parité de chaque colonne de bits. Le XOR permet de calculer cette parité ; un bit de parité peut détecter un nombre impair de bits inversés, mais pas tous les types d’erreurs.</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Hexadécimal</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Conversions en hexadécimal :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>96 = &lt;code&gt;60&lt;/code&gt;</li>
+<li>2479 = &lt;code&gt;9AF&lt;/code&gt; 9*16*16+10*16+15</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Conversions en décimal :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>&lt;code&gt;1328&lt;/code&gt; (hexadécimal) = <strong>4904</strong></li>
+<li>&lt;code&gt;9AF&lt;/code&gt; (hexadécimal) = <strong>2479</strong></li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Chaque chiffre hexadécimal correspond à un groupe de 4 bits (une tétrade). Pour convertir du binaire en hexadécimal ou inversement, on groupe donc les bits par 4.</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Opérations de décalage</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Sur 8 bits, &lt;code&gt;+17 = 0001 0001&lt;/code&gt; et &lt;code&gt;−17 = 1110 1111&lt;/code&gt; (complément à 2).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Décalage logique à gauche (DLG) d’une position :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>&lt;code&gt;+17&lt;/code&gt; : &lt;code&gt;0010 0010&lt;/code&gt;</li>
+<li>&lt;code&gt;−17&lt;/code&gt; : &lt;code&gt;1101 1110&lt;/code&gt;</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Décalage arithmétique à droite (DAD) d’une position :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>&lt;code&gt;+17&lt;/code&gt; : &lt;code&gt;0000 1000&lt;/code&gt;</li>
+<li>&lt;code&gt;−17&lt;/code&gt; : &lt;code&gt;1111 0111&lt;/code&gt;</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. DLG de &lt;code&gt;+17&lt;/code&gt; de 3 positions : &lt;code&gt;1000 1000&lt;/code&gt; (<strong>136</strong>). Sur 8 bits, le résultat correspond à &lt;code&gt;17 × 2³ = 136&lt;/code&gt;.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. DAD répété sur &lt;code&gt;+17&lt;/code&gt; :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>4 positions : &lt;code&gt;0000 0001&lt;/code&gt; (<strong>1</strong>)</li>
+<li>5 positions : &lt;code&gt;0000 0000&lt;/code&gt; (<strong>0</strong>)</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">5. DAD répété sur &lt;code&gt;−17&lt;/code&gt; :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>4 positions : &lt;code&gt;1111 1110&lt;/code&gt; (<strong>−2</strong>)</li>
+<li>5 positions : &lt;code&gt;1111 1111&lt;/code&gt; (<strong>−1</strong>)</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Un décalage arithmétique à droite conserve le bit de signe ; répété, il rapproche les valeurs positives de 0 et les valeurs négatives de −1.</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Représentation des Données R1.03] --&gt; B[Formats Numériques]
+  A --&gt; C[Opérations Bit-à-Bit]
+  A --&gt; D[Opérations de Décalage]
+  B --&gt; B1[Entiers Naturels sur N bits : 0 à 2^N - 1]
+  B --&gt; B2[Complément à 2 sur N bits : -2^(N-1) à +2^(N-1)-1]
+  B --&gt; B3[Hexadécimal : Tétrades de 4 bits]
+  C --&gt; C1[ET Logique &amp; : Masquage / Extraction]
+  C --&gt; C2[OU Logique | : Insertion / Composition]
+  C --&gt; C3[OU Exclusif ^ : Inversion / Parité Verticale]
+  D --&gt; D1[DLG Décalage Logique Gauche : x 2^k]
+  D --&gt; D2[DAD Décalage Arithmétique Droite : Conservation du Signe]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Représentation des Entiers (Naturels et Relatifs sur N Bits)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Au niveau matériel, les registres du processeur possèdent une largeur fixe de N bits (ex: 8, 12, 32 ou 64 bits). La taille du mot mémoire détermine directement l&#x27;intervalle des valeurs manipulables.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour un entier naturel sur 12 bits, l&#x27;ensemble des 12 bits exprime la magnitude du nombre : la valeur minimale est 0 (0000 0000 0000 en binaire) et la valeur maximale est 2\^12 - 1 = 4095 (1111 1111 1111 en binaire).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour représenter des entiers relatifs (positifs ou négatifs), les systèmes informatiques utilisent la représentation en complément à deux. Le bit le plus à gauche (MSB, Most Significant Bit) sert de bit de signe. Sur 12 bits :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>La valeur maximale positive est +2047 (0111 1111 1111 en binaire, soit 2\^11 - 1).</li>
+<li>La valeur minimale négative est -2048 (1000 0000 0000 en binaire, soit -2\^11).</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;avantage fondamental du complément à deux réside dans la simplification matérielle : il permet au processeur d&#x27;effectuer des soustractions en réutilisant directement l&#x27;unité d&#x27;addition logique (l&#x27;opération A - B est exécutée sous la forme A + (-B)).</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Entiers naturels (non signés) : plage de 0 à (2\^N) - 1 sur N bits.</li>
+<li>Complément à deux (entiers relatifs signés) : plage de -2\^(N-1) à +2\^(N-1) - 1 sur N bits.</li>
+<li>Bit de poids fort (MSB) : indique le signe (0 pour positif, 1 pour négatif).</li>
+<li>Calcul du complément à deux : inversion de tous les bits (complément à un) puis ajout de 1.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Hexadécimal, Masquage Logique et Contrôle de Parité</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le système hexadécimal constitue une notation compacte et lisible du binaire. Puisque 2\^4 = 16, chaque symbole hexadécimal (0 à 9 puis A à F) correspond exactement à une tétrade (groupe de 4 bits). Ainsi, le mot binaire 0011 0101 se décompose en 0011 (3) et 0101 (5), soit 0x35 en hexadécimal.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les masques logiques bit-à-bit permettent de manipuler des champs spécifiques d&#x27;un registre de manière très efficiente :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Un masque ET avec M1 = 0000 1111 (0x0F) applique l&#x27;opération &#x27;binaire AND 0&#x27; sur la tétrade de gauche (qui devient 0000) et &#x27;binaire AND 1&#x27; sur la tétrade de droite (qui conserve sa valeur d&#x27;origine). Cela réalise l&#x27;extraction de la tétrade faible.</li>
+<li>Un masque OU avec M2 = 0011 0000 (0x30) force les bits 4 et 5 à 1, ce qui permet de réinsérer l&#x27;en-tête de zone de la table ASCII afin de reconvertir une valeur numérique binaire en son caractère affichable correspondant.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;opération OU exclusif (XOR) est centrale pour la détection d&#x27;erreurs de transmission. La parité verticale consiste à calculer le XOR successif de tous les bits d&#x27;une colonne de données. Le bit de parité obtenu permet de détecter si un nombre impair de bits a subi une corruption lors d&#x27;un transfert.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Hexadécimal (Base 16) : découpage direct du binaire par groupes de 4 bits (tétrades).</li>
+<li>Masque ET (&amp;) : force des bits cibles à 0 pour extraire ou isoler une sous-partie d&#x27;un mot binaire.</li>
+<li>Masque OU (|) : force des bits cibles à 1 pour modifier ou composer des données (ex: formatage ASCII).</li>
+<li>XOR (\^) et parité : produit 1 si les bits sont différents ; utilisé pour calculer la parité verticale d&#x27;un bloc de données.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Opérations de Décalage (DLG et DAD) et Comportement Arithmétique</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les décalages de bits sont des instructions d&#x27;assemblage exécutées en un seul cycle d&#x27;horloge, offrant une alternative ultra-rapide aux multiplications et divisions logicielles.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Décalage Logique à Gauche (DLG) :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Chaque décalage de 1 position vers la gauche multiplie la valeur représentée par 2. Sur 8 bits, si +17 vaut 0001 0001, un DLG de 3 positions donne 1000 1000 binaire, ce qui correspond à 136 en décimal (17 * 2\^3 = 17 * 8 = 136). Un débordement (overflow) survient si des bits significatifs sont rejetés hors du mot binaire.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Décalage Arithmétique à Droite (DAD) :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Utilisé pour diviser par deux un nombre signé en complément à deux. Afin de préserver le signe du nombre, le processeur ne réinjecte pas systématiquement un 0 à gauche, mais duplique le bit de poids fort (MSB) sur la position libérée.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Conséquence sur la répétition du DAD :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Pour un entier positif (ex: +17 = 0001 0001), les DAD successifs donnent 0000 1000 (+8), 0000 0100 (+4), 0000 0010 (+2), 0000 0001 (+1), puis 0000 0000 (0). La suite se stabilise indéfiniment à 0.</li>
+<li>Pour un entier négatif (ex: -17 = 1110 1111), les DAD successifs donnent 1111 0111 (-9), 1111 1011 (-5), 1111 1101 (-3), 1111 1110 (-2), puis 1111 1111 (-1). Sur 8 bits en complément à deux, 1111 1111 représente -1. Réappliquer un DAD recopie à nouveau le bit de signe 1 à gauche, ce qui régénère 1111 1111 (-1). La suite reste donc bloquée à -1.</li>
+</ul>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>DLG (Décalage Logique à Gauche) : décale les bits vers la gauche et insère des 0 à droite ; équivaut à multiplier par 2\^k.</li>
+<li>DAD (Décalage Arithmétique à Droite) : décale les bits vers la droite et propage le bit de signe (MSB) à gauche ; équivaut à diviser par 2\^k en entier signé.</li>
+<li>Comportement limite du DAD répété : les valeurs positives convergent vers 0, tandis que les valeurs négatives s&#x27;immobilisent à -1.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TD 2 — Jeudi 22-10 09h30-11h00 Salle TD 129 • ROOSE <span class="text-xs font-normal text-slate-500">(2010 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Codage Binaire des Chiffres Décimaux 0 à 9] --&gt; B[Principe de Concaténation]
+  A --&gt; C[Format Fixe]
+  A --&gt; D[Format Variable Brut]
+  A --&gt; E[Format Variable Auto-délimité]
+  C --&gt; C1[&quot;Condition : 2^N &gt;= 10&quot;]
+  C1 --&gt; C2[Longueur fixe N = 4 bits]
+  C2 --&gt; C3[Décodage Trivial : Découpage fixe de 4 en 4 bits]
+  D --&gt; D1[&quot;Condition : 2^(N_max+1) - 2 &gt;= 10&quot;]
+  D1 --&gt; D2[Longueur maximale N_max = 3 bits]
+  D2 --&gt; D3[Problème Majeur : Ambiguïté de découpage / Perte de framing]
+  E --&gt; E1[Règle de Rupture Syntaxique sur motif &#x27;10&#x27;]
+  E1 --&gt; E2[Longueur Moyenne L_moyen = 3,8 bits/chiffre]
+  E2 --&gt; E3[Compacité Optimisée + Décodage Non Ambigu]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Principe de Codage Décimal par Concaténation Binaire</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour représenter de grands nombres décimaux dans une architecture informatique, l&#x27;une des approches les plus directes consiste à ne pas coder le nombre entier dans son ensemble, mais à encoder individuellement chaque chiffre de l&#x27;alphabet décimal (de 0 à 9) sous la forme d&#x27;un mot binaire, puis à juxtaposer (concaténer) ces mots binaires. C&#x27;est l&#x27;exact équivalent de notre numération de position en base 10 : pour former le nombre &#x27;123&#x27;, on juxtapose le symbole &#x27;1&#x27;, le symbole &#x27;2&#x27;, puis le symbole &#x27;3&#x27;. Transposé en binaire, si le chiffre 1 possède un mot binaire attribué C(1), le chiffre 2 un mot C(2), et le chiffre 3 un mot C(3), le nombre 123 sera représenté par la séquence binaire continue C(1)C(2)C(3). L&#x27;enjeu technique central réside dans le choix de la longueur de ces mots binaires afin de minimiser le volume d&#x27;information stocké en mémoire ou transmis sur un réseau, tout en permettant au récepteur de retrouver sans ambiguïté les frontières des chiffres initiaux lors de la lecture du flux continu de bits.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Concaténation binaire : Juxtaposition séquentielle des mots binaires codant chaque chiffre décimal individuel d&#x27;un nombre.</li>
+<li>Alphabet décimal : Ensemble des M = 10 symboles de base (chiffres de 0 à 9) à représenter.</li>
+<li>Poids positionnel : Alignement strict de l&#x27;ordre d&#x27;origine des chiffres pour reconstruire exactement le nombre d&#x27;origine (ex: 123).</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Analyse Mathématique Comparée : Format Fixe vs Format Variable Brut</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour encoder M = 10 symboles distincts (les chiffres décimaux de 0 à 9) avec un alphabet binaire (base 2) :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. En Format Fixe : Chaque symbole est représenté par un mot de même longueur N. Le nombre de combinaisons distinctes offertes par N bits est 2\^N. Il faut déterminer le plus petit entier N respectant l&#x27;inéquation 2\^N &gt;= 10. Pour N = 3, 2\^3 = 8 &lt; 10 (insuffisant pour 10 chiffres). Pour N = 4, 2\^4 = 16 &gt;= 10 (valide). Le format fixe impose donc obligatoirement N = 4 bits par chiffre.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. En Format Variable Brut : On s&#x27;autorise à utiliser des mots de 1 bit, de 2 bits, jusqu&#x27;à une longueur maximale N_max bits. La capacité totale de codage correspond à la somme des combinaisons de chaque niveau : 2\^1 + 2\^2 + ... + 2\^N_max, ce qui équivaut à la somme géométrique 2\^(N_max+1) - 2. On cherche le plus petit N_max tel que 2\^(N_max+1) - 2 &gt;= 10. Pour N_max = 2, 2\^3 - 2 = 6 &lt; 10. Pour N_max = 3, 2\^4 - 2 = 14 &gt;= 10 (valide). En format variable brut, la longueur maximale requise n&#x27;est donc que de N_max = 3 bits.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Sur le plan théorique pur, le format variable paraît supérieur en compacité puisqu&#x27;il ne nécessite au maximum que 3 bits par chiffre là où le format fixe en exige 4 systématiquement.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Format Fixe : Tous les mots binaires associés aux M symboles ont rigoureusement la même longueur N bits (Équation : 2\^N &gt;= M).</li>
+<li>Format Variable Brut : Les mots binaires ont des longueurs échelonnées de 1 bit à N_max bits (Équation de capacité : Sum(2\^k pour k=1 à N_max) = 2\^(N_max+1) - 2 &gt;= M).</li>
+<li>Cardinalité de l&#x27;alphabet binaire : Taille de l&#x27;alphabet de codage |L| = 2 (les symboles 0 et 1).</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Le Dilemme Compacité vs Décodabilité : L&#x27;Ambiguïté de Découpage (Framing)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La comparaison entre les deux formats met en évidence un compromis fondamental en informatique entre compacité d&#x27;information et simplicité de traitement :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>En Format Fixe (4 bits), le découpage à la réception est déterministe et immédiat : sachant que chaque mot fait 4 bits, la machine réceptrice découpe le flux continu reçu par tranches strictes de 4 bits (bits 1 à 4 = 1er chiffre, bits 5 à 8 = 2ème chiffre, etc.) et reconstruit la valeur d&#x27;origine sans la moindre hésitation.</li>
+</ul>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>En Format Variable Brut, le flux binaire transmis ne comporte aucun délimiteur d&#x27;espace. Si un mot peut faire 1, 2 ou 3 bits, plusieurs découpages deviennent théoriquement et pratiquement valides pour un même flux de bits. Le récepteur n&#x27;a aucun moyen logique d&#x27;identifier où s&#x27;arrête le premier chiffre et où commence le suivant. Le message est entaché d&#x27;une ambiguïté bloquante qui le rend inexploitable.</li>
+</ul>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Framing / Découpage : Capacité du processeur récepteur à identifier sans ambiguïté les limites de chaque mot binaire dans un flux continu.</li>
+<li>Ambiguïté de décodage : Perte d&#x27;unicité de l&#x27;interprétation d&#x27;un flux binaire due à l&#x27;absence de frontières claires entre les mots.</li>
+<li>Avantage du Format Fixe : Découpage trivial et déterministe par tranches de taille constante N.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Levée d&#x27;Ambiguïté par Codes Auto-délimités et Calcul de Longueur Moyenne</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour concilier la compacité du format variable et le décodage sans ambiguïté du format fixe, on construit des codes à longueur variable auto-délimités. L&#x27;idée consiste à imposer une règle syntaxique de rupture dans la structure même des bits.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Exemple de règle analysée en cours : *« Dès que le motif binaire &#x27;10&#x27; est rencontré dans le flux, le mot binaire s&#x27;arrête impérativement au bit qui suit directement ce motif (avec une longueur maximale plafonnée à 5 bits) »*.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En appliquant cette règle pour générer 10 mots binaires uniques attribués aux 10 chiffres décimaux (0 à 9), la somme totale des longueurs des 10 mots du dictionnaire s&#x27;élève à 38 bits. La longueur moyenne statistique par chiffre s&#x27;établit alors à :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L_moyen = 38 / 10 = 3,8 bits par chiffre.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Bilan comparatif :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Format Fixe = 4,0 bits/chiffre.</li>
+<li>Format Variable Auto-délimité = 3,8 bits/chiffre.</li>
+<li>Gain de compacité = (4,0 - 3,8) / 4,0 = 0,05 soit 5% d&#x27;économie d&#x27;espace mémoire et de bande passante réseau, tout en garantissant un décodage 100% déterministe et instantané à la volée.</li>
+</ul>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Code auto-délimité (Code préfixe) : Code à longueur variable conçu de telle sorte que la fin de chaque mot est détectée de façon univoque sans séparateur externe.</li>
+<li>Règle de rupture / d&#x27;arrêt : Condition syntaxique imposée sur la structure des bits (ex: arrêt immédiat au bit suivant le motif &#x27;10&#x27;).</li>
+<li>Longueur moyenne (L_moyen) : Somme des longueurs de tous les mots du dictionnaire divisée par le nombre total de symboles (M = 10).</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TD 2 — Lundi 02-11 11h00-12h30 Salle TD 129 • BOUIZEM <span class="text-xs font-normal text-slate-500">(1398 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Algèbre de Boole &amp; Circuits Combinatoires] --&gt; B[Du Signal Électrique au Binaire]
+  A --&gt; C[Portes Logiques &amp; Lois de De Morgan]
+  A --&gt; D[Simplification par Tables de Karnaugh]
+  B --&gt; B1[Signaux 0V/5V &amp; Plages Logiques 0 et 1]
+  B --&gt; B2[Table de Vérité - 2^n Lignes]
+  C --&gt; C1[Opérateurs de Base ET / OU / NON]
+  C --&gt; C2[Portes Universelles NAND / NOR]
+  C --&gt; C3[Théorèmes de De Morgan]
+  D --&gt; D1[Code de Gray - 00, 01, 11, 10]
+  D --&gt; D2[Regroupements par Puissances de 2]
+  D --&gt; D3[Circuit Combinatoire Optimisé]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Du Signal Électrique à la Logique Binaire</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Au niveau le plus bas de l&#x27;architecture matérielle d&#x27;un ordinateur, l&#x27;information circule sous forme d&#x27;impulsions et de tensions électriques. Afin d&#x27;éviter les erreurs d&#x27;interprétation causées par les bruits parasites ou la résistance des composants, l&#x27;électronique numérique restreint l&#x27;interprétation du signal à deux plages de tension strictement étanches (état bas = 0, état haut = 1). L&#x27;algèbre de Boole fournit l&#x27;outil mathématique pour combiner ces signaux. Une fonction booléenne combinatoire transforme n variables binaires d&#x27;entrée en une sortie binaire. La spécification exhaustive du comportement d&#x27;une telle fonction est consignée dans une table de vérité possédant 2\^n lignes.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Signal Binaire : Abstraction représentant un état bas (0V / Faux / 0) ou un état haut (5V ou 3.3V / Vrai / 1) pour prémunir le système contre le bruit parasite électrique.</li>
+<li>Algèbre de Boole : Structure mathématique opérant sur l&#x27;ensemble à deux éléments \{0, 1\} munie d&#x27;opérations logiques rigoureuses.</li>
+<li>Fonction Combinatoire : Fonction logique dont l&#x27;état de sortie dépend exclusivement et instantanément de la combinaison présente des entrées.</li>
+<li>Table de Vérité : Représentation exhaustive sous forme de tableau comportant exactement 2\^n lignes pour n variables d&#x27;entrée.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Portes Logiques et Théorèmes Fondamentaux de De Morgan</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Les circuits physiques assemblent des transistors CMOS pour concrétiser les fonctions logiques sous forme de portes électroniques. Les théorèmes de De Morgan apportent la souplesse algébrique indispensable pour permuter les opérateurs d&#x27;addition et de multiplication logiques tout en répartissant la barre de complémentation. En conception microélectronique industrielle, l&#x27;utilisation exclusive de portes universelles NAND est une contrainte de fabrication réelle : une porte NAND en technologie CMOS consomme moins de surface de silicium, comporte moins de transistors et offre un temps de propagation de signal plus rapide qu&#x27;une association classique ET-OU.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Opérateurs Élémentaires : Conjonction (ET : A.B), Disjonction (OU : A+B), Inversion (NON : A-barre).</li>
+<li>Portes Universelles (NAND / NOR) : Composants logiques élémentaires capables de reconstituer l&#x27;intégralité des fonctions booléennes.</li>
+<li>Théorèmes de De Morgan : Règles de transformation algébrique NOT(A . B) = NOT(A) + NOT(B) et NOT(A + B) = NOT(A) . NOT(B).</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Simplification des Circuits par la Méthode des Tables de Karnaugh</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Optimiser un circuit combinatoire consiste à réduire au strict minimum le nombre de portes logiques afin de diminuer les coûts de fabrication, la consommation énergétique et les retards de propagation du signal. La table de Karnaugh est une méthode d&#x27;optimisation visuelle fondée sur l&#x27;adjacence du code de Gray (00, 01, 11, 10). Grâce à cette disposition, deux cases contiguës horizontalement ou verticalement ne diffèrent que par une seule variable. En regroupant les cases contenant des &#x27;1&#x27; adjacentes par blocs de taille 2\^k, la variable qui change d&#x27;état au sein du bloc s&#x27;élimine algébriquement (en vertu de la règle A + A-barre = 1). La grille est toroïdale : les bords extrême gauche/droit et haut/bas sont considérés comme adjacents.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Code de Gray (Code Binaire Réfléchi) : Ordre de comptage binaire dans lequel deux états successifs ne diffèrent que d&#x27;un unique bit (00, 01, 11, 10).</li>
+<li>Table de Karnaugh : Grille bidimensionnelle toroïdale de la table de vérité ordonnée selon le code de Gray sur chaque axe.</li>
+<li>Regroupement d&#x27;Adjacence : Rassemblement de cases contiguës contenant des &#x27;1&#x27; par blocs de taille 2\^k (1, 2, 4, 8, 16) pour annuler les variables instables.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TD 2 — Lundi 09-11 09h30-11h00 Salles • BOUIZEM <span class="text-xs font-normal text-slate-500">(1911 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Codage des Entiers en R1.03] --&gt; B[Entiers Non Signés]
+  A --&gt; C[Entiers Signés]
+  B --&gt; B1[Binaire Pur : Plage 0 à 2^N - 1]
+  C --&gt; C1[Complément à Deux : Plage -2^(N-1) à +2^(N-1)-1]
+  C1 --&gt; D[Procédure de Conversion d&#x27;un Négatif -X]
+  D --&gt; D1[1. Écrire X en binaire pur sur N bits avec zéros à gauche]
+  D --&gt; D2[2. Inverser tous les bits : Complément à 1]
+  D --&gt; D3[3. Ajouter 1 au résultat : Complément à 2]
+  C1 --&gt; E[Arithmétique &amp; Drapeaux ALU]
+  E --&gt; E1[Soustraction unifiée : A - B = A + -B]
+  E --&gt; E2[Carry Out : Retenue du MSB ignorée modulo 2^N]
+  E --&gt; E3[Overflow : Signes identiques donnant un signe opposé]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Problématique matérielle et justification de la convention du Complément à Deux</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Au niveau le plus bas de l&#x27;architecture d&#x27;un ordinateur, la mémoire et les registres du processeur sont constitués de circuits électroniques bistables. Ces composants ne peuvent prendre que deux états physiques distincts : l&#x27;absence de tension (0 Volt) et la présence de tension (Vcc), correspondant aux valeurs logiques 0 et 1. Un processeur est donc fondamentalement incapable de stocker un caractère &#x27;+&#x27; ou &#x27;-&#x27;. Pour représenter des entiers relatifs (positifs et négatifs), plusieurs conventions logiques ont été développées.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La solution la plus intuitive, appelée &#x27;Signe et Magnitude&#x27;, réserve le bit de poids fort (MSB) pour le signe (0 pour positif, 1 pour négatif) et utilise les N-1 bits restants pour coder la valeur absolue de l&#x27;entier. Bien que simple en apparence, ce codage présente deux vices de conception matérielle redoutables :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. L&#x27;existence d&#x27;un double zéro : sur 4 bits, +0 s&#x27;écrit 0000_2 et -0 s me code 1000_2. Cela provoque la perte d&#x27;une combinaison binaire exploitable (sur 8 bits, 256 motifs ne codent que 255 valeurs distinctes) et alourdit la logique de comparaison d&#x27;égalité du processeur, qui doit tester deux motifs binaires différents pour vérifier si un registre est nul.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. La duplication des circuits dans l&#x27;ALU : pour exécuter une soustraction, l&#x27;ALU doit intégrer un circuit soustracteur matériel complètement distinct de l&#x27;additionneur, augmentant la surface du composant, sa consommation et son coût.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La convention du complément à deux résout l&#x27;intégralité de ces problèmes. Dans cette représentation, le nombre zéro possède un codage binaire strictement unique (tous les bits à 0). De plus, l&#x27;opération de soustraction A - B s&#x27;exécute directement sous la forme d&#x27;une addition A + (-B). Grâce à cette propriété algébrique, l&#x27;Unité Arithmétique et Logique (ALU) n&#x27;a besoin d&#x27;aucun circuit de soustraction séparé : elle réutilise son unique additionneur binaire pour calculer aussi bien des additions que des soustractions.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Absence de signe physique : les bascules bistables de la mémoire ne stockent que deux états électriques (0 Volt pour 0 logique, Vcc pour 1 logique). Aucun composant ne stocke directement un symbole &#x27;+&#x27; ou &#x27;-&#x27;.</li>
+<li>Limites du codage Signe et Magnitude : réserve le bit MSB au signe et les N-1 bits restants à la valeur absolue. Génère un double zéro (+0 = 0000 et -0 = 1000 sur 4 bits), gaspillant une combinaison et exigeant deux circuits séparés dans l&#x27;ALU.</li>
+<li>Unification de l&#x27;ALU par le Complément à Deux : donne au zéro un codage unique (0000...0) et transforme toute soustraction A - B en une addition A + (-B), permettant de réutiliser le même additionneur matériel.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Algorithme de conversion et Plage de valeurs sur N bits</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour représenter un entier négatif -X en complément à deux, il est impératif d&#x27;établir au préalable la taille N du mot mémoire (ex: 8, 16, 32 ou 64 bits). La méthode exige de respecter rigoureusement trois étapes séquentielles :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Conversion de la valeur absolue X en binaire naturel, complétée impérativement par des zéros sur la gauche jusqu&#x27;à atteindre la taille exacte de N bits (étape de cadrage obligatoire).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Application du complément à un : chaque bit du mot binaire est inversé (les 0 deviennent 1, et les 1 deviennent 0).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Application du complément à deux : on ajoute la valeur 1 au nombre binaire obtenu à l&#x27;étape 2.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dans cette représentation, le bit le plus à gauche (MSB pour Most Significant Bit) fait office d&#x27;indicateur de signe : un MSB égal à 0 atteste que le nombre est positif ou nul, tandis qu&#x27;un MSB égal à 1 indique que le nombre est négatif.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La plage des valeurs représentables sur N bits est dissymétrique. Cette dissymétrie provient du fait que le nombre zéro (0000...0) possède un MSB égal à 0 et appartient donc par convention au domaine des nombres positifs. Ainsi, sur un octet (8 bits, 2\^8 = 256 combinaisons), la plage s&#x27;étend de -128 à +127. De façon générale sur N bits, la plage s&#x27;étend de -2\^(N-1) à +(2\^(N-1) - 1).</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Algorithme des 3 étapes : pour coder -X sur N bits : 1) Écrire X en binaire pur sur N bits complets ; 2) Inverser chaque bit (Complément à 1) ; 3) Ajouter 1 au résultat (Complément à 2).</li>
+<li>Rôle du bit MSB (Most Significant Bit) : le bit de poids fort (le plus à gauche) fait office de bit de signe (0 = positif ou nul, 1 = négatif).</li>
+<li>Dissymétrie de la plage de valeurs : sur N bits, les valeurs représentables s&#x27;étendent de -2\^(N-1) jusqu&#x27;à +(2\^(N-1) - 1). Sur 8 bits, l&#x27;intervalle est [-128, +127].</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Arithmétique binaire, Retenue sortante (Carry Out) et Détection du Dépassement de Capacité (Overflow)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Lors de l&#x27;exécution d&#x27;additions binaires dans un registre processeur de largeur fixe N, deux indicateurs logiques (flags/drapeaux) situés dans le registre d&#x27;état du processeur doivent être scrupuleusement distingués : le Carry Out (C) et l&#x27;Overflow (OV).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le Carry Out représente la retenue produit au-delà du bit de poids fort MSB (à la position N+1). En arithmétique signée en complément à deux, cette retenue n&#x27;indique aucunement une erreur calculatoire : elle est simplement ignorée par le processeur car les opérations sont réalisées selon une arithmétique modulaire de période 2\^N.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En revanche, l&#x27;Overflow (OV) signale une altération du bit de signe (MSB) causée par une capacité insuffisante du registre à stocker l&#x27;amplitude du résultat. Pour détecter formellement la survenue d&#x27;un Overflow lors d&#x27;un examen, la règle absolue est la suivante : un Overflow se produit si et seulement si l&#x27;on additionne deux opérandes ayant le même bit de signe (deux nombres positifs ou deux nombres négatifs) et que le résultat présente un bit de signe inversé. Si l&#x27;on additionne deux nombres de signes opposés (un positif et un négatif), l&#x27;apparition d&#x27;un Overflow est mathématiquement et physiquement impossible.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Gestion du Carry Out (retenue sortante) : la retenue générée au-delà du bit MSB (position N+1) est systématiquement ignorée en complément à deux car le processeur calcule modulo 2\^N.</li>
+<li>Drapeau d&#x27;Overflow (OV) : indique un dépassement de capacité lorsque le résultat mathématique de l&#x27;opération sort de l&#x27;intervalle autorisée [-2\^(N-1), +(2\^(N-1) - 1)].</li>
+<li>Règle d&#x27;or de détection de l&#x27;Overflow : un Overflow survient si et seulement si l&#x27;addition de deux opérandes de même signe (deux positifs ou deux négatifs) produit un résultat de signe opposé.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TD6 <span class="text-xs font-normal text-slate-500">(1352 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5">a 8 bits</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">17= 00010001</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">dlg 3 foisde 17 devrait representer 17*8 qui vaut 136 Or on trouve 10001000 qui est negatif et vaut -120</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4 fois DAD(17) =00000001</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">pour les 16bits avec parité bidimensionnelles on ajoute un bit par mot + un mot de controle vertical soit 2+9 = 11 bits</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">avec HAMING on ajoute Kbits avec 2**K≥ 16+K+1 ce qui donne K= 5 (32 ≥ 32) avec 5 bits au lieux de 11</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">pour 8000 bits</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">avec parité bidimensionnelle = 8181 donc +181</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Haming = 8013 donc +13</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[R1.03 Architecture des Ordinateurs] --&gt; B[Arithmétique Binaire &amp; Décalages]
+  A --&gt; C[Détection et Correction d&#x27;Erreurs ECC]
+  B --&gt; B1[DLG: Décalage Logique Gauche]
+  B --&gt; B2[DAD: Décalage Arithmétique Droit]
+  B --&gt; B3[Dépassement de Capacité / Overflow]
+  C --&gt; C1[Parité Bidimensionnelle 2D]
+  C --&gt; C2[Code de Hamming]
+  C2 --&gt; C3[Formule: 2^K &gt;= N + K + 1]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Opérations de Décalage Binaire et Phénomène d&#x27;Overflow</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En architecture informatique, les opérations de décalage sont utilisées pour effectuer rapidement des multiplications et divisions par des puissances de 2. Cependant, la représentation finie des nombres (sur 8 bits, 16 bits, etc.) impose des limites strictes.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Prerenons la valeur 17 représentée sur 8 bits en binaire : 00010001 (en complément à 2).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Décalage Logique Gauche (DLG) de 3 positions :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Mathématiquement, décaler de 3 bits vers la gauche revient à multiplier par 2\^3 = 8. Le résultat théorique attendu est 17 * 8 = 136.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En décalant les bits de 00010001 de 3 rangs vers la gauche, on obtient : 10001000.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Si l&#x27;on interprète ce résultat en entier signé sur 8 bits (Complément à 2) :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Le bit de poids fort (MSB) est 1, ce qui indique un nombre négatif.</li>
+<li>Pour obtenir sa valeur absolue : on inverse les bits (01110111) et on ajoute 1 (01110000 + 1000 = 01111000), ce qui donne 120.</li>
+<li>La valeur représentée est donc -120.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pourquoi ce résultat ? Sur 8 bits signés, l&#x27;intervalle valide est de -128 à +127. La valeur 136 dépasse +127 : il y a dépassement de capacité (overflow), faisant &#x27;boucler&#x27; la valeur dans les nombres négatifs.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Décalage Arithmétique Droit (DAD) de 4 positions :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Décaler 17 (00010001) de 4 positions vers la droite revient à effectuer la division entière 17 / (2\^4) = 17 / 16 = 1.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En décalant 00010001 de 4 bits vers la droite avec extension du bit de signe (0) : 00000001. Le résultat est bien 1.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>DLG (Décalage Logique Gauche) : décale les bits vers la gauche en insérant des 0 à droite, équivalent à multiplier par 2\^k en arithmétique non signée.</li>
+<li>DAD (Décalage Arithmétique Droit) : décale les bits vers la droite en conservant le bit de signe (MSB), équivalent à une division entière par 2\^k.</li>
+<li>Overflow (Dépassement de capacité) : survient lorsqu&#x27;une opération produit un résultat sortant de la plage représentable du format (ex: [-128, +127] pour un octet signé).</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Détection et Correction d&#x27;Erreurs : Parité Bidimensionnelle vs Code de Hamming</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour garantir l&#x27;intégrité de l&#x27;information stockée ou transmise (ex. RAM ECC, réseaux), on ajoute de la redondance.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Parité Bidimensionnelle (sur une matrice de données) :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">On dispose les données en une grille de mots. Pour chaque ligne, on ajoute 1 bit de parité horizontale. Sous la matrice, on ajoute un mot de parité verticale (1 bit par colonne) plus 1 bit de coin (parité des parités).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour un exemple de 16 bits répartis sous forme de grille de 8 mots de 2 bits (ou matrice 8x2) :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Parité horizontale : 8 bits (1 bit par mot de 2 bits)</li>
+<li>Parité verticale (mot de contrôle) : 2 bits + 1 bit de coin = 3 bits</li>
+<li>Total de bits de redondance : 8 + 3 = 11 bits de contrôle supplémentaires.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Code de Hamming :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le code de Hamming permet de détecter et corriger une erreur simple en positionnant stratégiquement K bits de parité aux puissances de 2 (positions 1, 2, 4, 8, ...).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La formule fondamentale liant le nombre de bits de données N et le nombre de bits de contrôle K est :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2\^K &gt;= N + K + 1</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour N = 16 bits de données :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Tentons K = 5 :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2\^5 = 32</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">N + K + 1 = 16 + 5 + 1 = 22</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Comme 32 &gt;= 22, K = 5 bits de contrôle suffisent (au lieu des 11 bits requis par la parité 2D).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour N = 8000 bits de données (matrice 80 x 100 en parité 2D) :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Parité 2D : 80 bits (lignes) + 100 bits (colonnes) + 1 bit (coin) = 181 bits de redondance. Total transmis : 8181 bits (+181).</li>
+<li>Code de Hamming : Cherchons K tel que 2\^K &gt;= 8000 + K + 1.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour K = 13 : 2\^13 = 8192. N + K + 1 = 8000 + 13 + 1 = 8014.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Comme 8192 &gt;= 8014, K = 13 bits de contrôle suffisent ! Total transmis : 8013 bits (+13).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Conclusion : Le code de Hamming est infiniment plus efficient à grande échelle (13 bits de surcoût contre 181 bits pour la parité 2D sur 8000 bits).</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Parité Bidimensionnelle (2D) : organisation des données en grille (lignes/colonnes) avec ajout d&#x27;un bit de parité par ligne, d&#x27;un mot de contrôle vertical (parité par colonne) et d&#x27;un bit de parité globale.</li>
+<li>Code de Hamming : code correcteur d&#x27;erreur linéaire ajoutant K bits de contrôle à N bits de données en respectant la condition 2\^K &gt;= N + K + 1.</li>
+<li>Redondance et Efficacité Spatiale : mesure de la quantité de bits supplémentaires nécessaires pour sécuriser l&#x27;information.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+</section>
+<!-- OBSIDIAN_PERSONAL_NOTES_END -->
+</main>
 
     <!-- Payload JSON contenant les 3 niveaux -->
     <script>
