@@ -298,7 +298,7 @@
                     <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-[11px] font-mono">Bidirectionnel</span>
                 </div>
                 <p class="text-slate-600 leading-relaxed">
-                    Transporte les données en lecture (Mémoire $\to$ CPU) et en écriture (CPU $\to$ Mémoire).
+                    Transporte les données en lecture (Mémoire $	o$ CPU) et en écriture (CPU $	o$ Mémoire).
                 </p>
                 <div class="p-2 bg-white rounded border border-slate-200 font-mono text-[11px] text-slate-700">
                     Largeur = taille du mot machine (8, 16, 32 ou 64 bits). Définit le volume de bits échangé à chaque cycle bus.
@@ -426,15 +426,15 @@
             <span>L'Équation Fondamentale des Performances Processeur</span>
         </h3>
         <p class="text-slate-700 leading-relaxed">
-            Le temps total d'exécution $T_{\text{exec}}$ nécessaire pour exécuter un programme de $N$ instructions est donné par :
+            Le temps total d'exécution $T_{	ext{exec}}$ nécessaire pour exécuter un programme de $N$ instructions est donné par :
         </p>
         <div class="p-3 bg-white rounded-lg border border-slate-200 text-center font-mono font-bold text-sm text-slate-900">
             T_exec = N_instructions × CPI_moyen × τ = (N_instructions × CPI_moyen) / Fréquence
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600 mt-2">
             <p>• <strong>$N$ :</strong> Nombre d'instructions machine exécutées (dépend du compilateur et de l'algorithme).</p>
-            <p>• <strong>$\text{CPI}$ :</strong> Cycles Per Instruction moyen (nombre de cycles d'horloge consommés par instruction, dépend de la micro-architecture).</p>
-            <p>• <strong>$\tau = 1/f$ :</strong> Période de l'horloge en secondes (dépend de la finesse de gravure et de la fréquence en GHz).</p>
+            <p>• <strong>$	ext{CPI}$ :</strong> Cycles Per Instruction moyen (nombre de cycles d'horloge consommés par instruction, dépend de la micro-architecture).</p>
+            <p>• <strong>$	au = 1/f$ :</strong> Période de l'horloge en secondes (dépend de la finesse de gravure et de la fréquence en GHz).</p>
         </div>
     </div>
 </article>
@@ -455,7 +455,7 @@
             <p class="text-slate-700 leading-relaxed">
                 <span class="text-rose-700 font-semibold font-mono">Erreur très courante :</span> Répondre « à la fin de l'instruction, après l'exécution ».
                 <br/>
-                <span class="text-emerald-700 font-semibold font-mono">Réalité matérielle :</span> Le Program Counter (PC) est incrémenté <strong>immédiatement dès que l'instruction a été chargée depuis la mémoire (phase Fetch)</strong>, avant même que l'instruction ne soit décodée ou exécutée ! C'est ce qui permet aux instructions de saut (JUMP/BRANCH) de calculer des offsets relatifs par rapport à l'adresse de l'instruction suivante ($PC + \text{offset}$).
+                <span class="text-emerald-700 font-semibold font-mono">Réalité matérielle :</span> Le Program Counter (PC) est incrémenté <strong>immédiatement dès que l'instruction a été chargée depuis la mémoire (phase Fetch)</strong>, avant même que l'instruction ne soit décodée ou exécutée ! C'est ce qui permet aux instructions de saut (JUMP/BRANCH) de calculer des offsets relatifs par rapport à l'adresse de l'instruction suivante ($PC + 	ext{offset}$).
             </p>
         </div>
 
@@ -467,7 +467,7 @@
             <p class="text-slate-700 leading-relaxed">
                 Si un bus d'adresse possède 24 bits : il génère $2^{24} = 16\,777\,216$ adresses différentes.
                 Si la mémoire est adressable par <strong>octet (8 bits)</strong>, la capacité est de $16$ Mio.
-                Mais si la mémoire est organisée en <strong>mots de 16 bits (2 octets)</strong>, la capacité maximale est de $16 \text{ M mots} \times 2 \text{ octets} = 32$ Mio ! Vérifiez toujours si l'énoncé de M. Moulin précise « adressable par octet » ou « par mot ».
+                Mais si la mémoire est organisée en <strong>mots de 16 bits (2 octets)</strong>, la capacité maximale est de $16 	ext{ M mots} 	imes 2 	ext{ octets} = 32$ Mio ! Vérifiez toujours si l'énoncé de M. Moulin précise « adressable par octet » ou « par mot ».
             </p>
         </div>
 
@@ -500,8 +500,8 @@
             </div>
             <p class="text-slate-700 font-medium">
                 Énoncé : Un programmeur hésite entre deux processeurs pour faire tourner une suite de $10^9$ instructions :<br/>
-                • CPU A : Fréquence $f_A = 4.0\text{ GHz}$, avec un CPI moyen de $1.6$.<br/>
-                • CPU B : Fréquence $f_B = 5.0\text{ GHz}$, avec un CPI moyen de $2.2$.<br/>
+                • CPU A : Fréquence $f_A = 4.0	ext{ GHz}$, avec un CPI moyen de $1.6$.<br/>
+                • CPU B : Fréquence $f_B = 5.0	ext{ GHz}$, avec un CPI moyen de $2.2$.<br/>
                 Lequel est le plus rapide et quel est le gain de temps en secondes ?
             </p>
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 font-mono text-xs">
@@ -570,7 +570,7 @@
             <button onclick="answerQuiz(this, false, 'q42-exp')" class="quiz-opt text-left p-3 rounded-xl border border-slate-200 font-medium">D) 256 Gio</button>
         </div>
         <div id="q42-exp" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed font-sans">
-            <strong>Explication :</strong> Avec 36 bits d'adresse, on peut indexer $2^{36}$ cases distinctes. Puisque chaque case contient 1 octet, l'espace mémoire total est de $2^{36}$ octets $= 2^6 \times 2^{30} \text{ octets} = 64 \times 1\text{ Gio} = 64\text{ Gio}$. (C'était exactement l'extension PAE des processeurs 32 bits).
+            <strong>Explication :</strong> Avec 36 bits d'adresse, on peut indexer $2^{36}$ cases distinctes. Puisque chaque case contient 1 octet, l'espace mémoire total est de $2^{36}$ octets $= 2^6 	imes 2^{30} 	ext{ octets} = 64 	imes 1	ext{ Gio} = 64	ext{ Gio}$. (C'était exactement l'extension PAE des processeurs 32 bits).
         </div>
     </div>
 

@@ -351,7 +351,7 @@
         </div>
         <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
             <strong class="text-purple-950 block font-bold">3. Le Tag (Étiquette)</strong>
-            <p class="text-slate-600">Porte tous les bits restants de l'adresse :<br/><strong>$\text{Tag} = \text{Largeur\_Adresse} - (\text{Index} + \text{Offset})$</strong>.<br/>Comparé au tag stocké dans la ligne pour vérifier si c'est un HIT.</p>
+            <p class="text-slate-600">Porte tous les bits restants de l'adresse :<br/><strong>$	ext{Tag} = 	ext{Largeur\_Adresse} - (	ext{Index} + 	ext{Offset})$</strong>.<br/>Comparé au tag stocké dans la ligne pour vérifier si c'est un HIT.</p>
         </div>
     </div>
 
@@ -359,7 +359,7 @@
     <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs sm:text-sm">
         <h3 class="font-bold text-slate-900">Les 3 Modes de Correspondance (Mapping)</h3>
         <ul class="text-slate-700 space-y-1.5 leading-relaxed">
-            <li>• <strong>Correspondance Directe (Direct Mapped) :</strong> Chaque adresse de RAM ne peut aller que dans une et une seule ligne du cache ($\text{Ligne} = \text{Bloc} \pmod{\text{Nb\_Lignes}}$). Matériel simple mais conflits fréquents si deux adresses rivalisent pour la même ligne.</li>
+            <li>• <strong>Correspondance Directe (Direct Mapped) :</strong> Chaque adresse de RAM ne peut aller que dans une et une seule ligne du cache ($	ext{Ligne} = 	ext{Bloc} \pmod{	ext{Nb\_Lignes}}$). Matériel simple mais conflits fréquents si deux adresses rivalisent pour la même ligne.</li>
             <li>• <strong>Entièrement Associatif (Fully Associative) :</strong> Un bloc de RAM peut être placé dans n'importe quelle ligne libre. Zéro conflit, mais nécessite de comparer tous les tags en parallèle (très coûteux en surface et énergie).</li>
             <li>• <strong>Associatif par Ensembles de N Voies (N-Way Set Associative) — STANDARD :</strong> Le cache est divisé en ensembles comportant chacun $N$ lignes (typiquement 2, 4, 8 ou 16 voies). Un bloc va dans un ensemble fixe donné par l'Index, mais peut occuper n'importe laquelle des $N$ voies de cet ensemble.</li>
         </ul>
@@ -477,7 +477,8 @@
             <div class="p-2.5 bg-emerald-50 rounded border border-emerald-200 text-emerald-950 font-sans font-semibold">
                 Magie mathématique de Hamming :
                 Si le syndrome $S = 000_2 = 0 \implies$ Zéro erreur détectée !<br/>
-                Si $S \ne 0 \implies$ <strong>La valeur décimale du mot binaire $(s_4 s_2 s_1)_2$ donne DIRECTEMENT le numéro de position exact (de 1 à 7) du bit inversé !</strong> Il suffit d'inverser ce bit pour réparer le mot instantanément.
+                Si $S 
+e 0 \implies$ <strong>La valeur décimale du mot binaire $(s_4 s_2 s_1)_2$ donne DIRECTEMENT le numéro de position exact (de 1 à 7) du bit inversé !</strong> Il suffit d'inverser ce bit pour réparer le mot instantanément.
             </div>
         </div>
     </div>
@@ -501,8 +502,8 @@
                 <br/>
                 <span class="text-emerald-700 font-semibold font-mono">Règle absolue :</span> L'Index désigne le <strong>numéro de l'ensemble (Set)</strong> !
                 Si un cache compte 1024 lignes au total et qu'il est 4-way set associative (4 voies par ensemble) :
-                il y a $\text{Nb\_Ensembles} = 1024 / 4 = 256$ ensembles.
-                Le champ Index compte donc $\log_2(256) = \mathbf{8\text{ bits}}$, et non 10 bits !
+                il y a $	ext{Nb\_Ensembles} = 1024 / 4 = 256$ ensembles.
+                Le champ Index compte donc $\log_2(256) = \mathbf{8	ext{ bits}}$, et non 10 bits !
             </p>
         </div>
 
@@ -599,10 +600,10 @@
         </div>
         <div id="q51-exp" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed font-sans">
             <strong>Explication détaillée :</strong><br/>
-            1. Taille de ligne = 32 octets $= 2^5 \implies \mathbf{\text{Offset} = 5\text{ bits}}$.<br/>
-            2. Nombre total de lignes = $32\text{ Ko} / 32\text{ octets} = 1024$ lignes.<br/>
-            3. Avec 4 voies par ensemble, Nombre d'ensembles = $1024 / 4 = 256 = 2^8 \implies \mathbf{\text{Index} = 8\text{ bits}}$.<br/>
-            4. Sur une adresse 32 bits, $\mathbf{\text{Tag} = 32 - (8 + 5) = 19\text{ bits}}$.
+            1. Taille de ligne = 32 octets $= 2^5 \implies \mathbf{	ext{Offset} = 5	ext{ bits}}$.<br/>
+            2. Nombre total de lignes = $32	ext{ Ko} / 32	ext{ octets} = 1024$ lignes.<br/>
+            3. Avec 4 voies par ensemble, Nombre d'ensembles = $1024 / 4 = 256 = 2^8 \implies \mathbf{	ext{Index} = 8	ext{ bits}}$.<br/>
+            4. Sur une adresse 32 bits, $\mathbf{	ext{Tag} = 32 - (8 + 5) = 19	ext{ bits}}$.
         </div>
     </div>
 
@@ -622,7 +623,7 @@
             <button onclick="answerQuiz(this, false, 'q52-exp')" class="quiz-opt text-left p-3 rounded-xl border border-slate-200 font-medium">D) 62 ns</button>
         </div>
         <div id="q52-exp" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed font-sans">
-            <strong>Explication :</strong> $\text{AMAT} = T_{\text{hit}} + (\text{Miss\_Rate} \times \text{Miss\_Penalty}) = 2\text{ ns} + (0.05 \times 60\text{ ns}) = 2 + 3 = \mathbf{5.0\text{ ns}}$.
+            <strong>Explication :</strong> $	ext{AMAT} = T_{	ext{hit}} + (	ext{Miss\_Rate} 	imes 	ext{Miss\_Penalty}) = 2	ext{ ns} + (0.05 	imes 60	ext{ ns}) = 2 + 3 = \mathbf{5.0	ext{ ns}}$.
         </div>
     </div>
 
