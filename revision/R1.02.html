@@ -304,199 +304,10 @@
 
     <!-- OBSIDIAN_PERSONAL_NOTES_START -->
 <section id="obsidian-personal-notes" class="mt-8 p-6 rounded-2xl border border-slate-200 bg-white shadow-xs">
-<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4"><h2 class="text-lg font-bold text-slate-900">Notes de cours personnelles — R1.02</h2><span class="text-xs font-mono text-slate-500">Synchronisé depuis Obsidian le 30/11/2026 (10 note(s))</span></div>
-<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TD — Mardi 06-10 14h00-15h30 Salle TP 015-017 • M. VOISIN <span class="text-xs font-normal text-slate-500">(2270 mots)</span></summary><div class="mt-3"><h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
-<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
-graph TD
-  Client[Navigateur Client Firefox/Chrome] --&gt;|1. Requête HTTP GET /index.html| Serveur[Serveur Web Apache/Nginx]
-  Serveur --&gt;|2. Traitement &amp; Accès Fichiers/Scripts| DB[(Base de Données)]
-  Serveur --&gt;|3. Réponse HTTP 200 OK + Fichier HTML| Client
-  Client --&gt;|4. Requête HTTP GET /images/logo.png| Serveur
-  Serveur --&gt;|5. Réponse HTTP 200 OK + Fichier Image| Client
-</code></pre>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">L&#x27;Architecture Client-Serveur et le Principe Stateless (Sans État)</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;architecture client-serveur est le pilier central du Web. La communication repose sur un cycle strict de &#x27;Requête-Réponse&#x27; initié systématiquement par le client. Lorsque l&#x27;utilisateur saisit une adresse web, le navigateur agit comme client actif : il traduit la demande en un message textuel (la requête HTTP) et l&#x27;envoie à travers le réseau à l&#x27;adresse IP du serveur cible. Le serveur web, en attente passive sur son port d&#x27;écoute, reçoit ce message, effectue les traitements nécessaires (lecture de fichiers statiques, exécution de scripts PHP/Node.js, requêtes vers une base de données) et retourne une réponse HTTP au client.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Une caractéristique majeure de HTTP est sa nature &#x27;stateless&#x27; (sans état). Chaque transaction entre le client et le serveur est totalement indépendante et isolée. Une fois la réponse envoyée, la connexion est fermée ou réinitialisée et le serveur oublie intégralement le client. Ce fonctionnement sans mémoire présente un avantage considérable : il simplifie l&#x27;architecture matérielle et permet aux serveurs de traiter des millions de requêtes par seconde sans accumuler de surcharge mémoire pour chaque utilisateur connecté (scalabilité). Cependant, cette amnésie pose un problème majeur pour le Web moderne : comment se souvenir qu&#x27;un utilisateur est authentifié ou qu&#x27;il a ajouté un article dans son panier d&#x27;achat ? Pour résoudre ce problème, les développeurs utilisent des mécanismes de session. Le serveur génère un identifiant unique qu&#x27;il transmet au client sous forme de &#x27;cookie&#x27;. Le navigateur enregistre ce cookie et le renvoie automatiquement dans le header de chaque requête ultérieure, permettant ainsi au serveur d&#x27;associer la requête à une session utilisateur existante.</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Client Web (Navigateur) : Processus logiciel actif (Firefox, Chrome) qui prend l&#x27;initiative de solliciter des ressources via le réseau.</li>
-<li>Serveur Web : Processus logiciel passif (Apache, Nginx, IIS) en écoute permanente sur un port réseau (80 pour HTTP, 443 pour HTTPS) qui traite et répond aux requêtes.</li>
-<li>Asymétrie de Communication : Modèle strict où seul le client peut initier un échange, contrairement aux réseaux Peer-to-Peer (P2P).</li>
-<li>Protocole Stateless : Caractéristique fondamentale de HTTP où le serveur n&#x27;enregistre aucune mémoire ni contexte des échanges précédents avec un même client.</li>
-<li>Mécanismes de Session : Utilisation de cookies (stockés côté client) et de sessions (côté serveur) pour simuler un état persistant (ex: maintien d&#x27;une connexion ou panier d&#x27;achat).</li>
-</ul>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Structure des Messages HTTP et Méthodes Fondamentales (GET vs POST)</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Toute communication HTTP repose sur des messages textuels strictement formatés. Une requête HTTP se découpe en quatre parties successives :</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. La Ligne de Requête : Elle contient la méthode HTTP (verbe définissant l&#x27;action), l&#x27;URI (chemin de la ressource recherchée) et la version du protocole (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">GET /index.html HTTP/1.1</code>).</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Les En-têtes (Headers) : Des paires &#x27;Nom: Valeur&#x27; fournissant des informations de contexte. L&#x27;en-tête <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">Host</code> (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">Host: iutbayonne.univ-pau.fr</code>) est obligatoirement requis en HTTP/1.1 pour permettre le &#x27;Virtual Hosting&#x27; (héberger plusieurs sites sur une même adresse IP). L&#x27;en-tête <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">User-Agent</code> décrit le navigateur et le système d&#x27;exploitation du client.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Une Ligne Vide : Indispensable selon la norme, elle indique au serveur que la transmission des en-têtes est terminée.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Le Corps (Body) : Optionnel, il contient les données transmises.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le choix entre les méthodes GET et POST est une décision de conception capitale pour un développeur :</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>GET est destinée à la lecture de ressources. Elle est dite &#x27;idempotente&#x27; car répéter la requête plusieurs fois produit le même effet sans altérer les données sur le serveur. Ses paramètres transmettent leurs valeurs directement dans l&#x27;URL (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">/recherche.php?mot=informatique</code>). Cela limite le volume de données transmissible (environ 2048 caractères) et pose un problème majeur de confidentialité.</li>
-<li>POST est destinée à la modification d&#x27;état (création d&#x27;un compte, insertion en BDD). Ses données sont encapsulées dans le corps (body) de la requête. Elle permet de transférer des volumes illimités (fichiers, images) et masque les variables dans l&#x27;URL.</li>
-</ul>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Format Textuel Brut : Un message HTTP est entièrement composé de lignes de texte brut lisibles directement sans conversion binaire.</li>
-<li>Ligne de Requête : Première ligne d&#x27;une requête comprenant la Méthode (GET, POST), l&#x27;URI ciblée et la version du protocole (ex: HTTP/1.1).</li>
-<li>En-têtes (Headers) : Métadonnées sous forme de paires &#x27;Clé: Valeur&#x27; fournissant le contexte (Host, User-Agent, Content-Type, Cookie, etc.).</li>
-<li>Ligne Vide Obligatoire : Séparateur physique strict (CRLF) marquant la fin des en-têtes et le début du corps du message.</li>
-<li>Corps (Body) : Zone optionnelle transportant les données brutes envoyées au serveur (données de formulaire, JSON, fichiers).</li>
-<li>Méthode GET : Conçue pour demander/consulter une ressource. Les paramètres passent dans l&#x27;URL. Méthode sûre et idempotente.</li>
-<li>Méthode POST : Conçue pour soumettre des données modifiant l&#x27;état du serveur. Les paramètres passent de manière invisible dans le body.</li>
-</ul>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">La Classification des Codes de Statut HTTP pour le Diagnostic</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">En réponse à une requête, le serveur envoie un message dont la première ligne est la &#x27;Ligne de Statut&#x27; (ex: <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">HTTP/1.1 200 OK</code>). Le code de statut à trois chiffres permet au navigateur de déterminer immédiatement le résultat de l&#x27;opération sans devoir lire l&#x27;intégralité du contenu.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">La classification des codes s&#x27;organise en 5 catégories :</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>1xx (Informations) : Requête reçue, traitement en cours.</li>
-<li>2xx (Succès) : L&#x27;action a été exécutée avec succès (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">200 OK</code> pour une requête classique, <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">201 Created</code> après une création via POST).</li>
-<li>3xx (Redirection) : La ressource a changé d&#x27;adresse. Le serveur renvoie un code <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">301 Moved Permanently</code> accompagné d&#x27;un en-tête <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">Location</code> contenant la nouvelle URL vers laquelle le navigateur est automatiquement réorienté.</li>
-<li>4xx (Erreurs Client) : Le client a émis une requête incorrecte. Les exemples classiques sont <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">404 Not Found</code> (l&#x27;URI demandée n&#x27;existe pas sur le serveur), <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">403 Forbidden</code> (accès refusé par manque de droits) ou <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">400 Bad Request</code> (erreur de syntaxe).</li>
-<li>5xx (Erreurs Serveur) : La requête du client était valide, mais le serveur a rencontré un problème lors de son exécution. Le code le plus fréquent est <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">500 Internal Server Error</code> (crash du code PHP/Node.js, exception non gérée, perte de connexion à la base de données) ou <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">503 Service Unavailable</code> (serveur surchargé).</li>
-</ul>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour un développeur, la distinction entre 4xx et 5xx est cruciale pour localiser un bug : un code 4xx exige une correction de l&#x27;URL ou du code de l&#x27;application cliente, tandis qu&#x27;un code 5xx nécessite une correction du script sur le serveur ou une reconfiguration de l&#x27;infrastructure backend.</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Ligne de Statut : Première ligne de la réponse HTTP contenant la version du protocole, un code numérique à trois chiffres et un texte explicatif (ex: HTTP/1.1 200 OK).</li>
-<li>Famille 2xx (Succès) : La requête a été reçue, comprise et traitée avec succès (ex: 200 OK, 201 Created).</li>
-<li>Famille 3xx (Redirection) : Des actions supplémentaires du client sont nécessaires pour obtenir la ressource (ex: 301 Moved Permanently, 302 Found).</li>
-<li>Famille 4xx (Erreurs Client) : Anomalie dans la demande formulée par le client. Responsabilité du client/développeur front-end.</li>
-<li>Famille 5xx (Erreurs Serveur) : Défaillance interne du serveur lors du traitement d&#x27;une requête pourtant valide. Responsabilité du développeur back-end/admin sys.</li>
-</ul>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p></div></details>
-<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TP 4 — Mercredi 07-10 09h30-11h00 Salle TP Informatique • VOISIN <span class="text-xs font-normal text-slate-500">(1580 mots)</span></summary><div class="mt-3"><ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>[[R1.02 — IDEE site web CASINO|IDEE site web CASINO]]</li>
-</ul>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>&lt;u&gt;faire ZONING et site map &lt;/u&gt;</strong></p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>[[R1.02 — IDEE BRUTES ET PLAN BROULLON|IDEE BRUTES ET PLAN BROULLON]]</li>
-</ul>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>[[R1.02 — RAPPORT R1.02|RAPPORT R1.02]]</li>
-</ul>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>[[R1.02 — RAPPORT|RAPPORT]]</li>
-</ul>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
-<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
-graph TD
-  A[Conception Web R1.02] --&gt; B[1. Arborescence / Site Map]
-  A --&gt; C[2. Zoning Fonctionnel]
-  B --&gt; B1[Organisation Hiérarchique N0 à N2]
-  B --&gt; B2[Ergonomie UX: Règle des 3 clics]
-  B --&gt; B3[Optimisation SEO et Exploration]
-  C --&gt; C1[Découpage Macroscopique Neutre]
-  C --&gt; C2[Séparation Forme / Fonction]
-  C --&gt; C3[Correspondance Sémantique HTML5]
-  C3 --&gt; D[header / nav / main / section / article / aside / footer]
-  C1 --&gt; E[Étape suivante : Wireframe fil de fer]
-</code></pre>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. L&#x27;Arborescence et le Plan de Site (Site Map)</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;arborescence (ou Site Map) constitue la charpente architecturale d&#x27;un site web. Avant de rédiger la moindre ligne de code HTML ou d&#x27;élaborer une charte graphique, il est indispensable de lister l&#x27;intégralité des pages du site et d&#x27;établir leurs relations d&#x27;emboîtement et de dépendance.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">La structure s&#x27;organise rigoureusement par niveaux de profondeur :</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Niveau 0 : La racine absolue du site web, matérialisée par la page d&#x27;accueil (conventionnellement nommée index.html).</li>
-<li>Niveau 1 : Les rubriques principales directement accessibles depuis le menu de navigation global.</li>
-<li>Niveau 2 et suivants : Les sous-rubriques et pages de détail spécifique.</li>
-</ul>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Une arborescence rigoureusement pensée répond à un double enjeu :</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Ergonomie (UX - User Experience) : L&#x27;utilisateur doit naviguer intuitivement sans risquer de se perdre. La règle ergonomique standard exige qu&#x27;une information clé soit à portée de 3 clics au maximum.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Référencement (SEO - Search Engine Optimization) : Les robots d&#x27;indexation des moteurs de recherche (comme Googlebot) explorent la structure selon sa hiérarchie. Une arborescence trop profonde (plus de 3 ou 4 niveaux) empêche l&#x27;exploration correcte et pénalise l&#x27;indexation des pages profondes.</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Site Map / Arborescence : Représentation schématique sous forme d&#x27;arbre de l&#x27;ensemble des pages d&#x27;un site web et de leurs liens hiérarchiques.</li>
-<li>Niveaux de profondeur : Organisation structurée depuis le Niveau 0 (Accueil - index.html) jusqu&#x27;aux sous-rubriques (Niveau 1, Niveau 2).</li>
-<li>Règle ergonomique des 3 clics : Règle UX stipulant que tout contenu essentiel doit être accessible en 3 clics maximum depuis l&#x27;accueil.</li>
-<li>Référencement naturel (SEO) : Traitement par les moteurs de recherche qui pénalisent les sites dont la profondeur de navigation dépasse 3 à 4 niveaux.</li>
-</ul>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Le Zoning : Principes, Découpage Macroscopique et Neutralité</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le zoning représente la toute première étape du maquettage d&#x27;une page web. Il s&#x27;agit d&#x27;un découpage à grande échelle (macroscopique) matérialisant l&#x27;emplacement exact et les proportions des grands blocs fonctionnels (en-tête, navigation, contenu principal, zones annexes, pied de page).</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pourquoi réaliser un zoning avant tout travail visuel ?</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Séparer la fonction de la forme : Le zoning impose une neutralité visuelle stricte. On utilise uniquement des blocs rectangulaires gris accompagnés de libellés fonctionnels rédigés de manière neutre (ex: &#x27;Zone de recherche&#x27;, &#x27;Navigation principale&#x27;, &#x27;Contenu principal&#x27;). Aucune couleur de charte, aucun logo, aucune typographie et aucun texte réel ne doivent figurer.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Agilité et gain de temps : Modifier l&#x27;emplacement ou la taille d&#x27;un rectangle sur un zoning prend quelques secondes, alors que modifier une maquette Photoshop/Figma aboutie ou restructurer du code CSS/HTML demande un temps considérable.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Analyse des flux d&#x27;attention : Le zoning permet de vérifier que les contenus prioritaires se situent dans la zone de balayage visuel naturel de l&#x27;utilisateur (en haut et à gauche).</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Zoning : Schéma abstrait composé de pavés rectangulaires anonymes matérialisant la disposition et la dimension relative des grandes zones fonctionnelles d&#x27;une page.</li>
-<li>Abstraction graphique : Absence délibérée de couleurs, d&#x27;images, de typographies et de contenus textuels réels à ce stade.</li>
-<li>Validation fonctionnelle : Validation rapide de l&#x27;agencement avec le client ou l&#x27;équipe UX avant le maquettage détaillé (Wireframe) et l&#x27;intégration HTML.</li>
-</ul>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Du Zoning à la Structuration Sémantique HTML5</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dès que le zoning d&#x27;une page est validé, sa traduction en code HTML5 s&#x27;effectue directement par une grille de correspondance stricte entre zones fonctionnelles et balises sémantiques HTML5 :</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Zone d&#x27;en-tête (Logo, titre du site, bannière supérieure) &lt;header&gt;</li>
-<li>Zone de navigation principale (Menu principal) &lt;nav&gt;</li>
-<li>Zone de contenu principal de la page (exclusif au sujet traité) &lt;main&gt;</li>
-<li>Groupement thématique au sein du contenu principal &lt;section&gt;</li>
-<li>Bloc d&#x27;information autonome et réutilisable (ex: actualité, article de blog) &lt;article&gt;</li>
-<li>Zone latérale d&#x27;informations secondaires ou connexes &lt;aside&gt;</li>
-<li>Pied de page (Mentions légales, liens secondaires, copyright) &lt;footer&gt;</li>
-</ul>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Cette rigueur sémantique garantit la lisibilité du code par les moteurs de recherche et assure l&#x27;accessibilité numérique pour les personnes utilisatrices de synthèses vocales ou plages braille.</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Correspondance bijective (1 pour 1) : 1 zone du zoning fonctionnel correspond exactement à 1 balise sémantique HTML5 structurante.</li>
-<li>Interdiction des &lt;div&gt; de structure : Proscription absolue de l&#x27;utilisation de &lt;div&gt; pour le découpage architectural de haut niveau.</li>
-<li>Accessibilité (a11y) &amp; SEO : Structuration sémantique indispensable au fonctionnement des lecteurs d&#x27;écran (malvoyants) et des moteurs de recherche.</li>
-</ul>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
-<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TP 4 — Vendredi 06-11 11h00-12h30 Salle TP Informatique • VOISIN <span class="text-xs font-normal text-slate-500">(1570 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
-<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
-graph TD
-  A[R1.02 Interfaces Web] --&gt; B[HTML5 Sémantique &amp; DOM]
-  A --&gt; C[CSS3 Modèle de Boîte]
-  B --&gt; B1[Balises Structurantes: header, nav, main, article, section, footer]
-  B --&gt; B2[Règle d&#x27;or: 1 seul main par document]
-  B --&gt; B3[Bénéfices: Accessibilité a11y &amp; SEO Moteurs]
-  C --&gt; C1[4 Couches Concentriques: Content, Padding, Border, Margin]
-  C --&gt; C2[Gestion des dimensions via box-sizing]
-  C2 --&gt; ContentBox[content-box par défaut: Width + Padding + Border]
-  C2 --&gt; BorderBox[border-box optimisé: Width inclut Padding et Border]
-</code></pre>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Structuration Sémantique en HTML5, Arborescence du DOM &amp; Accessibilité (a11y)</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Historiquement sous la norme HTML4, les pages web étaient construites quasi exclusivement à l&#x27;aide de conteneurs génériques &lt;div&gt; sans valeur explicite, identifiés de façon artificielle par des attributs (ex: &lt;div id=&#x27;header&#x27;&gt;). Cette approche présentait un défaut majeur : les moteurs de recherche et les outils d&#x27;assistance ne comprenaient pas le sens ni la priorité des informations affichées.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">HTML5 a introduit la sémantique native, où chaque balise attribue un rôle précis au sein du DOM :</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>&lt;header&gt; : englobe l&#x27;en-tête du document ou le sommet d&#x27;une section (logo, titre principal, sous-titres).</li>
-<li>&lt;nav&gt; : regroupe la liste des liens de navigation principaux du site web.</li>
-<li>&lt;main&gt; : encapsule le cœur informatif unique et central du document. RÈGLE STRICTE DE PARTIEL : il est strictement interdit d&#x27;insérer plusieurs balises &lt;main&gt; actives dans un même document HTML.</li>
-<li>&lt;article&gt; : enveloppe une unité d&#x27;information autonome, indépendante et réutilisable dans un autre contexte (ex: fiche produit, billet de blog, article de presse).</li>
-<li>&lt;section&gt; : découpe le document en modules thématiques logiques, chaque section devant comporter impérativement son propre titre (h1 à h6).</li>
-<li>&lt;footer&gt; : contient les données de pied de page (mentions légales, liens juridiques, informations de contact).</li>
-</ul>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Cette structuration sémantique garantit un double bénéfice : elle permet aux moteurs de recherche d&#x27;accorder plus de poids hiérarchique aux contenus pertinents (SEO) et offre aux personnes déficientes visuelles munies d&#x27;un lecteur d&#x27;écran la capacité de naviguer par jalons dans la page sans subir la lecture linéaire de tous les menus.</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Sémantique HTML5 vs conteneurs neutres &lt;div&gt; : donner une signification métier explicite aux éléments au lieu de simples conteneurs graphiques.</li>
-<li>Balises structurantes principales : &lt;header&gt; (en-tête), &lt;nav&gt; (navigation principale), &lt;main&gt; (contenu central unique), &lt;article&gt; (élément autonome réutilisable), &lt;section&gt; (découpe thématique titrée), &lt;footer&gt; (pied de page).</li>
-<li>Règle d&#x27;or de la balise &lt;main&gt; : un document HTML doit comporter STRICTEMENT un seul bloc &lt;main&gt; actif et visible.</li>
-<li>Arborescence du DOM (Document Object Model) : représentation hiérarchique sous forme d&#x27;arbre de l&#x27;ensemble des éléments de la page.</li>
-<li>Accessibilité (a11y) &amp; SEO : permettre aux lecteurs d&#x27;écran pour personnes déficientes visuelles de naviguer par repères (landmarks) et aux moteurs de recherche (Googlebot) d&#x27;indexer la structure logique.</li>
-</ul>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Le Modèle de Boîte CSS3 (Box Model) et la Propriété box-sizing</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">En CSS3, chaque composant HTML affiché par le moteur de rendu du navigateur est modélisé sous la forme d&#x27;une boîte rectangulaire constituée de quatre couches concentriques de l&#x27;intérieur vers l&#x27;extérieur :</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Content : la zone d&#x27;affichage du contenu effectif (texte, images, éléments vidéo).</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Padding (marge interne) : l&#x27;espace transparent situé entre le contenu et la bordure de la boîte.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Border (bordure) : la ligne rigide entourant le padding et le contenu.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Margin (marge externe) : l&#x27;espace transparent situé à l&#x27;extérieur de la bordure, repoussant les éléments adjacents sur la grille de mise en page.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Par défaut, les moteurs de rendu des navigateurs appliquent la propriété &#x27;box-sizing: content-box&#x27;. Dans ce mode, lorsque le développeur fixe une largeur &#x27;width: 300px&#x27;, cette dimension s&#x27;applique EXCLUSIVEMENT à la zone Content. Si un padding de 15px et une bordure de 5px sont ajoutés, la largeur visuelle totale de la boîte devient : 300px + (15px * 2) + (5px * 2) = 340px. Ce comportement par défaut est la cause majeure des bugs d&#x27;affichage : une &lt;div&gt; configurée à width: 100% avec du padding dépassera systématiquement de son conteneur parent (phénomène d&#x27;overflow).</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour surmonter cette difficulté, la bonne pratique professionnelle universelle consiste à réinitialiser le comportement CSS au tout début de la feuille de style avec la règle : &#x27;* \{ box-sizing: border-box; \}&#x27;. Dans le mode &#x27;border-box&#x27;, la largeur spécifiée (300px) devient la largeur visuelle maximale rigide de l&#x27;élément. Le navigateur calcule automatiquement la réduction de la zone Content interne (300 - 30 - 10 = 260px), ce qui garantit la préservation parfaite des grilles de mise en page.</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Modèle de Boîte (Box Model) : concept selon lequel tout élément HTML rendu à l&#x27;écran est modélisé sous la forme d&#x27;une boîte rectangulaire constituée de 4 couches concentriques.</li>
-<li>Les 4 Couches Concentriques : Content (contenu réel), Padding (marge interne transparente), Border (bordure), Margin (marge externe repoussant les voisins).</li>
-<li>Comportement par défaut &#x27;box-sizing: content-box&#x27; : la propriété width ne s&#x27;applique qu me zone Content ; le padding et la border s&#x27;ajoutent en surlargeur et provoquent des débordements (overflow).</li>
-<li>Comportement optimisé &#x27;box-sizing: border-box&#x27; : la propriété width englobe le Content, le Padding et la Border dans la dimension visuelle totale fixée.</li>
-</ul>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+<h2 class="text-lg font-bold text-slate-900">Notes de cours personnelles — R1.02</h2>
+<span class="text-xs font-mono text-slate-500">Intégré automatiquement par le cloud le 01/12/2026 (10 note(s))</span>
+</div>
 <details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">AMPHI 17-11 voisin <span class="text-xs font-normal text-slate-500">(214 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5">http = formalise les echanges entre un client et un serveur web souvent pour reccup la page html</p>
 <p class="text-sm text-slate-700 leading-relaxed my-1.5">html = permey d afficher ce qui doit apparaitre a l ecran</p>
 <p class="text-sm text-slate-700 leading-relaxed my-1.5">adresse web = permet d etre plus lisible et claire de ou on est, sur quel page</p>
@@ -547,7 +358,7 @@ graph TD
 <li>Margin (Marge externe) : Espace vide repoussant les éléments voisins adjacents.</li>
 </ul>
 <h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Calcul du dimensionnement : content-box vs border-box</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Par défaut, le navigateur applique la règle <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">box-sizing: content-box;</code>. Avec ce mode, si un développeur attribue <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">width: 200px; padding: 20px; border: 5px solid black;</code>, la largeur réelle occupée par le composant à l&#x27;écran sera de 200 + (2 × 20) + (2 × 5) = 250px. Ce comportement historique engendre fréquemment des cassures de mise en page. Pour résoudre ce problème, la standardisation moderne préconise l&#x27;utilisation de <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">box-sizing: border-box;</code>. Dans ce cas, les valeurs attribuées à <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">width</code> et <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">height</code> représentent la taille totale perçue (bordure et padding inclus), la zone de contenu se réduisant automatiquement pour absorber ces marges.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Par défaut, le navigateur applique la règle <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">box-sizing: content-box;</code>. Avec ce mode, si un développeur attribue <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">width: 200px; padding: 20px; border: 5px solid black;</code>, la largeur réelle occupée par le composant à l&#x27;écran sera de 200 + (2 × 20) + (2 × 5) = 250px. Ce comportement historique engendre fréquemment des cassures de mise en page. Pour résoudre ce problème, la standardisation moderne préconise l&#x27;utilisation de <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">box-sizing: border-box;</code>. Dans ce cas, les valeurs attribuées à <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">width</code> et <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">height</code> représentent la taille totale perçue (bordure et padding inclus), la zone de contenu se réduisant automatiquement pour absorber ces marges.</p>
 <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
 <li>content-box (par défaut) : width = Content uniquement. La taille réelle affichée est plus grande.</li>
 <li>border-box (recommandé) : width = Content + Padding + Border. La taille globale est maîtrisée.</li>
@@ -1089,6 +900,198 @@ graph TD
 [Le système actualise les informations
  et le récapitulatif]
 </code></pre></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TD — Mardi 06-10 14h00-15h30 Salle TP 015-017 • M. VOISIN <span class="text-xs font-normal text-slate-500">(2270 mots)</span></summary><div class="mt-3"><h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  Client[Navigateur Client Firefox/Chrome] --&gt;|1. Requête HTTP GET /index.html| Serveur[Serveur Web Apache/Nginx]
+  Serveur --&gt;|2. Traitement &amp; Accès Fichiers/Scripts| DB[(Base de Données)]
+  Serveur --&gt;|3. Réponse HTTP 200 OK + Fichier HTML| Client
+  Client --&gt;|4. Requête HTTP GET /images/logo.png| Serveur
+  Serveur --&gt;|5. Réponse HTTP 200 OK + Fichier Image| Client
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">L&#x27;Architecture Client-Serveur et le Principe Stateless (Sans État)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;architecture client-serveur est le pilier central du Web. La communication repose sur un cycle strict de &#x27;Requête-Réponse&#x27; initié systématiquement par le client. Lorsque l&#x27;utilisateur saisit une adresse web, le navigateur agit comme client actif : il traduit la demande en un message textuel (la requête HTTP) et l&#x27;envoie à travers le réseau à l&#x27;adresse IP du serveur cible. Le serveur web, en attente passive sur son port d&#x27;écoute, reçoit ce message, effectue les traitements nécessaires (lecture de fichiers statiques, exécution de scripts PHP/Node.js, requêtes vers une base de données) et retourne une réponse HTTP au client.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Une caractéristique majeure de HTTP est sa nature &#x27;stateless&#x27; (sans état). Chaque transaction entre le client et le serveur est totalement indépendante et isolée. Une fois la réponse envoyée, la connexion est fermée ou réinitialisée et le serveur oublie intégralement le client. Ce fonctionnement sans mémoire présente un avantage considérable : il simplifie l&#x27;architecture matérielle et permet aux serveurs de traiter des millions de requêtes par seconde sans accumuler de surcharge mémoire pour chaque utilisateur connecté (scalabilité). Cependant, cette amnésie pose un problème majeur pour le Web moderne : comment se souvenir qu&#x27;un utilisateur est authentifié ou qu&#x27;il a ajouté un article dans son panier d&#x27;achat ? Pour résoudre ce problème, les développeurs utilisent des mécanismes de session. Le serveur génère un identifiant unique qu&#x27;il transmet au client sous forme de &#x27;cookie&#x27;. Le navigateur enregistre ce cookie et le renvoie automatiquement dans le header de chaque requête ultérieure, permettant ainsi au serveur d&#x27;associer la requête à une session utilisateur existante.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Client Web (Navigateur) : Processus logiciel actif (Firefox, Chrome) qui prend l&#x27;initiative de solliciter des ressources via le réseau.</li>
+<li>Serveur Web : Processus logiciel passif (Apache, Nginx, IIS) en écoute permanente sur un port réseau (80 pour HTTP, 443 pour HTTPS) qui traite et répond aux requêtes.</li>
+<li>Asymétrie de Communication : Modèle strict où seul le client peut initier un échange, contrairement aux réseaux Peer-to-Peer (P2P).</li>
+<li>Protocole Stateless : Caractéristique fondamentale de HTTP où le serveur n&#x27;enregistre aucune mémoire ni contexte des échanges précédents avec un même client.</li>
+<li>Mécanismes de Session : Utilisation de cookies (stockés côté client) et de sessions (côté serveur) pour simuler un état persistant (ex: maintien d&#x27;une connexion ou panier d&#x27;achat).</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Structure des Messages HTTP et Méthodes Fondamentales (GET vs POST)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Toute communication HTTP repose sur des messages textuels strictement formatés. Une requête HTTP se découpe en quatre parties successives :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. La Ligne de Requête : Elle contient la méthode HTTP (verbe définissant l&#x27;action), l&#x27;URI (chemin de la ressource recherchée) et la version du protocole (ex: <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">GET /index.html HTTP/1.1</code>).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Les En-têtes (Headers) : Des paires &#x27;Nom: Valeur&#x27; fournissant des informations de contexte. L&#x27;en-tête <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">Host</code> (ex: <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">Host: iutbayonne.univ-pau.fr</code>) est obligatoirement requis en HTTP/1.1 pour permettre le &#x27;Virtual Hosting&#x27; (héberger plusieurs sites sur une même adresse IP). L&#x27;en-tête <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">User-Agent</code> décrit le navigateur et le système d&#x27;exploitation du client.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Une Ligne Vide : Indispensable selon la norme, elle indique au serveur que la transmission des en-têtes est terminée.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Le Corps (Body) : Optionnel, il contient les données transmises.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le choix entre les méthodes GET et POST est une décision de conception capitale pour un développeur :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>GET est destinée à la lecture de ressources. Elle est dite &#x27;idempotente&#x27; car répéter la requête plusieurs fois produit le même effet sans altérer les données sur le serveur. Ses paramètres transmettent leurs valeurs directement dans l&#x27;URL (ex: <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">/recherche.php?mot=informatique</code>). Cela limite le volume de données transmissible (environ 2048 caractères) et pose un problème majeur de confidentialité.</li>
+<li>POST est destinée à la modification d&#x27;état (création d&#x27;un compte, insertion en BDD). Ses données sont encapsulées dans le corps (body) de la requête. Elle permet de transférer des volumes illimités (fichiers, images) et masque les variables dans l&#x27;URL.</li>
+</ul>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Format Textuel Brut : Un message HTTP est entièrement composé de lignes de texte brut lisibles directement sans conversion binaire.</li>
+<li>Ligne de Requête : Première ligne d&#x27;une requête comprenant la Méthode (GET, POST), l&#x27;URI ciblée et la version du protocole (ex: HTTP/1.1).</li>
+<li>En-têtes (Headers) : Métadonnées sous forme de paires &#x27;Clé: Valeur&#x27; fournissant le contexte (Host, User-Agent, Content-Type, Cookie, etc.).</li>
+<li>Ligne Vide Obligatoire : Séparateur physique strict (CRLF) marquant la fin des en-têtes et le début du corps du message.</li>
+<li>Corps (Body) : Zone optionnelle transportant les données brutes envoyées au serveur (données de formulaire, JSON, fichiers).</li>
+<li>Méthode GET : Conçue pour demander/consulter une ressource. Les paramètres passent dans l&#x27;URL. Méthode sûre et idempotente.</li>
+<li>Méthode POST : Conçue pour soumettre des données modifiant l&#x27;état du serveur. Les paramètres passent de manière invisible dans le body.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">La Classification des Codes de Statut HTTP pour le Diagnostic</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En réponse à une requête, le serveur envoie un message dont la première ligne est la &#x27;Ligne de Statut&#x27; (ex: <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">HTTP/1.1 200 OK</code>). Le code de statut à trois chiffres permet au navigateur de déterminer immédiatement le résultat de l&#x27;opération sans devoir lire l&#x27;intégralité du contenu.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La classification des codes s&#x27;organise en 5 catégories :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>1xx (Informations) : Requête reçue, traitement en cours.</li>
+<li>2xx (Succès) : L&#x27;action a été exécutée avec succès (<code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">200 OK</code> pour une requête classique, <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">201 Created</code> après une création via POST).</li>
+<li>3xx (Redirection) : La ressource a changé d&#x27;adresse. Le serveur renvoie un code <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">301 Moved Permanently</code> accompagné d&#x27;un en-tête <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">Location</code> contenant la nouvelle URL vers laquelle le navigateur est automatiquement réorienté.</li>
+<li>4xx (Erreurs Client) : Le client a émis une requête incorrecte. Les exemples classiques sont <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">404 Not Found</code> (l&#x27;URI demandée n&#x27;existe pas sur le serveur), <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">403 Forbidden</code> (accès refusé par manque de droits) ou <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">400 Bad Request</code> (erreur de syntaxe).</li>
+<li>5xx (Erreurs Serveur) : La requête du client était valide, mais le serveur a rencontré un problème lors de son exécution. Le code le plus fréquent est <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">500 Internal Server Error</code> (crash du code PHP/Node.js, exception non gérée, perte de connexion à la base de données) ou <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">503 Service Unavailable</code> (serveur surchargé).</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour un développeur, la distinction entre 4xx et 5xx est cruciale pour localiser un bug : un code 4xx exige une correction de l&#x27;URL ou du code de l&#x27;application cliente, tandis qu&#x27;un code 5xx nécessite une correction du script sur le serveur ou une reconfiguration de l&#x27;infrastructure backend.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Ligne de Statut : Première ligne de la réponse HTTP contenant la version du protocole, un code numérique à trois chiffres et un texte explicatif (ex: HTTP/1.1 200 OK).</li>
+<li>Famille 2xx (Succès) : La requête a été reçue, comprise et traitée avec succès (ex: 200 OK, 201 Created).</li>
+<li>Famille 3xx (Redirection) : Des actions supplémentaires du client sont nécessaires pour obtenir la ressource (ex: 301 Moved Permanently, 302 Found).</li>
+<li>Famille 4xx (Erreurs Client) : Anomalie dans la demande formulée par le client. Responsabilité du client/développeur front-end.</li>
+<li>Famille 5xx (Erreurs Serveur) : Défaillance interne du serveur lors du traitement d&#x27;une requête pourtant valide. Responsabilité du développeur back-end/admin sys.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TP 4 — Mercredi 07-10 09h30-11h00 Salle TP Informatique • VOISIN <span class="text-xs font-normal text-slate-500">(1580 mots)</span></summary><div class="mt-3"><ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>[[R1.02 — IDEE site web CASINO|IDEE site web CASINO]]</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>&lt;u&gt;faire ZONING et site map &lt;/u&gt;</strong></p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>[[R1.02 — IDEE BRUTES ET PLAN BROULLON|IDEE BRUTES ET PLAN BROULLON]]</li>
+</ul>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>[[R1.02 — RAPPORT R1.02|RAPPORT R1.02]]</li>
+</ul>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>[[R1.02 — RAPPORT|RAPPORT]]</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Conception Web R1.02] --&gt; B[1. Arborescence / Site Map]
+  A --&gt; C[2. Zoning Fonctionnel]
+  B --&gt; B1[Organisation Hiérarchique N0 à N2]
+  B --&gt; B2[Ergonomie UX: Règle des 3 clics]
+  B --&gt; B3[Optimisation SEO et Exploration]
+  C --&gt; C1[Découpage Macroscopique Neutre]
+  C --&gt; C2[Séparation Forme / Fonction]
+  C --&gt; C3[Correspondance Sémantique HTML5]
+  C3 --&gt; D[header / nav / main / section / article / aside / footer]
+  C1 --&gt; E[Étape suivante : Wireframe fil de fer]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. L&#x27;Arborescence et le Plan de Site (Site Map)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;arborescence (ou Site Map) constitue la charpente architecturale d&#x27;un site web. Avant de rédiger la moindre ligne de code HTML ou d&#x27;élaborer une charte graphique, il est indispensable de lister l&#x27;intégralité des pages du site et d&#x27;établir leurs relations d&#x27;emboîtement et de dépendance.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">La structure s&#x27;organise rigoureusement par niveaux de profondeur :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Niveau 0 : La racine absolue du site web, matérialisée par la page d&#x27;accueil (conventionnellement nommée index.html).</li>
+<li>Niveau 1 : Les rubriques principales directement accessibles depuis le menu de navigation global.</li>
+<li>Niveau 2 et suivants : Les sous-rubriques et pages de détail spécifique.</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Une arborescence rigoureusement pensée répond à un double enjeu :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Ergonomie (UX - User Experience) : L&#x27;utilisateur doit naviguer intuitivement sans risquer de se perdre. La règle ergonomique standard exige qu&#x27;une information clé soit à portée de 3 clics au maximum.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Référencement (SEO - Search Engine Optimization) : Les robots d&#x27;indexation des moteurs de recherche (comme Googlebot) explorent la structure selon sa hiérarchie. Une arborescence trop profonde (plus de 3 ou 4 niveaux) empêche l&#x27;exploration correcte et pénalise l&#x27;indexation des pages profondes.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Site Map / Arborescence : Représentation schématique sous forme d&#x27;arbre de l&#x27;ensemble des pages d&#x27;un site web et de leurs liens hiérarchiques.</li>
+<li>Niveaux de profondeur : Organisation structurée depuis le Niveau 0 (Accueil - index.html) jusqu&#x27;aux sous-rubriques (Niveau 1, Niveau 2).</li>
+<li>Règle ergonomique des 3 clics : Règle UX stipulant que tout contenu essentiel doit être accessible en 3 clics maximum depuis l&#x27;accueil.</li>
+<li>Référencement naturel (SEO) : Traitement par les moteurs de recherche qui pénalisent les sites dont la profondeur de navigation dépasse 3 à 4 niveaux.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Le Zoning : Principes, Découpage Macroscopique et Neutralité</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le zoning représente la toute première étape du maquettage d&#x27;une page web. Il s&#x27;agit d&#x27;un découpage à grande échelle (macroscopique) matérialisant l&#x27;emplacement exact et les proportions des grands blocs fonctionnels (en-tête, navigation, contenu principal, zones annexes, pied de page).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pourquoi réaliser un zoning avant tout travail visuel ?</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Séparer la fonction de la forme : Le zoning impose une neutralité visuelle stricte. On utilise uniquement des blocs rectangulaires gris accompagnés de libellés fonctionnels rédigés de manière neutre (ex: &#x27;Zone de recherche&#x27;, &#x27;Navigation principale&#x27;, &#x27;Contenu principal&#x27;). Aucune couleur de charte, aucun logo, aucune typographie et aucun texte réel ne doivent figurer.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Agilité et gain de temps : Modifier l&#x27;emplacement ou la taille d&#x27;un rectangle sur un zoning prend quelques secondes, alors que modifier une maquette Photoshop/Figma aboutie ou restructurer du code CSS/HTML demande un temps considérable.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Analyse des flux d&#x27;attention : Le zoning permet de vérifier que les contenus prioritaires se situent dans la zone de balayage visuel naturel de l&#x27;utilisateur (en haut et à gauche).</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Zoning : Schéma abstrait composé de pavés rectangulaires anonymes matérialisant la disposition et la dimension relative des grandes zones fonctionnelles d&#x27;une page.</li>
+<li>Abstraction graphique : Absence délibérée de couleurs, d&#x27;images, de typographies et de contenus textuels réels à ce stade.</li>
+<li>Validation fonctionnelle : Validation rapide de l&#x27;agencement avec le client ou l&#x27;équipe UX avant le maquettage détaillé (Wireframe) et l&#x27;intégration HTML.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Du Zoning à la Structuration Sémantique HTML5</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dès que le zoning d&#x27;une page est validé, sa traduction en code HTML5 s&#x27;effectue directement par une grille de correspondance stricte entre zones fonctionnelles et balises sémantiques HTML5 :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Zone d&#x27;en-tête (Logo, titre du site, bannière supérieure) &lt;header&gt;</li>
+<li>Zone de navigation principale (Menu principal) &lt;nav&gt;</li>
+<li>Zone de contenu principal de la page (exclusif au sujet traité) &lt;main&gt;</li>
+<li>Groupement thématique au sein du contenu principal &lt;section&gt;</li>
+<li>Bloc d&#x27;information autonome et réutilisable (ex: actualité, article de blog) &lt;article&gt;</li>
+<li>Zone latérale d&#x27;informations secondaires ou connexes &lt;aside&gt;</li>
+<li>Pied de page (Mentions légales, liens secondaires, copyright) &lt;footer&gt;</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Cette rigueur sémantique garantit la lisibilité du code par les moteurs de recherche et assure l&#x27;accessibilité numérique pour les personnes utilisatrices de synthèses vocales ou plages braille.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Correspondance bijective (1 pour 1) : 1 zone du zoning fonctionnel correspond exactement à 1 balise sémantique HTML5 structurante.</li>
+<li>Interdiction des &lt;div&gt; de structure : Proscription absolue de l&#x27;utilisation de &lt;div&gt; pour le découpage architectural de haut niveau.</li>
+<li>Accessibilité (a11y) &amp; SEO : Structuration sémantique indispensable au fonctionnement des lecteurs d&#x27;écran (malvoyants) et des moteurs de recherche.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TP 4 — Vendredi 06-11 11h00-12h30 Salle TP Informatique • VOISIN <span class="text-xs font-normal text-slate-500">(1570 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[R1.02 Interfaces Web] --&gt; B[HTML5 Sémantique &amp; DOM]
+  A --&gt; C[CSS3 Modèle de Boîte]
+  B --&gt; B1[Balises Structurantes: header, nav, main, article, section, footer]
+  B --&gt; B2[Règle d&#x27;or: 1 seul main par document]
+  B --&gt; B3[Bénéfices: Accessibilité a11y &amp; SEO Moteurs]
+  C --&gt; C1[4 Couches Concentriques: Content, Padding, Border, Margin]
+  C --&gt; C2[Gestion des dimensions via box-sizing]
+  C2 --&gt; ContentBox[content-box par défaut: Width + Padding + Border]
+  C2 --&gt; BorderBox[border-box optimisé: Width inclut Padding et Border]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Structuration Sémantique en HTML5, Arborescence du DOM &amp; Accessibilité (a11y)</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Historiquement sous la norme HTML4, les pages web étaient construites quasi exclusivement à l&#x27;aide de conteneurs génériques &lt;div&gt; sans valeur explicite, identifiés de façon artificielle par des attributs (ex: &lt;div id=&#x27;header&#x27;&gt;). Cette approche présentait un défaut majeur : les moteurs de recherche et les outils d&#x27;assistance ne comprenaient pas le sens ni la priorité des informations affichées.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">HTML5 a introduit la sémantique native, où chaque balise attribue un rôle précis au sein du DOM :</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>&lt;header&gt; : englobe l&#x27;en-tête du document ou le sommet d&#x27;une section (logo, titre principal, sous-titres).</li>
+<li>&lt;nav&gt; : regroupe la liste des liens de navigation principaux du site web.</li>
+<li>&lt;main&gt; : encapsule le cœur informatif unique et central du document. RÈGLE STRICTE DE PARTIEL : il est strictement interdit d&#x27;insérer plusieurs balises &lt;main&gt; actives dans un même document HTML.</li>
+<li>&lt;article&gt; : enveloppe une unité d&#x27;information autonome, indépendante et réutilisable dans un autre contexte (ex: fiche produit, billet de blog, article de presse).</li>
+<li>&lt;section&gt; : découpe le document en modules thématiques logiques, chaque section devant comporter impérativement son propre titre (h1 à h6).</li>
+<li>&lt;footer&gt; : contient les données de pied de page (mentions légales, liens juridiques, informations de contact).</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Cette structuration sémantique garantit un double bénéfice : elle permet aux moteurs de recherche d&#x27;accorder plus de poids hiérarchique aux contenus pertinents (SEO) et offre aux personnes déficientes visuelles munies d&#x27;un lecteur d&#x27;écran la capacité de naviguer par jalons dans la page sans subir la lecture linéaire de tous les menus.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Sémantique HTML5 vs conteneurs neutres &lt;div&gt; : donner une signification métier explicite aux éléments au lieu de simples conteneurs graphiques.</li>
+<li>Balises structurantes principales : &lt;header&gt; (en-tête), &lt;nav&gt; (navigation principale), &lt;main&gt; (contenu central unique), &lt;article&gt; (élément autonome réutilisable), &lt;section&gt; (découpe thématique titrée), &lt;footer&gt; (pied de page).</li>
+<li>Règle d&#x27;or de la balise &lt;main&gt; : un document HTML doit comporter STRICTEMENT un seul bloc &lt;main&gt; actif et visible.</li>
+<li>Arborescence du DOM (Document Object Model) : représentation hiérarchique sous forme d&#x27;arbre de l&#x27;ensemble des éléments de la page.</li>
+<li>Accessibilité (a11y) &amp; SEO : permettre aux lecteurs d&#x27;écran pour personnes déficientes visuelles de naviguer par repères (landmarks) et aux moteurs de recherche (Googlebot) d&#x27;indexer la structure logique.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Le Modèle de Boîte CSS3 (Box Model) et la Propriété box-sizing</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">En CSS3, chaque composant HTML affiché par le moteur de rendu du navigateur est modélisé sous la forme d&#x27;une boîte rectangulaire constituée de quatre couches concentriques de l&#x27;intérieur vers l&#x27;extérieur :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Content : la zone d&#x27;affichage du contenu effectif (texte, images, éléments vidéo).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Padding (marge interne) : l&#x27;espace transparent situé entre le contenu et la bordure de la boîte.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. Border (bordure) : la ligne rigide entourant le padding et le contenu.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">4. Margin (marge externe) : l&#x27;espace transparent situé à l&#x27;extérieur de la bordure, repoussant les éléments adjacents sur la grille de mise en page.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Par défaut, les moteurs de rendu des navigateurs appliquent la propriété &#x27;box-sizing: content-box&#x27;. Dans ce mode, lorsque le développeur fixe une largeur &#x27;width: 300px&#x27;, cette dimension s&#x27;applique EXCLUSIVEMENT à la zone Content. Si un padding de 15px et une bordure de 5px sont ajoutés, la largeur visuelle totale de la boîte devient : 300px + (15px * 2) + (5px * 2) = 340px. Ce comportement par défaut est la cause majeure des bugs d&#x27;affichage : une &lt;div&gt; configurée à width: 100% avec du padding dépassera systématiquement de son conteneur parent (phénomène d&#x27;overflow).</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour surmonter cette difficulté, la bonne pratique professionnelle universelle consiste à réinitialiser le comportement CSS au tout début de la feuille de style avec la règle : &#x27;* \{ box-sizing: border-box; \}&#x27;. Dans le mode &#x27;border-box&#x27;, la largeur spécifiée (300px) devient la largeur visuelle maximale rigide de l&#x27;élément. Le navigateur calcule automatiquement la réduction de la zone Content interne (300 - 30 - 10 = 260px), ce qui garantit la préservation parfaite des grilles de mise en page.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Modèle de Boîte (Box Model) : concept selon lequel tout élément HTML rendu à l&#x27;écran est modélisé sous la forme d&#x27;une boîte rectangulaire constituée de 4 couches concentriques.</li>
+<li>Les 4 Couches Concentriques : Content (contenu réel), Padding (marge interne transparente), Border (bordure), Margin (marge externe repoussant les voisins).</li>
+<li>Comportement par défaut &#x27;box-sizing: content-box&#x27; : la propriété width ne s&#x27;applique qu me zone Content ; le padding et la border s&#x27;ajoutent en surlargeur et provoquent des débordements (overflow).</li>
+<li>Comportement optimisé &#x27;box-sizing: border-box&#x27; : la propriété width englobe le Content, le Padding et la Border dans la dimension visuelle totale fixée.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
 </section>
 <!-- OBSIDIAN_PERSONAL_NOTES_END -->
 </main>

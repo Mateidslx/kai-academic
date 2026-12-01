@@ -304,84 +304,10 @@
 
     <!-- OBSIDIAN_PERSONAL_NOTES_START -->
 <section id="obsidian-personal-notes" class="mt-8 p-6 rounded-2xl border border-slate-200 bg-white shadow-xs">
-<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4"><h2 class="text-lg font-bold text-slate-900">Notes de cours personnelles — R1.05</h2><span class="text-xs font-mono text-slate-500">Synchronisé depuis Obsidian le 30/11/2026 (4 note(s))</span></div>
-<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">Notes TD-TP semaine 6 <span class="text-xs font-normal text-slate-500">(81 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5">EXERCICE 1</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT pp.idPlat</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM ProposerPlat pp</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">JOIN Restaurant r ON pp.idRestaurant = r.id</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">WHERE r.ville = &#x27;Bayonne&#x27;;</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT pp.idPlat</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM ProposerPlat pp</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">WHERE EXISTS (</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT r.id</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM Restaurant r</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">AND r.ville = &#x27;Bayonne&#x27;</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">);</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT pp.idPlat, p.nom</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM ProposerPlat pp JOIN Plat p</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">ON pp.id = p.id WHERE EXISTS (</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT r.id</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM Restaurant r</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">AND r.ville = &#x27;Bayonne&#x27;</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">);</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">EXERCICE 3</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT p.id, p.nom</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM Plat p</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">WHERE p.idVinIdeal = ANY (</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT p13.idVinIdeal</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM Plat p13</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">WHERE p13.id = 13</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">AND p13.idVinIdeal IS NOT NULL</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">)</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">AND p.id &lt;&gt; 13;</p></div></details>
-<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TD 2 — Vendredi 23-10 08h00-09h30 Salle TD 124 • MARQUESUZAA <span class="text-xs font-normal text-slate-500">(1621 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
-<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
-graph TD
-  A[Bases de Données Relationnelles] --&gt; B[Modèle Relationnel]
-  A --&gt; C[Langage SQL ISO/ANSI]
-  B --&gt; B1[Tables &amp; Attributs]
-  B --&gt; B2[Clé Primaire - PK Unicité &amp; NOT NULL]
-  B --&gt; B3[Clé Étrangère - FK Liaison]
-  B3 --&gt; B4[Intégrité Référentielle]
-  C --&gt; C1[Projection: SELECT]
-  C --&gt; C2[Filtrage: WHERE]
-  C --&gt; C3[Jointure Explicite: INNER JOIN ON]
-</code></pre>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Du Tableur Plat au Modèle Relationnel : Nécessité et Enjeux</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dans la conception d&#x27;applications informatiques, le stockage des informations sous forme de tableurs plats (fichiers CSV ou feuilles Excel) se heurte rapidement à des limites structurelles rédhibitoires. Dans un tableur plat, si un client passe 50 commandes et que son adresse postale est répétée sur chaque ligne de commande, toute modification d&#x27;adresse exige 50 opérations de mise à jour distinctes. Si une seule ligne est manquée, le système entre dans un état incohérent : c&#x27;est l&#x27;anomalie de mise à jour.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le modèle relationnel résout ce problème à la racine en appliquant le principe de séparation des responsabilités : on crée une table dédiée aux &#x27;Clients&#x27; et une table dédiée aux &#x27;Commandes&#x27;. L&#x27;adresse du client n&#x27;est présente qu&#x27;une seule fois dans la table &#x27;Clients&#x27;. La table &#x27;Commandes&#x27; se contente d&#x27;établir un pointeur logique vers le client concerné. Ainsi, un déménagement ne nécessite qu&#x27;une unique modification dans la table client, garantissant l&#x27;intégrité absolue du système d&#x27;information.</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Fichier Plat / Tableur : Stockage bidimensionnel unique où toutes les informations sont alignées sans séparation logique des entités.</li>
-<li>Redondance de Données : Duplication inutile d&#x27;une même information à plusieurs endroits de la base, entraînant un gaspillage de stockage et un risque majeur d&#x27;incohérence.</li>
-<li>Anomalie de Mise à Jour : Incohérence survenant lorsqu&#x27;une donnée dupliquée est modifiée à un endroit mais oubliée à un autre.</li>
-<li>SGBD (Système de Gestion de Bases de Données) : Logiciel d&#x27;infrastructure garantissant l&#x27;intégrité, la sécurité, l&#x27;accès concurrentiel et la persistance des données.</li>
-<li>Modèle Relationnel : Organisation de l&#x27;information en entités distinctes (tables ou relations) interconnectées par des identifiants logiques.</li>
-</ul>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Clés Primaires, Clés Étrangères et Intégrité Référentielle</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour qu&#x27;une base de données relationnelle fonctionne de façon déterministe, chaque table doit posséder une Clé Primaire. Celle-ci constitue le pivot d&#x27;identification absolue d&#x27;un n-uplet (une ligne). Une clé primaire ne peut jamais contenir la valeur NULL et ne peut comporter aucun doublon.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour lier deux tables (par exemple rattacher un Étudiant à son Groupe de TD), on n&#x27;insère pas les attributs du groupe (nom du groupe, promotion, responsable) dans la table Étudiant. On insère uniquement la clé primaire du groupe (ex: id_groupe) au sein de la table Étudiant. Dans la table Étudiant, cet attribut devient une Clé Étrangère.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le SGBD surveille en permanence la contrainte d&#x27;intégrité référentielle : il est strictement impossible d&#x27;insérer un étudiant avec un id_groupe qui n&#x27;existe pas encore dans la table Groupe, ou de supprimer un groupe si des étudiants y sont encore rattachés (sauf configuration explicite de suppressions en cascade).</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Clé Primaire (Primary Key - PK) : Attribut (ou ensemble d&#x27;attributs) identifiant chaque ligne (n-uplet) de façon unique. Elle doit obligatoirement respecter deux contraintes : Unicité stricte et Non-Nullité (NOT NULL).</li>
-<li>Clé Étrangère (Foreign Key - FK) : Attribut présent dans une table qui fait référence directe à la clé primaire d&#x27;une autre table pour matérialiser une association.</li>
-<li>Intégrité Référentielle : Règle métier automatisée par le SGBD qui interdit à une clé étrangère de pointer vers une valeur de clé primaire inexistante dans la table mère.</li>
-</ul>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Extraction de Données en SQL ANSI : Projection, Filtrage et Jointures Explicites</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le Structured Query Language (SQL) est le langage standard d&#x27;interrogation. Pour croiser des informations réparties dans plusieurs tables, la norme ISO/ANSI impose une syntaxe explicite via la clause <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">INNER JOIN table2 ON condition_de_jointure</code>.</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">Historiquement, les requêtes multi-tables étaient écrites en listant les tables séparées par des virgules dans la clause <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">FROM</code> et en mettant la condition de jointure dans la clause <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">WHERE</code> (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">FROM Etudiant, Groupe WHERE Etudiant.id_groupe = Groupe.id_groupe</code>). Cette approche par produit cartésien implicite est désormais proscrite. La syntaxe ISO/ANSI moderne sépare nettement la structure relationnelle (dans le <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">JOIN ... ON</code>) du filtrage des lignes métier (dans le <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">WHERE</code>), améliorant la lisibilité, la maintenabilité et l&#x27;optimisation des requêtes par le moteur SQL.</p>
-<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
-<li>Langage Déclaratif : Le SQL exprime CE QUE l&#x27;on souhaite obtenir et laisse le SGBD déterminer algorithmiquement COMMENT l&#x27;extraire.</li>
-<li>Projection (SELECT) : Spécification explicite des colonnes à afficher dans le jeu de résultats.</li>
-<li>Filtrage (WHERE) : Application de critères logiques pour sélectionner les n-uplets d&#x27;intérêt.</li>
-<li>Jointure Explicite (INNER JOIN ... ON) : Combinaison normalisée ISO/ANSI de deux tables basée sur la correspondance exacte entre une clé étrangère et une clé primaire.</li>
-</ul>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
-<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
-<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
+<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+<h2 class="text-lg font-bold text-slate-900">Notes de cours personnelles — R1.05</h2>
+<span class="text-xs font-mono text-slate-500">Intégré automatiquement par le cloud le 01/12/2026 (4 note(s))</span>
+</div>
 <details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">CM — Mardi 03-11 15h30-16h30 Amphi • MARQUESUZAA <span class="text-xs font-normal text-slate-500">(2092 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
 <h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
 <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
@@ -432,6 +358,35 @@ graph TD
 <h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
 <p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
 <p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">Notes TD-TP semaine 6 <span class="text-xs font-normal text-slate-500">(81 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5">EXERCICE 1</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT pp.idPlat</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM ProposerPlat pp</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">JOIN Restaurant r ON pp.idRestaurant = r.id</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">WHERE r.ville = &#x27;Bayonne&#x27;;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT pp.idPlat</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM ProposerPlat pp</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">WHERE EXISTS (</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT r.id</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM Restaurant r</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">AND r.ville = &#x27;Bayonne&#x27;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">);</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT pp.idPlat, p.nom</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM ProposerPlat pp JOIN Plat p</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">ON pp.id = p.id WHERE EXISTS (</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT r.id</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM Restaurant r</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">AND r.ville = &#x27;Bayonne&#x27;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">);</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">EXERCICE 3</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT p.id, p.nom</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM Plat p</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">WHERE p.idVinIdeal = ANY (</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">SELECT p13.idVinIdeal</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FROM Plat p13</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">WHERE p13.id = 13</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">AND p13.idVinIdeal IS NOT NULL</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">AND p.id &lt;&gt; 13;</p></div></details>
 <details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">SQL Manipulation <span class="text-xs font-normal text-slate-500">(22 mots)</span></summary><div class="mt-3"><pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
 SELECT idRestaurant, COUNT(idPlat) AS nbPlats
 FROM ProposerPlat
@@ -442,6 +397,54 @@ FROM Plat
 JOIN ProposerPlat
 ON Plat.id = ProposerPlat.idPlat
 </code></pre></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">TD 2 — Vendredi 23-10 08h00-09h30 Salle TD 124 • MARQUESUZAA <span class="text-xs font-normal text-slate-500">(1621 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5"># Notes</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Schéma Mental (Mindmap du Cours)</h3>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+graph TD
+  A[Bases de Données Relationnelles] --&gt; B[Modèle Relationnel]
+  A --&gt; C[Langage SQL ISO/ANSI]
+  B --&gt; B1[Tables &amp; Attributs]
+  B --&gt; B2[Clé Primaire - PK Unicité &amp; NOT NULL]
+  B --&gt; B3[Clé Étrangère - FK Liaison]
+  B3 --&gt; B4[Intégrité Référentielle]
+  C --&gt; C1[Projection: SELECT]
+  C --&gt; C2[Filtrage: WHERE]
+  C --&gt; C3[Jointure Explicite: INNER JOIN ON]
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Du Tableur Plat au Modèle Relationnel : Nécessité et Enjeux</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dans la conception d&#x27;applications informatiques, le stockage des informations sous forme de tableurs plats (fichiers CSV ou feuilles Excel) se heurte rapidement à des limites structurelles rédhibitoires. Dans un tableur plat, si un client passe 50 commandes et que son adresse postale est répétée sur chaque ligne de commande, toute modification d&#x27;adresse exige 50 opérations de mise à jour distinctes. Si une seule ligne est manquée, le système entre dans un état incohérent : c&#x27;est l&#x27;anomalie de mise à jour.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le modèle relationnel résout ce problème à la racine en appliquant le principe de séparation des responsabilités : on crée une table dédiée aux &#x27;Clients&#x27; et une table dédiée aux &#x27;Commandes&#x27;. L&#x27;adresse du client n&#x27;est présente qu&#x27;une seule fois dans la table &#x27;Clients&#x27;. La table &#x27;Commandes&#x27; se contente d&#x27;établir un pointeur logique vers le client concerné. Ainsi, un déménagement ne nécessite qu&#x27;une unique modification dans la table client, garantissant l&#x27;intégrité absolue du système d&#x27;information.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Fichier Plat / Tableur : Stockage bidimensionnel unique où toutes les informations sont alignées sans séparation logique des entités.</li>
+<li>Redondance de Données : Duplication inutile d&#x27;une même information à plusieurs endroits de la base, entraînant un gaspillage de stockage et un risque majeur d&#x27;incohérence.</li>
+<li>Anomalie de Mise à Jour : Incohérence survenant lorsqu&#x27;une donnée dupliquée est modifiée à un endroit mais oubliée à un autre.</li>
+<li>SGBD (Système de Gestion de Bases de Données) : Logiciel d&#x27;infrastructure garantissant l&#x27;intégrité, la sécurité, l&#x27;accès concurrentiel et la persistance des données.</li>
+<li>Modèle Relationnel : Organisation de l&#x27;information en entités distinctes (tables ou relations) interconnectées par des identifiants logiques.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Clés Primaires, Clés Étrangères et Intégrité Référentielle</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour qu&#x27;une base de données relationnelle fonctionne de façon déterministe, chaque table doit posséder une Clé Primaire. Celle-ci constitue le pivot d&#x27;identification absolue d&#x27;un n-uplet (une ligne). Une clé primaire ne peut jamais contenir la valeur NULL et ne peut comporter aucun doublon.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour lier deux tables (par exemple rattacher un Étudiant à son Groupe de TD), on n&#x27;insère pas les attributs du groupe (nom du groupe, promotion, responsable) dans la table Étudiant. On insère uniquement la clé primaire du groupe (ex: id_groupe) au sein de la table Étudiant. Dans la table Étudiant, cet attribut devient une Clé Étrangère.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le SGBD surveille en permanence la contrainte d&#x27;intégrité référentielle : il est strictement impossible d&#x27;insérer un étudiant avec un id_groupe qui n&#x27;existe pas encore dans la table Groupe, ou de supprimer un groupe si des étudiants y sont encore rattachés (sauf configuration explicite de suppressions en cascade).</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Clé Primaire (Primary Key - PK) : Attribut (ou ensemble d&#x27;attributs) identifiant chaque ligne (n-uplet) de façon unique. Elle doit obligatoirement respecter deux contraintes : Unicité stricte et Non-Nullité (NOT NULL).</li>
+<li>Clé Étrangère (Foreign Key - FK) : Attribut présent dans une table qui fait référence directe à la clé primaire d&#x27;une autre table pour matérialiser une association.</li>
+<li>Intégrité Référentielle : Règle métier automatisée par le SGBD qui interdit à une clé étrangère de pointer vers une valeur de clé primaire inexistante dans la table mère.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Extraction de Données en SQL ANSI : Projection, Filtrage et Jointures Explicites</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Le Structured Query Language (SQL) est le langage standard d&#x27;interrogation. Pour croiser des informations réparties dans plusieurs tables, la norme ISO/ANSI impose une syntaxe explicite via la clause <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">INNER JOIN table2 ON condition_de_jointure</code>.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Historiquement, les requêtes multi-tables étaient écrites en listant les tables séparées par des virgules dans la clause <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">FROM</code> et en mettant la condition de jointure dans la clause <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">WHERE</code> (<code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">FROM Etudiant, Groupe WHERE Etudiant.id_groupe = Groupe.id_groupe</code>). Cette approche par produit cartésien implicite est désormais proscrite. La syntaxe ISO/ANSI moderne sépare nettement la structure relationnelle (dans le <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">JOIN ... ON</code>) du filtrage des lignes métier (dans le <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">WHERE</code>), améliorant la lisibilité, la maintenabilité et l&#x27;optimisation des requêtes par le moteur SQL.</p>
+<ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 my-1.5">
+<li>Langage Déclaratif : Le SQL exprime CE QUE l&#x27;on souhaite obtenir et laisse le SGBD déterminer algorithmiquement COMMENT l&#x27;extraire.</li>
+<li>Projection (SELECT) : Spécification explicite des colonnes à afficher dans le jeu de résultats.</li>
+<li>Filtrage (WHERE) : Application de critères logiques pour sélectionner les n-uplets d&#x27;intérêt.</li>
+<li>Jointure Explicite (INNER JOIN ... ON) : Combinaison normalisée ISO/ANSI de deux tables basée sur la correspondance exacte entre une clé étrangère et une clé primaire.</li>
+</ul>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Questions &amp; Interventions des Étudiants en Classe</h3>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Exercice d&#x27;Application Pratique Résolu</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&gt;</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">Auto-Évaluation Flash d&#x27;Examen</h3></div></details>
 </section>
 <!-- OBSIDIAN_PERSONAL_NOTES_END -->
 </main>

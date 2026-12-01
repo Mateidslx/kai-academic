@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="theme-color" content="#287271">
   <meta name="description" content="Plateforme académique d'excellence BUT 1 Informatique — IUT de Bayonne et du Pays Basque">
-  <title>R1.01 • Initiation au Développement : Algorithmique Fondamentale, Variables et Structures de Contrôle • BUT 1 Informatique Anglet</title>
+  <title>R1.01 • Algorithmique Fondamentale : Recherche Séquentielle et Recherche Dichotomique dans les Tableaux • BUT 1 Informatique Anglet</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -244,9 +244,9 @@
       <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5 flex-wrap">
-            <span>R1.01 • Initiation au Développement : Algorithmique Fondamentale, Variables et Structures de Contrôle</span>
+            <span>R1.01 • Algorithmique Fondamentale : Recherche Séquentielle et Recherche Dichotomique dans les Tableaux</span>
           </h1>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">Ce cours pose les fondations absolues de la pensée algorithmique et du développement logiciel pour les étudiants en BUT Informatique (IUT de Bayonne et du Pays Basque, Campus d'Anglet). Il résout le problème de la traduction d'un processus logique ou décisionnel du monde réel en une suite d'instructions formelles, séquentielles et déterministes exécutables par un processeur. La séance s'articule autour de trois piliers fondamentaux : la modélisation de la mémoire vive (RAM) à travers le quadruplet caractérisant une variable (Nom, Type, Valeur, Adresse) et la mécanique d'affectation destructive ; l'aiguillage du flux d'exécution séquentiel à l'aide de prédicats booléens et de structures conditionnelles (Si / Alors / Sinon) ; ainsi que l'automatisation de traitements répétitifs au moyen de structures itératives bornées (Pour) et non bornées (TantQue).</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">Ce cours formalise et compare les deux algorithmes fondamentaux de recherche d'une valeur cible dans un tableau : la recherche séquentielle (linéaire) et la recherche dichotomique (basée sur le paradigme diviser pour régner). L'enjeu central est de comprendre l'impact direct de l'organisation préalable des données (tableau trié ou non trié) sur la complexité temporelle. Si la recherche séquentielle parcourt le tableau case par case en O(n) sans imposer de précondition, la recherche dichotomique divise par deux l'espace de recherche à chaque étape pour atteindre une complexité logarithmique O(log n), à la condition impérative que le tableau soit préalablement trié. Le cours établit également l'analyse d'arbitrage économique entre le coût d'un tri préalable O(n log n) et la fréquence des requêtes de recherche.</p>
         </div>
       </div>
     </div>
@@ -270,17 +270,17 @@
           </div>
           <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
             <i data-lucide="file-text" class="w-4 h-4 text-[#287271]"></i>
-            <span>Initiation au Développement : Algorithmique Fondamentale, Variables et Structures de Contrôle</span>
+            <span>Algorithmique Fondamentale : Recherche Séquentielle et Recherche Dichotomique dans les Tableaux</span>
           </h2>
           <div class="flex items-center flex-wrap gap-3 text-[11px] text-slate-500 font-mono">
             <span class="flex items-center gap-1 text-[#287271] font-semibold bg-[#E9F2F1] text-[#287271] border-[#B8D8D6] px-2 py-0.5 rounded-lg border">
-              <i data-lucide="layers" class="w-3 h-3 text-[#287271]"></i> Séance du 29/11/2026
+              <i data-lucide="layers" class="w-3 h-3 text-[#287271]"></i> Séance du 30/11/2026
             </span>
             <span class="flex items-center gap-1">
-              <i data-lucide="calendar" class="w-3 h-3 text-slate-400"></i> Récupéré le 29/11/2026
+              <i data-lucide="calendar" class="w-3 h-3 text-slate-400"></i> Récupéré le 30/11/2026
             </span>
             <span class="flex items-center gap-1">
-              <i data-lucide="sparkles" class="w-3 h-3 text-emerald-500"></i> Synthétisé le 29/11/2026
+              <i data-lucide="sparkles" class="w-3 h-3 text-emerald-500"></i> Synthétisé le 30/11/2026
             </span>
           </div>
         </div>
@@ -288,7 +288,7 @@
         <div class="flex items-center flex-wrap gap-2 shrink-0">
           
           
-        <a href="/exports/cours_r1.01_Initiation_au_D_veloppement_20261129.pdf" download class="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#287271] hover:bg-[#205c5b] text-white transition flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-[#287271]">
+        <a href="/exports/cours_r1.01_Algorithmique_Fondamentale___R_20261130.pdf" download class="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#287271] hover:bg-[#205c5b] text-white transition flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-[#287271]">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>Support Original PDF</span>
         </a>
@@ -330,24 +330,26 @@
       </div>
       <div class="mermaid flex justify-center overflow-x-auto py-3">
 graph TD
-  A[Algorithmique Fondamentale R1.01] --> B[Variables & Mémoire RAM]
-  A --> C[Structures Conditionnelles]
-  A --> D[Structures Itératives / Boucles]
-  B --> B1[Quadruplet: Nom, Type, Valeur, Adresse]
-  B --> B2[Affectation Destructive: x <- Expr]
-  B --> B3[Initialisation & Valeur Poubelle]
-  C --> C1[Alternative: Si / Alors / Sinon]
-  C --> C2[Logique Booléenne: ET, OU, NON]
-  D --> D1[Boucle POUR: Bornée & Déterminée]
-  D --> D2[Boucle TANT QUE: Non Bornée & Dynamique]
-  D --> D3[Incrémentation & Risque de Boucle Infinie]
+  A[Algorithmes de Recherche dans un Tableau] --> B[Tableau Non Trié]
+  A --> C[Tableau Trié]
+  B --> D[Recherche Séquentielle / Linéaire]
+  D --> E[Parcours séquentiel de 0 à n-1]
+  E --> F[Complexité Pire Cas : O-n]
+  C --> G[Recherche Dichotomique]
+  G --> H[Paradigme Diviser pour Régner]
+  H --> I[Pointeurs : debut, fin, milieu]
+  I --> J[Réduction de l espace de 50% par itération]
+  J --> K[Complexité Pire Cas : O-log2 n]
+  A --> L[Arbitrage Économique]
+  L --> M[Recherche unique : Séquentielle O-n préférable]
+  L --> N[Recherches multiples : Tri initial O-n log n amorti]
       </div>
     </div>
     
         <div class="space-y-4 my-6">
           <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200/80">
             <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-xs">1</span>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Mémorisation et Manipulation des Données : Les Variables et la Mémoire RAM</h2>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">1. La Recherche Séquentielle (ou Linéaire)</h2>
           </div>
           
     <div class="rounded-2xl p-5 border-l-4 bg-white border border-slate-200/90 shadow-2xs my-4 space-y-2" style="border-left-color: var(--primary-matiere);">
@@ -355,14 +357,14 @@ graph TD
         <i data-lucide="book-open" class="w-4 h-4" style="color: var(--primary-matiere);"></i>
         <span class="uppercase">DÉFINITION OFFICIELLE DU COURS</span>
         <span class="text-slate-300">•</span>
-        <span class="text-slate-900">Mémorisation et Manipulation des Données : Les Variables et la Mémoire RAM</span>
+        <span class="text-slate-900">1. La Recherche Séquentielle (ou Linéaire)</span>
       </div>
       <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
-        En informatique, le concept de variable se distingue radicalement de sa définition mathématique statique. Il ne s'agit pas d'une inconnue abstraite dans une équation, mais d'une case mémoire physique concrète située dans la mémoire vive (RAM) de l'ordinateur. Une variable est obligatoirement définie par un quadruplet indissociable : son Nom (identificateur symbolique permettant au développeur d'y faire référence), son Type (format d'encodage et taille en octets), sa Valeur actuelle et son Adresse mémoire physique (emplacement hexadécimal en RAM). Lors de l'exécution d'une instruction d'affectation (ex: x ← x + 1), le processeur applique un protocole en deux étapes chronologiques : premièrement, il lit en mémoire RAM les valeurs actuelles des variables figurant à droite du symbole et évalue l'expression globale ; deuxièmement, il vient inscrire ce résultat final dans la case mémoire associée à la variable située à gauche. Ce processus est strictement destructif : le nouveau résultat écrase définitivement l'ancienne valeur. Le piège majeur en partiel consiste à utiliser une variable sans l'avoir initialisée : si un algorithme cherche à lire une variable non initialisée dans un calcul, le système va récupérer les bits résiduels restés en mémoire vive (la 'valeur poubelle'), engendrant des calculs faux ou des comportements totalement imprévisibles du programme.
+        La recherche séquentielle est la méthode la plus intuitive et universelle pour localiser un élément dans un tableau. L'algorithme initialise un indice à 0 et examine la première case. À chaque itération de la boucle, il compare la valeur stockée à l'indice courant avec la valeur cible recherchée. Deux issues sont possibles : soit une égalité est détectée et l'algorithme s'arrête immédiatement en retournant l'indice correspondant (succès), soit la totalité du tableau (de l'indice 0 à n-1) est examinée sans résultat et l'algorithme renvoie une valeur conventionnelle d'absence, comme -1 (échec). Dans le pire des cas (si l'élément est situé sur la dernière case n-1 ou est complètement absent), l'algorithme effectue n comparaisons. Sa complexité temporelle est donc linéaire, notée O(n). Son principal avantage stratégique réside dans le fait qu'elle ne nécessite aucun pré-traitement ni tri préalable des données.
       </p>
       
         <div class="pt-2.5 mt-2 border-t border-slate-200/80 text-xs text-slate-700">
-          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> La métaphore de l'armoire d'archivage à tiroirs : Imaginez la mémoire RAM comme une grande armoire d'archivage contenant des tiroirs. Déclarer une variable revient à coller une étiquette sur un tiroir (ex: 'solde_compte') et à dimensionner sa profondeur selon le type ('Entier'). L'instruction d'affectation 'solde_compte ← 150' consiste à ouvrir ce tiroir précis, à jeter au recyclage le morceau de papier qui s'y trouvait auparavant (l'ancienne valeur), et à y déposer une nouvelle feuille portant l'inscription 150.
+          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> L'analogie du tas de feuilles mortes : chercher une clé tombée dans un tas de feuilles désordonné impose de soulever chaque feuille une par une, de la première jusqu'à la dernière, car aucun ordre sous-jacent ne permet de deviner l'emplacement de la clé.
         </div>
     </div>
           
@@ -371,7 +373,7 @@ graph TD
                 <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
                 <span>Points Clés & Synthèse à Retenir</span>
               </div>
-              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Quadruplet d'une variable : Nom, Type, Valeur et Adresse physique en RAM</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Affectation destructive : Évaluation de l'expression à droite puis écrasement de la valeur à gauche</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Valeur poubelle : Donnée résiduelle aléatoire lue en RAM lorsqu'une variable n'est pas initialisée</span></li></ul>
+              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Parcours linéaire exhaustif de l'indice 0 à l'indice n-1</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Complexité temporelle au pire des cas : O(n)</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Absence totale de précondition : s'applique aux tableaux triés et non triés</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Arrêt anticipé immédiat dès que l'élément cible est localisé</span></li></ul>
             </div>
           
           
@@ -379,7 +381,7 @@ graph TD
         <div class="space-y-4 my-6">
           <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200/80">
             <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-xs">2</span>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Prise de Décision : Structures Conditionnelles et Logique Booléenne</h2>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">2. La Recherche Dichotomique (Diviser pour Régner)</h2>
           </div>
           
     <div class="rounded-2xl p-5 border-l-4 bg-white border border-slate-200/90 shadow-2xs my-4 space-y-2" style="border-left-color: var(--primary-matiere);">
@@ -387,14 +389,14 @@ graph TD
         <i data-lucide="book-open" class="w-4 h-4" style="color: var(--primary-matiere);"></i>
         <span class="uppercase">DÉFINITION OFFICIELLE DU COURS</span>
         <span class="text-slate-300">•</span>
-        <span class="text-slate-900">Prise de Décision : Structures Conditionnelles et Logique Booléenne</span>
+        <span class="text-slate-900">2. La Recherche Dichotomique (Diviser pour Régner)</span>
       </div>
       <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
-        Par défaut, un processeur exécute les instructions d'un programme de façon purement séquentielle, ligne par ligne. Pour introduire du comportement dynamique et adaptatif, on fait appel aux structures conditionnelles. Lors du franchissement d'un bloc 'Si (Condition) Alors [Bloc A] Sinon [Bloc B]', l'unité centrale commence par évaluer le prédicat booléen : si la condition s'évalue à VRAI, le processeur exécute exclusivement les instructions contenues dans le [Bloc A], puis reprend l'exécution après le bloc conditionnel, en ignorant totalement le [Bloc B]. À l'inverse, si la condition s'évalue à FAUX, le [Bloc A] est sauté et seul le [Bloc B] (s'il est présent) est exécuté. Pour composer des conditions multiples, il est indispensable de maîtriser la logique de Boole et les tables de vérité : l'opérateur 'ET' (AND) requiert que l'ensemble des sous-conditions soient simultanément vraies pour que la condition globale soit VRAIE. L'opérateur 'OU' (OR) exige seulement qu'au moins une des sous-conditions soit vraie. L'opérateur 'NON' (NOT) inverse la valeur de vérité d'une expression.
+        La recherche dichotomique exploite l'ordre préexistant d'un tableau trié pour éliminer massivement des ensembles d'éléments sans les lire. L'algorithme délimite la zone de recherche active via deux pointeurs : 'debut' (0) et 'fin' (n-1). À chaque itération, il calcule l'indice central par division entière : milieu = (debut + fin) / 2. Il compare ensuite T[milieu] avec la cible : 1) Si T[milieu] == cible, l'élément est trouvé (succès). 2) Si la cible est inférieure à T[milieu], l'élément ne peut résider que dans la moitié gauche ; on adapte le pointeur fin = milieu - 1. 3) Si la cible est supérieure, on adapte debut = milieu + 1. La boucle continue tant que debut <= fin. En divisant par 2 la zone de recherche à chaque itération, l'algorithme atteint une complexité logarithmique O(log2 n). Pour un tableau trié de 1 000 000 d'éléments, 20 comparaisons suffisent au maximum (car 2^20 ≈ 1 048 576), contre 1 000 000 en recherche séquentielle.
       </p>
       
         <div class="pt-2.5 mt-2 border-t border-slate-200/80 text-xs text-slate-700">
-          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> Le cas réel du Distributeur Automatique de Billets (DAB) : Avant d'expulser les billets de banque, l'automate évalue une condition composée : SI (solde_client >= montant_demandé) ET (billets_disponibles_dans_automate >= montant_demandé). Si cette expression globale s'évalue à VRAI, le paiement est validé et les billets sont délivrés ; SINON, l'opération est refusée, un message d'erreur est affiché sur l'écran et la carte bancaire est immédiatement restituée à l'usager.
+          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> Le jeu 'Devine un nombre entre 1 et 100' : proposer 1, 2, 3... est une approche séquentielle inefficace. Proposer 50 élimine d'un coup 50 possibilités selon que la réponse est 'c'est plus grand' ou 'c'est plus petit'. En réitérant cette découpe, la réponse est garantie en 7 étapes maximum (car 2^7 = 128 > 100).
         </div>
     </div>
           
@@ -403,7 +405,7 @@ graph TD
                 <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
                 <span>Points Clés & Synthèse à Retenir</span>
               </div>
-              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Alternative (Si / Alors / Sinon) : Aiguillage logique détournant le flux d'exécution séquentiel</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Prédicat booléen : Proposition logique évaluée strictement à VRAI ou FAUX</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Opérateurs logiques : Connecteurs ET, OU, NON régis par les tables de vérité</span></li></ul>
+              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Précondition stricte et obligatoire : le tableau doit être strictement trié</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Paradigme algorithmique Diviser pour Régner (réduction de 50 % de l'espace à chaque étape)</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Gestion dynamique de 3 pointeurs d'indices : debut, fin, et milieu = (debut + fin) / 2</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Complexité temporelle au pire des cas : O(log2 n)</span></li></ul>
             </div>
           
           
@@ -411,7 +413,7 @@ graph TD
         <div class="space-y-4 my-6">
           <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200/80">
             <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-xs">3</span>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Répétition et Automatisation : Structures Itératives (Boucles Pour et TantQue)</h2>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">3. Arbitrage Algorithmique et Analyse de Performance (Tri vs Recherche)</h2>
           </div>
           
     <div class="rounded-2xl p-5 border-l-4 bg-white border border-slate-200/90 shadow-2xs my-4 space-y-2" style="border-left-color: var(--primary-matiere);">
@@ -419,14 +421,14 @@ graph TD
         <i data-lucide="book-open" class="w-4 h-4" style="color: var(--primary-matiere);"></i>
         <span class="uppercase">DÉFINITION OFFICIELLE DU COURS</span>
         <span class="text-slate-300">•</span>
-        <span class="text-slate-900">Répétition et Automatisation : Structures Itératives (Boucles Pour et TantQue)</span>
+        <span class="text-slate-900">3. Arbitrage Algorithmique et Analyse de Performance (Tri vs Recherche)</span>
       </div>
       <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
-        La puissance de calcul informatique repose sur la capacité d'exécuter des séquences répétitives de calculs à très haute vitesse et sans défaillance. On distingue deux grands types de boucles. 1. La boucle POUR (structure bornée) : elle est privilégiée lorsque le nombre d'itérations est connu d'avance. Elle intègre de façon native l'initialisation d'un compteur, le test de borne supérieure et l'incrémentation automatique à chaque passage (ex: parcourir les N éléments d'un tableau). 2. La boucle TANT QUE (structure non bornée) : elle est employée lorsque le nombre de répétitions dépend d'un événement dynamique au cours du programme (ex: valider la saisie d'un mot de passe utilisateur). La condition est évaluée AVANT chaque passage. Si elle s'avère vraie, le corps de la boucle s'exécute ; si elle est fausse dès le départ, le corps n'est jamais exécuté. La règle d'or d'une boucle TANT QUE est l'obligation de modifier, à l'intérieur du corps de la boucle, au moins une variable intervenant dans la condition d'arrêt. Si cette variable reste inchangée, la condition demeure éternellement VRAIE, provoquant ce qu'on appelle une 'boucle infinie' qui bloque l'exécution du programme et consomme 100% des ressources CPU.
+        Le choix d'un algorithme dépend du contexte opérationnel global. Bien que la recherche dichotomique offre une complexité en O(log n), elle impose un tableau préalablement trié. Or, trier un tableau désordonné nécessite au mieux O(n log n) opérations (via Tri Fusion ou Tri Rapide). Trois scénarios guident l'arbitrage : 1) Recherche ponctuelle (unique) sur tableau non trié : exécuter directement une recherche séquentielle O(n) est plus économique que de trier d'abord puis chercher en dichotomie (car O(n) < O(n log n + log n)). 2) Tableau déjà trié : la recherche dichotomique O(log n) s'impose comme le choix optimal absolu. 3) Tableau statique soumis à de très nombreuses requêtes (k recherches) : réaliser le tri initial en O(n log n) une fois pour toutes est hautement rentable, car le coût total O(n log n + k * log n) devient très inférieur à k * O(n) lorsque k augmente.
       </p>
       
         <div class="pt-2.5 mt-2 border-t border-slate-200/80 text-xs text-slate-700">
-          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> La métaphore des consignes de l'entraîneur d'athlétisme : Si l'entraîneur ordonne au coureur 'Fais 10 tours de piste', il s'agit d'une boucle POUR (le nombre 10 est fixé au départ et la sortie est déterministe après 10 itérations). S'il ordonne 'Cours tant qu'il ne pleut pas', il s'agit d'une boucle TANT QUE (la fin de l'exercice dépend d'une observation météo réévaluée à chaque tour).
+          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> L'analogie du dictionnaire imprimé : ordonner l'intégralité des mots du dictionnaire par ordre alphabétique demande un travail considérable à l'imprimeur (le tri initial), mais cet effort unique permet ensuite à des millions d'utilisateurs de retrouver n'importe quel mot en quelques secondes pendant des années.
         </div>
     </div>
           
@@ -435,7 +437,7 @@ graph TD
                 <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
                 <span>Points Clés & Synthèse à Retenir</span>
               </div>
-              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Boucle POUR : Structure itérative bornée et déterministe pour un nombre de tours connu</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Boucle TANT QUE : Structure itérative non bornée et dynamique évaluée avant chaque passage</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Boucle infinie : Blocage du processeur et saturation CPU dus à l'absence de modification de la variable de contrôle</span></li></ul>
+              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Coût algorithmique du tri préalable : O(n log n) pour les algorithmes d'optimisation classiques</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Recherche ponctuelle (unique) : la recherche séquentielle O(n) est plus rapide que de trier puis chercher (O(n log n + log n))</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Recherches multiples (k requêtes) : l'investissement d'un tri initial O(n log n) est rapidement amorti par k recherches dichotomiques O(log n)</span></li></ul>
             </div>
           
           
@@ -450,19 +452,19 @@ graph TD
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
           <div class="text-xs font-bold text-slate-900 flex items-center gap-2">
             <span class="badge-pill bg-indigo-100 text-indigo-800 text-[10px]">Question Étudiant</span>
-            <span>« Pourquoi l'instruction 'x = x + 1' est-elle valide en programmation alors qu'elle est mathématiquement impossible ? »</span>
+            <span>« Pourquoi ne pas toujours utiliser la recherche dichotomique si elle est immensément plus rapide que la recherche séquentielle ? »</span>
           </div>
           <p class="text-xs text-slate-600 pl-4 border-l-2 border-indigo-500 leading-relaxed">
-            <span class="font-semibold text-indigo-950">Nuance de l'Enseignant :</span> Parce qu'en informatique, le signe '=' (ou '←') ne désigne pas une équation mathématique d'égalité statique, mais une opération d'affectation destructive. Le processeur évalue d'abord l'expression de droite ('x + 1') en lisant la valeur actuelle en RAM, puis vient écraser l'ancienne valeur de x dans la même case mémoire avec le nouveau résultat.
+            <span class="font-semibold text-indigo-950">Nuance de l'Enseignant :</span> Parce que la recherche dichotomique exige une précondition absolue : le tableau doit être trié. Trier un tableau non ordonné coûte O(n log n). Si vous n'avez qu'une seule recherche à effectuer sur un tableau non trié, faire une recherche séquentielle en O(n) coûte moins cher en opérations que de trier le tableau en O(n log n) pour ensuite faire une dichotomie en O(log n).
           </p>
         </div>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
           <div class="text-xs font-bold text-slate-900 flex items-center gap-2">
             <span class="badge-pill bg-indigo-100 text-indigo-800 text-[10px]">Question Étudiant</span>
-            <span>« Que se passe-t-il concrètement en mémoire RAM si j'oublie d'actualiser la variable de contrôle à l'intérieur du corps d'une boucle TantQue ? »</span>
+            <span>« Comment calcule-t-on l'indice du milieu si le sous-tableau contient un nombre pair d'éléments ? »</span>
           </div>
           <p class="text-xs text-slate-600 pl-4 border-l-2 border-indigo-500 leading-relaxed">
-            <span class="font-semibold text-indigo-950">Nuance de l'Enseignant :</span> Le programme entre dans une 'boucle infinie'. La condition d'arrêt restant éternellement vraie, le processeur exécute le même bloc d'instructions en boucle sans jamais en sortir, ce qui freeze l'application et sature l'utilisation du processeur à 100%.
+            <span class="font-semibold text-indigo-950">Nuance de l'Enseignant :</span> On utilise la division entière : milieu = (debut + fin) / 2. En C++, la division de deux entiers tronque automatiquement la partie décimale. Si le sous-tableau va de l'indice 0 à 9 (10 éléments, nombre pair), (0 + 9) / 2 donne 4.5, ce qui est tronqué à 4. L'algorithme prend l'élément à l'indice 4 comme élément central sans aucun problème.
           </p>
         </div></div>
     </div>
@@ -475,18 +477,32 @@ graph TD
         </div>
         <span class="badge-pill bg-indigo-950 text-indigo-300 border border-indigo-800 text-[10px]">Examen Type</span>
       </div>
-      <p class="text-xs text-slate-300"><b>Énoncé :</b> Écrire un programme complet en C++ (respectant strictement la norme formelle de l'IUT d'Anglet : cartouche d'en-tête, tripartition, flèches de flot de données et style d'indentation Allman) qui demande à l'utilisateur de saisir un nombre entier positif N, puis calcule et affiche la somme accumulée de tous les entiers compris entre 1 et N inclus (Somme = 1 + 2 + ... + N).</p>
+      <p class="text-xs text-slate-300"><b>Énoncé :</b> Soit le tableau trié d'entiers TAB = [3, 8, 12, 15, 19, 24, 31, 42, 50, 61] comportant n = 10 éléments (indices 0 à 9). Appliquer pas à pas l'algorithme de recherche dichotomique pour localiser la valeur cible 42. Rédiger ensuite le programme C++ complet respectant scrupuleusement la norme de codage de l'IUT d'Anglet (cartouche d'en-tête, tripartition CONSTANTES / VARIABLES / TRAITEMENTS, notation des flux et indentation Allman).</p>
       <div class="p-3 rounded-lg bg-slate-800 text-xs font-mono text-indigo-300 space-y-1 border border-slate-700 whitespace-pre-line">
-        Étape 1 : Structuration du fichier source avec le cartouche d'en-tête réglementaire.
-Étape 2 : Découpage de la fonction main() selon la tripartition obligatoire (// CONSTANTES, // VARIABLES, // TRAITEMENTS).
-Étape 3 : Déclaration explicite des variables n, i et somme en type entier ('int').
-Étape 4 : Saisie sécurisée du paramètre n au clavier avec annotation de flot // (clavier) >> saisir >> n.
-Étape 5 : Initialisation explicite de somme à 0 avant d'entrer dans la boucle afin d'éliminer toute 'valeur poubelle' résiduelle en mémoire RAM.
-Étape 6 : Construction d'une boucle 'for' allant de i = 1 jusqu'à n inclus avec un pas de 1, en respectant le style d'accolades Allman.
-Étape 7 : Accumulation progressive de i dans la variable somme à chaque itération (somme = somme + i).
-Étape 8 : Affichage du résultat final formaté.
+        Résolution déroulée pas à pas pour valRecherchee = 42 dans TAB = [3, 8, 12, 15, 19, 24, 31, 42, 50, 61] (indices 0 à 9) :
+
+1. Initialisation :
+   - debut = 0
+   - fin = 9 (TAILLE - 1)
+   - pos = -1
+
+2. Itération 1 :
+   - Calcul du milieu : milieu = (0 + 9) / 2 = 4 (division entière).
+   - Élément examiné : TAB[4] = 19.
+   - Comparaison : Cible (42) > TAB[4] (19).
+   - Décision : 42 est strictement supérieur à 19. La valeur se trouve obligatoirement dans la moitié droite.
+   - Mise à jour du pointeur debut : debut = milieu + 1 = 4 + 1 = 5.
+
+3. Itération 2 :
+   - Fenêtre active : debut = 5, fin = 9.
+   - Calcul du milieu : milieu = (5 + 9) / 2 = 7.
+   - Élément examiné : TAB[7] = 42.
+   - Comparaison : Cible (42) == TAB[7] (42).
+   - Décision : Correspondance exacte localisée ! pos = 7.
+
+4. Arrêt de la boucle : La condition pos == -1 devient fausse, l'algorithme s'arrête immédiatement.
       </div>
-      <div class="text-xs font-semibold text-emerald-400 pt-1">Résultat Final : Pour une saisie utilisateur N = 5, le suivi pas à pas en mémoire RAM donne : Initialisation somme = 0. Itération 1 (i=1) : somme = 0 + 1 = 1 ; Itération 2 (i=2) : somme = 1 + 2 = 3 ; Itération 3 (i=3) : somme = 3 + 3 = 6 ; Itération 4 (i=4) : somme = 6 + 4 = 10 ; Itération 5 (i=5) : somme = 10 + 5 = 15. Le programme affiche : 'La somme des entiers de 1 a 5 est egale a : 15'. Le code est déterministe et conforme aux exigences de l'IUT.</div>
+      <div class="text-xs font-semibold text-emerald-400 pt-1">Résultat Final : La valeur 42 a été localisée à l'indice 7 du tableau en seulement 2 comparaisons grâce à la recherche dichotomique. À titre de comparaison, une recherche séquentielle classique aurait demandé 8 comparaisons successives (de TAB[0]=3 jusqu'à TAB[7]=42).</div>
     </div>
     
     <div class="glass-card rounded-2xl p-5 sm:p-6 border border-indigo-100 bg-white shadow-xs my-6 space-y-3" id="quiz-r101-1">
@@ -494,10 +510,10 @@ graph TD
         <i data-lucide="check-square" class="w-4 h-4 text-indigo-600"></i>
         <span>Auto-Évaluation Interactive</span>
       </div>
-      <p class="text-xs sm:text-sm font-bold text-slate-900">Quels sont les quatre éléments indissociables qui constituent le quadruplet d'une variable en mémoire RAM ?</p>
+      <p class="text-xs sm:text-sm font-bold text-slate-900">Quelle est la condition impérative et indispensable pour pouvoir exécuter une recherche dichotomique sur un tableau ?</p>
       <div class="space-y-2 pt-1">
         <button onclick="checkQuiz('quiz-r101-1', 0, 0)" id="quiz-r101-1-btn-0" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
-          <span>Vrai : Le Nom (identificateur), le Type (format et taille en octets), la Valeur actuelle (contenu binaire) et l'Adresse physique (emplacement hexadécimal en RAM).</span>
+          <span>Vrai : Le tableau doit obligatoirement être préalablement trié de manière stricte (ordre croissant ou décroissant).</span>
           <span class="quiz-badge hidden text-xs font-bold"></span>
         </button>
         <button onclick="checkQuiz('quiz-r101-1', 1, 0)" id="quiz-r101-1-btn-1" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
@@ -515,7 +531,7 @@ graph TD
       <div id="quiz-r101-1-exp" class="hidden p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 leading-relaxed mt-2 flex items-start gap-2.5">
         <i data-lucide="info" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
         <div>
-          <b class="text-indigo-900">Explication détaillée :</b> Le Nom (identificateur), le Type (format et taille en octets), la Valeur actuelle (contenu binaire) et l'Adresse physique (emplacement hexadécimal en RAM).
+          <b class="text-indigo-900">Explication détaillée :</b> Le tableau doit obligatoirement être préalablement trié de manière stricte (ordre croissant ou décroissant).
         </div>
       </div>
     </div>
@@ -524,10 +540,10 @@ graph TD
         <i data-lucide="check-square" class="w-4 h-4 text-indigo-600"></i>
         <span>Auto-Évaluation Interactive</span>
       </div>
-      <p class="text-xs sm:text-sm font-bold text-slate-900">Que valent les variables A et B après l'exécution exacte de la séquence : A ← 5 ; B ← 3 ; A ← A + B ; B ← A - B ?</p>
+      <p class="text-xs sm:text-sm font-bold text-slate-900">Quelle est la complexité temporelle dans le pire des cas d'une recherche séquentielle et d'une recherche dichotomique sur un tableau de taille n ?</p>
       <div class="space-y-2 pt-1">
         <button onclick="checkQuiz('quiz-r101-2', 0, 0)" id="quiz-r101-2-btn-0" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
-          <span>Vrai : A vaut 8 et B vaut 5. (Détail : A=5, B=3 -> A devient 5+3=8 -> B devient 8-3=5).</span>
+          <span>Vrai : Recherche séquentielle : O(n) (linéaire). Recherche dichotomique : O(log2 n) (logarithmique).</span>
           <span class="quiz-badge hidden text-xs font-bold"></span>
         </button>
         <button onclick="checkQuiz('quiz-r101-2', 1, 0)" id="quiz-r101-2-btn-1" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
@@ -545,7 +561,7 @@ graph TD
       <div id="quiz-r101-2-exp" class="hidden p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 leading-relaxed mt-2 flex items-start gap-2.5">
         <i data-lucide="info" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
         <div>
-          <b class="text-indigo-900">Explication détaillée :</b> A vaut 8 et B vaut 5. (Détail : A=5, B=3 -> A devient 5+3=8 -> B devient 8-3=5).
+          <b class="text-indigo-900">Explication détaillée :</b> Recherche séquentielle : O(n) (linéaire). Recherche dichotomique : O(log2 n) (logarithmique).
         </div>
       </div>
     </div>
@@ -554,10 +570,10 @@ graph TD
         <i data-lucide="check-square" class="w-4 h-4 text-indigo-600"></i>
         <span>Auto-Évaluation Interactive</span>
       </div>
-      <p class="text-xs sm:text-sm font-bold text-slate-900">Pourquoi l'absence d'initialisation d'une variable d'accumulation (ex: somme ← 0) fait-elle perdre des points en partiel ?</p>
+      <p class="text-xs sm:text-sm font-bold text-slate-900">Combien de comparaisons au maximum la recherche dichotomique nécessite-t-elle pour localiser un élément dans un tableau trié de 1024 éléments ?</p>
       <div class="space-y-2 pt-1">
         <button onclick="checkQuiz('quiz-r101-3', 0, 0)" id="quiz-r101-3-btn-0" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
-          <span>Vrai : Parce que l'absence d'initialisation conduit à exploiter une 'valeur poubelle' (bits résiduels aléatoires en RAM), ce qui fausse l'intégralité des calculs futurs et viole les règles de robustesse en programmation.</span>
+          <span>Vrai : Exactement 10 comparaisons au maximum, car 2^10 = 1024 (log2(1024) = 10).</span>
           <span class="quiz-badge hidden text-xs font-bold"></span>
         </button>
         <button onclick="checkQuiz('quiz-r101-3', 1, 0)" id="quiz-r101-3-btn-1" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
@@ -575,7 +591,7 @@ graph TD
       <div id="quiz-r101-3-exp" class="hidden p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 leading-relaxed mt-2 flex items-start gap-2.5">
         <i data-lucide="info" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
         <div>
-          <b class="text-indigo-900">Explication détaillée :</b> Parce que l'absence d'initialisation conduit à exploiter une 'valeur poubelle' (bits résiduels aléatoires en RAM), ce qui fausse l'intégralité des calculs futurs et viole les règles de robustesse en programmation.
+          <b class="text-indigo-900">Explication détaillée :</b> Exactement 10 comparaisons au maximum, car 2^10 = 1024 (log2(1024) = 10).
         </div>
       </div>
     </div>
