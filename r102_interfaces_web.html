@@ -246,7 +246,7 @@
           <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5 flex-wrap">
             <span>R1.02 • Représentation des Entiers Signés et Arithmétique Binaire : Le Complément à Deux (C2)</span>
           </h1>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">Ce cours aborde la problématique fondamentale du stockage et du calcul sur les entiers négatifs au niveau matériel. Pour éviter la conception de circuits de soustraction distincts et coûteux en transistors, l'architecture des puces informatiques s'appuie sur la convention du Complément à Deux (C2). Cette méthode transforme toute soustraction A - B en une addition binaire A + (-B), élimine l'anomalie du double zéro (+0 et -0), exploite l'arithmétique modulaire et optimise le fonctionnement de l'Unité Arithmétique et Logique (UAL).</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">Ce cours aborde la problématique fondamentale du stockage et de la manipulation des entiers relatifs (positifs et négatifs) au sein d'un microprocesseur. Afin d'éviter la conception de circuits électroniques de soustraction distincts (très coûteux en transistors, en surface de silicium et en énergie), l'Unité Arithmétique et Logique (UAL) réutilise l'additionneur matériel en transformant toute soustraction A - B en une addition binaire A + (-B). La convention standard internationale du Complément à Deux (C2) permet ce codage grâce à l'algorithme simple C2 = C1 + 1. Le cours détaille également les propriétés structurelles (unicité du zéro, arithmétique modulaire) et établit une distinction rigoureuse entre la retenue sortante du registre (Carry flag C) et le dépassement de capacité signé (Overflow flag V).</p>
         </div>
       </div>
     </div>
@@ -274,13 +274,13 @@
           </h2>
           <div class="flex items-center flex-wrap gap-3 text-[11px] text-slate-500 font-mono">
             <span class="flex items-center gap-1 text-[#366687] font-semibold bg-[#EAF1F5] text-[#366687] border-[#BDD2E0] px-2 py-0.5 rounded-lg border">
-              <i data-lucide="layers" class="w-3 h-3 text-[#366687]"></i> Séance du 01/12/2026
+              <i data-lucide="layers" class="w-3 h-3 text-[#366687]"></i> Séance du 02/12/2026
             </span>
             <span class="flex items-center gap-1">
-              <i data-lucide="calendar" class="w-3 h-3 text-slate-400"></i> Récupéré le 01/12/2026
+              <i data-lucide="calendar" class="w-3 h-3 text-slate-400"></i> Récupéré le 02/12/2026
             </span>
             <span class="flex items-center gap-1">
-              <i data-lucide="sparkles" class="w-3 h-3 text-emerald-500"></i> Synthétisé le 01/12/2026
+              <i data-lucide="sparkles" class="w-3 h-3 text-emerald-500"></i> Synthétisé le 02/12/2026
             </span>
           </div>
         </div>
@@ -288,7 +288,7 @@
         <div class="flex items-center flex-wrap gap-2 shrink-0">
           
           
-        <a href="/exports/cours_r1.02_Repr_sentation_des_Entiers_Sig_20261201.pdf" download class="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#366687] hover:bg-[#2c536e] text-white transition flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-[#366687]">
+        <a href="/exports/cours_r1.02_Repr_sentation_des_Entiers_Sig_20261202.pdf" download class="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#366687] hover:bg-[#2c536e] text-white transition flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-[#366687]">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>Support Original PDF</span>
         </a>
@@ -324,7 +324,7 @@
       </div>
       <div class="mermaid flex justify-center overflow-x-auto py-3">
 graph TD
-  A[Représentation des Entiers] --> B[Entiers Non Signés / Unsigned]
+  A[Représentation des Nombres Entiers] --> B[Entiers Non Signés / Unsigned]
   A --> C[Entiers Signés / Signed]
   C --> D[Bit de Signe + Magnitude - Obsolète]
   C --> E[Complément à 1 - Historique]
@@ -339,7 +339,7 @@ graph TD
         <div class="space-y-4 my-6">
           <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200/80">
             <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-xs">1</span>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Problématique matérielle : La soustraction sans circuit soustracteur</h2>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">1. Problématique matérielle : La soustraction sans circuit soustracteur</h2>
           </div>
           
     <div class="rounded-2xl p-5 border-l-4 bg-white border border-slate-200/90 shadow-2xs my-4 space-y-2" style="border-left-color: var(--primary-matiere);">
@@ -347,14 +347,14 @@ graph TD
         <i data-lucide="book-open" class="w-4 h-4" style="color: var(--primary-matiere);"></i>
         <span class="uppercase">DÉFINITION OFFICIELLE DU COURS</span>
         <span class="text-slate-300">•</span>
-        <span class="text-slate-900">Problématique matérielle : La soustraction sans circuit soustracteur</span>
+        <span class="text-slate-900">1. Problématique matérielle : La soustraction sans circuit soustracteur</span>
       </div>
       <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
-        Au niveau physique d'un processeur, chaque porte logique intégrée sur la puce de silicium engendre un coût de fabrication, consomme de l'énergie et dégage de la chaleur. Concevoir un circuit électronique distinct spécifiquement dédié à la soustraction binaire (un soustracteur matériel) doublerait inutilement la complexité de l'UAL par rapport à un simple additionneur. Pour contourner cet obstacle, les architectes matériels convertissent systématiquement toute opération de soustraction A - B sous la forme A + (-B). Le défi théorique consiste à définir un codage binaire du nombre négatif (-B) tel qu'un additionneur binaire classique effectue le calcul bit à bit de manière totalement transparente.
+        Au niveau de l'architecture physique d'un microprocesseur, chaque porte logique intégrée sur la puce de silicium engendre un coût de fabrication, consomme de la puissance électrique et dégage de la chaleur. Concevoir un circuit électronique distinct spécifiquement dédié à la soustraction binaire (un soustracteur matériel) doublerait inutilement la complexité de l'UAL par rapport à un simple additionneur. Pour contourner cet obstacle, les architectes matériels convertissent systématiquement toute opération de soustraction A - B sous la forme A + (-B). Le défi théorique consiste à définir un codage binaire du nombre négatif (-B) tel qu'un additionneur binaire classique effectue le calcul bit à bit de manière totalement transparente. Les conventions historiques présentaient de lourdes limitations : la méthode du 'Bit de Signe + Magnitude' imposait une logique de traitement lourde et engendrait deux représentations distinctes pour zéro (+0 et -0). La méthode du 'Complément à Un (C1)' exigeait un rebouclage complexe des retenues (End-Around Carry) et conservait également le problème du double zéro.
       </p>
       
         <div class="pt-2.5 mt-2 border-t border-slate-200/80 text-xs text-slate-700">
-          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> Le professeur utilise l'analogie d'un compteur kilométrique mécanique à rouleaux d'une voiture ancienne (limité à 4 chiffres, variant de 0000 à 9999). Si le véhicule est à 0000 km et effectue une marche arrière de 1 km, le rouleau mécanique recule et affiche 9999. Dans la mécanique de cet engrenage cyclique, 9999 joue le rôle physique direct de -1. En binaire sur 8 bits, le principe est identique : si l'on part de 00000000 et qu'on soustrait 1, le registre bascule à 11111111, qui constitue la représentation matérielle exacte de l'entier relatif -1.
+          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> Le professeur utilise la métaphore du compteur kilométrique mécanique à rouleaux d'une voiture ancienne (limité à 4 chiffres, variant de 0000 à 9999). Si le véhicule affiche 0000 km et effectue une marche arrière de 1 km, le rouleau mécanique recule et affiche 9999. Dans la mécanique de cet engrenage cyclique, 9999 joue le rôle physique direct de -1. En binaire sur 8 bits, le principe est identique : si l'on part de 00000000 et qu'on soustrait 1, le registre bascule à 11111111, qui constitue la représentation matérielle exacte de l'entier relatif -1.
         </div>
     </div>
           
@@ -363,7 +363,7 @@ graph TD
                 <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
                 <span>Points Clés & Synthèse à Retenir</span>
               </div>
-              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Unité Arithmétique et Logique (UAL / ALU) : Composant électronique du processeur chargé d'exécuter les opérations mathématiques et logiques.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Optimisation matérielle : Économie de surface de silicium et de transistors en réutilisant l'additionneur binaire pour exécuter les soustractions.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Transformation arithmétique : Conversion systématique de la soustraction A - B sous la forme d'une addition A + (-B).</span></li></ul>
+              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Unité Arithmétique et Logique (UAL / ALU) : Composant électronique interne au processeur chargé d'exécuter les opérations logiques et arithmétiques fondamentales.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Optimisation matérielle : Stratégie visant à réduire la surface de silicium, le nombre de transistors et la consommation électrique en réutilisant l'additionneur binaire pour effectuer les soustractions.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Transformation arithmétique : Équivalence fondamentale convertissant toute opération de soustraction A - B en une addition binaire A + (-B).</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Bit de poids fort (MSB - Most Significant Bit) : Bit situé le plus à gauche d'un mot binaire, servant d'indicateur de signe dans les conventions signées (0 = positif ou nul, 1 = strictement négatif).</span></li></ul>
             </div>
           
           
@@ -371,7 +371,7 @@ graph TD
         <div class="space-y-4 my-6">
           <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200/80">
             <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-xs">2</span>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Algorithme du Complément à Deux et propriétés structurelles</h2>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">2. Algorithme du Complément à Deux et propriétés structurelles</h2>
           </div>
           
     <div class="rounded-2xl p-5 border-l-4 bg-white border border-slate-200/90 shadow-2xs my-4 space-y-2" style="border-left-color: var(--primary-matiere);">
@@ -379,14 +379,14 @@ graph TD
         <i data-lucide="book-open" class="w-4 h-4" style="color: var(--primary-matiere);"></i>
         <span class="uppercase">DÉFINITION OFFICIELLE DU COURS</span>
         <span class="text-slate-300">•</span>
-        <span class="text-slate-900">Algorithme du Complément à Deux et propriétés structurelles</span>
+        <span class="text-slate-900">2. Algorithme du Complément à Deux et propriétés structurelles</span>
       </div>
       <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
-        Pour déterminer la représentation binaire d'un nombre entier négatif (-X) sur un mot de n bits en Complément à Deux, l'algorithme s'exécute impérativement en trois étapes séquentielles : 1) Convertir la valeur absolue X en binaire naturel sur n bits (en complétant à gauche par des zéros si nécessaire). 2) Inverser l'ensemble des bits pour obtenir le Complément à 1 (C1). 3) Ajouter 1 au résultat obtenu pour calculer le Complément à 2 (C2 = C1 + 1). Sur un format de 8 bits signés, l'intervalle s'étend de -128 à +127 (asymétrie : -128 n'a pas de pendant positif codable).
+        Pour déterminer la représentation binaire d'un nombre entier négatif (-X) sur un mot de n bits en Complément à Deux, l'algorithme s'exécute impérativement en trois étapes séquentielles : 1) Convertir la valeur absolue X en binaire naturel sur n bits (en complétant la partie gauche par des zéros si nécessaire). 2) Inverser l'ensemble des bits pour obtenir le Complément à 1 (C1). 3) Ajouter 1 au résultat obtenu pour calculer le Complément à 2 (C2 = C1 + 1). Le Complément à Deux présente des propriétés fondamentales : l'unicité du zéro (le calcul de C2(0) génère un débordement du 9ème bit qui est rejeté par le matériel, ramenant la valeur à 00000000) et une asymétrie de la plage de représentation. Sur 8 bits signés, l'intervalle s'étend de -128 à +127, sachant que la valeur -128 (10000000_2) ne possède pas de pendant positif (+128) codable sur 8 bits signés.
       </p>
       
         <div class="pt-2.5 mt-2 border-t border-slate-200/80 text-xs text-slate-700">
-          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> Démonstration au tableau par l'enseignant de l'unicité de la valeur zéro sur 8 bits : en appliquant la formule C2 sur 00000000, l'inversion (C1) donne 11111111, puis l'ajout de 1 produit (1)00000000. Le 9ème bit retenu sort physiquement du registre 8 bits et est rejeté par le matériel, ce qui renvoie le mot binaire 00000000.
+          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> Démonstration au tableau par l'enseignant de l'unicité de la valeur zéro sur 8 bits : en appliquant la formule C2 sur 00000000, l'inversion (C1) donne 11111111, puis l'ajout de 1 produit (1)00000000. Le 9ème bit retenu sort physiquement du registre 8 bits et est rejeté par le matériel, ce qui renvoie le mot binaire 00000000. La valeur zéro ne possède ainsi qu'une seule et unique représentation.
         </div>
     </div>
           
@@ -395,7 +395,7 @@ graph TD
                 <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
                 <span>Points Clés & Synthèse à Retenir</span>
               </div>
-              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Complément à 1 (C1) : Inversion logique bit à bit de l'intégralité du mot binaire (0 devient 1, 1 devient 0).</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Complément à 2 (C2) : Algorithme définissant l'opposé d'un nombre binaire via la formule C2(X) = C1(X) + 1.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Unicité du Zéro : Propriété clé du C2 éliminant le problème du zéro négatif (-0) et garantissant une représentation unique (00000000).</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Plage de représentation : Sur n bits en C2, l'intervalle des valeurs s'étend strictement de -2^(n-1) à +(2^(n-1) - 1).</span></li></ul>
+              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Complément à 1 (C1) : Opération d'inversion logique bit à bit de l'intégralité du mot binaire (transformation de tous les 0 en 1 et des 1 en 0).</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Complément à 2 (C2) : Algorithme définissant l'opposé d'un nombre binaire via la formule C2(X) = C1(X) + 1.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Unicité du Zéro : Propriété structurelle majeure du C2 éliminant l'anomalie du 'double zéro' (+0 et -0) des conventions historiques.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Plage de représentation : Intervalle des entiers représentables sur n bits en C2, défini strictement par [-2^(n-1) ; +(2^(n-1) - 1)].</span></li></ul>
             </div>
           
           
@@ -403,7 +403,7 @@ graph TD
         <div class="space-y-4 my-6">
           <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200/80">
             <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-xs">3</span>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Gestion de la capacité : Retenue sortante (Carry) vs Dépassement (Overflow)</h2>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">3. Retenue Sortante (Carry) versus Dépassement de Capacité (Overflow)</h2>
           </div>
           
     <div class="rounded-2xl p-5 border-l-4 bg-white border border-slate-200/90 shadow-2xs my-4 space-y-2" style="border-left-color: var(--primary-matiere);">
@@ -411,14 +411,14 @@ graph TD
         <i data-lucide="book-open" class="w-4 h-4" style="color: var(--primary-matiere);"></i>
         <span class="uppercase">DÉFINITION OFFICIELLE DU COURS</span>
         <span class="text-slate-300">•</span>
-        <span class="text-slate-900">Gestion de la capacité : Retenue sortante (Carry) vs Dépassement (Overflow)</span>
+        <span class="text-slate-900">3. Retenue Sortante (Carry) versus Dépassement de Capacité (Overflow)</span>
       </div>
       <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
-        Il est primordial de ne pas confondre le drapeau de retenue sortante (Carry flag C) et le drapeau de dépassement de capacité (Overflow flag V). Lors de la transformation d'une soustraction A - B en une addition A + (-B), l'apparition d'un bit de retenue au-delà du format de n bits est le comportement mathématique normal de l'arithmétique modulaire (modulo 2^n) et doit être ignoré. En revanche, un Overflow se produit exclusivement lorsque le résultat mathématique de l'opération sort de l'intervalle représentable.
+        Il est primordial de ne pas confondre le drapeau de retenue sortante (Carry flag C) et le drapeau de dépassement de capacité (Overflow flag V). Lors de l'exécution d'une soustraction A - B sous la forme A + (-B), la génération d'un 9ème bit de retenue (sur un registre 8 bits) est le comportement mathématique normal de l'arithmétique modulaire (modulo 2^n). Ce bit alimente le drapeau Carry (C=1) et n'altère pas la valeur conservée dans le registre. En revanche, l'Overflow (V) signale une erreur d'interprétation arithmétique lorsque la valeur théorique calculée dépasse l'intervalle représentable [-2^(n-1) ; +(2^(n-1) - 1)]. Deux règles fondamentales s'appliquent : 1) L'addition de deux nombres de signes opposés (un positif et un négatif) ne peut JAMAIS provoquer d'overflow. 2) L'overflow survient exclusivement si l'on additionne deux nombres positifs et que l'on obtient un résultat négatif (MSB = 1), ou deux nombres négatifs et que l'on obtient un résultat positif (MSB = 0).
       </p>
       
         <div class="pt-2.5 mt-2 border-t border-slate-200/80 text-xs text-slate-700">
-          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> Exemple piège d'examen donné par le professeur : Additionner +70 et +60 sur 8 bits signés. Les deux opérandes sont positifs, leur somme théorique est +130. Or, la limite maximale sur 8 bits signés est +127. L'addition binaire produit le mot 10000010_2, dont le MSB vaut 1 (ce qui correspond à -126 en décimal). L'UAL détecte que deux positifs ont donné un résultat négatif et lève immédiatement le drapeau Overflow (V=1).
+          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> Exemple piège d'évaluation donné par le professeur : Additionner +70 et +60 sur 8 bits signés. Les deux opérandes sont positifs, leur somme théorique est +130. Or, la limite maximale représentable sur 8 bits signés est +127. L'addition binaire (01000110 + 00111100) produit le mot 10000010_2, dont le MSB vaut 1 (ce qui équivaut à -126 en décimal). L'UAL détecte que deux positifs ont donné un résultat négatif et lève immédiatement le drapeau Overflow (V=1).
         </div>
     </div>
           
@@ -427,7 +427,7 @@ graph TD
                 <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
                 <span>Points Clés & Synthèse à Retenir</span>
               </div>
-              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Drapeau Carry (C) : Retenue générée au-delà du bit de poids fort (MSB). Lors d'une soustraction A + (-B) en C2, cette retenue est normale et ignorée pour le résultat du registre.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Drapeau Overflow (V) : Drapeau d'erreur de l'UAL indiquant que le résultat mathématique d'un calcul dépasse la plage représentable du registre.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Règle de l'Overflow : Un overflow survient si et seulement si l'on additionne deux nombres de même signe et que l'on obtient un résultat de signe opposé.</span></li></ul>
+              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Drapeau Carry (C / Retenue sortante) : Retenue générée au-delà du bit de poids fort (MSB). En complément à deux, lors d'une soustraction A + (-B), cette retenue est normale et ignorée pour le résultat du registre.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Drapeau Overflow (V / Débordement de capacité) : Drapeau d'erreur de l'UAL indiquant que le résultat mathématique d'un calcul dépasse la plage représentable du registre.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Arithmétique modulaire : Fonctionnement des registres de taille fixe opérant implicitement modulo 2^n.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Règle de détection d'Overflow : Un overflow survient si et seulement si l'on additionne deux nombres de même signe et que l'on obtient un résultat de signe opposé.</span></li></ul>
             </div>
           
           
@@ -445,7 +445,7 @@ graph TD
             <span>« Pourquoi le bit de retenue tout à gauche (la retenue sortante / 9ème bit sur un registre 8 bits) disparaît-il simplement lors du calcul d'une addition en complément à deux ? »</span>
           </div>
           <p class="text-xs text-slate-600 pl-4 border-l-2 border-indigo-500 leading-relaxed">
-            <span class="font-semibold text-indigo-950">Nuance de l'Enseignant :</span> Parce que le matériel informatique fonctionne en arithmétique modulaire (modulo 2^n). Sur un registre de taille fixe (par exemple 8 bits), tout bit généré au-delà du 8ème bit sort physiquement de la zone de stockage et est ignoré par l'additionneur, ce qui correspond mathématiquement à un calcul modulo 2^8.
+            <span class="font-semibold text-indigo-950">Nuance de l'Enseignant :</span> Parce que les registres matériels ont une taille fixe (par exemple 8 bits). Toute retenue générée au-delà du bit de poids fort sort physiquement de la zone de stockage du registre. Mathématiquement, cela correspond aux propriétés de l'arithmétique modulaire modulo 2^n, ce qui valide exactement l'équivalence de la soustraction par addition.
           </p>
         </div>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
@@ -454,7 +454,7 @@ graph TD
             <span>« Comment le processeur sait-il si la suite de bits '11111111' représente le nombre +255 (en entier non signé) ou le nombre -1 (en entier signé C2) ? »</span>
           </div>
           <p class="text-xs text-slate-600 pl-4 border-l-2 border-indigo-500 leading-relaxed">
-            <span class="font-semibold text-indigo-950">Nuance de l'Enseignant :</span> Le processeur ne le devine pas de lui-même : c'est le programme, le langage de programmation ou l'instruction assembleur exécutée qui définit le type de la donnée (signed ou unsigned). L'UAL applique la logique arithmétique en fonction du contexte instructionnel défini par le compilateur.
+            <span class="font-semibold text-indigo-950">Nuance de l'Enseignant :</span> Le processeur ne le devine pas par lui-même : c'est l'instruction machine exécutée et le type de données manipulé dans le code (par exemple, un entier non signé 'unsigned int' versus un entier signé 'int' en langage C) qui dictent au processeur comment interpréter les bits du registre.
           </p>
         </div></div>
     </div>
@@ -469,19 +469,24 @@ graph TD
       </div>
       <p class="text-xs text-slate-300"><b>Énoncé :</b> Sur une architecture 8 bits, effectuez la soustraction arithmétique 35 - 18 en la convertissant en une addition en Complément à Deux : 35 + (-18). Détailler chaque étape de conversion, poser l'addition binaire et valider le résultat décimal final.</p>
       <div class="p-3 rounded-lg bg-slate-800 text-xs font-mono text-indigo-300 space-y-1 border border-slate-700 whitespace-pre-line">
-        Étape 1 : Conversion de l'entier positif +35 en binaire naturel sur 8 bits : 35 = 32 + 2 + 1 = 00100011_2.
+        Étape 1 : Conversion de l'entier positif +35 en binaire naturel sur 8 bits.
+35 = 32 + 2 + 1 = 00100011_2.
+
 Étape 2 : Codage de l'entier négatif -18 en Complément à Deux (C2).
-a) Représentation de +18 sur 8 bits : 18 = 16 + 2 = 00010010_2.
-b) Calcul du Complément à 1 (inversion des bits) : 11101101_2.
-c) Calcul du Complément à 2 (ajout de 1) : 11101101 + 1 = 11101110_2 (qui représente -18).
-Étape 3 : Addition binaire des deux opérandes (+35) + (-18) :
+- Représentation de +18 sur 8 bits : 18 = 16 + 2 = 00010010_2.
+- Calcul du Complément à 1 (C1, inversion de tous les bits) : 11101101_2.
+- Calcul du Complément à 2 (C2 = C1 + 1) : 11101101 + 1 = 11101110_2 (qui représente -18).
+
+Étape 3 : Addition binaire des deux opérandes (+35) + (-18).
     0 0 1 0 0 0 1 1  (+35)
   + 1 1 1 0 1 1 1 0  (-18)
   -----------------
   (1) 0 0 0 1 0 0 0 1
-Étape 4 : Le 9ème bit tout à gauche (1) dépasse la capacité du registre 8 bits. Il alimente le drapeau Carry (C=1) et est rejeté du registre de résultat final.
+
+Étape 4 : Traitement de la retenue sortante.
+Le 9ème bit tout à gauche (1) dépasse la capacité du registre 8 bits. Il alimente le drapeau Carry (C=1) et est physiquement rejeté du registre de résultat final.
       </div>
-      <div class="text-xs font-semibold text-emerald-400 pt-1">Résultat Final : Le mot binaire conservé dans le registre 8 bits est 00010001_2. Sa conversion en décimal donne : 16 + 1 = +17. La soustraction théorique (35 - 18 = 17) est parfaitement validée.</div>
+      <div class="text-xs font-semibold text-emerald-400 pt-1">Résultat Final : Le mot binaire conservé dans le registre 8 bits est 00010001_2. Sa conversion en décimal donne : 16 + 1 = +17. La soustraction arithmétique théorique (35 - 18 = 17) est parfaitement validée par l'UAL.</div>
     </div>
     
     <div class="glass-card rounded-2xl p-5 sm:p-6 border border-indigo-100 bg-white shadow-xs my-6 space-y-3" id="quiz-r102-1">
@@ -492,7 +497,7 @@ c) Calcul du Complément à 2 (ajout de 1) : 11101101 + 1 = 11101110_2 (qui repr
       <p class="text-xs sm:text-sm font-bold text-slate-900">Quelle est la plage exacte des valeurs décimales représentables par un entier signé codé sur 8 bits en Complément à Deux ?</p>
       <div class="space-y-2 pt-1">
         <button onclick="checkQuiz('quiz-r102-1', 0, 0)" id="quiz-r102-1-btn-0" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
-          <span>Vrai : De -128 à +127 (soit [-2^7 ; +2^7 - 1]).</span>
+          <span>Vrai : De -128 à +127 (soit -2^(n-1) à +(2^(n-1) - 1)).</span>
           <span class="quiz-badge hidden text-xs font-bold"></span>
         </button>
         <button onclick="checkQuiz('quiz-r102-1', 1, 0)" id="quiz-r102-1-btn-1" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
@@ -510,7 +515,7 @@ c) Calcul du Complément à 2 (ajout de 1) : 11101101 + 1 = 11101110_2 (qui repr
       <div id="quiz-r102-1-exp" class="hidden p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 leading-relaxed mt-2 flex items-start gap-2.5">
         <i data-lucide="info" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
         <div>
-          <b class="text-indigo-900">Explication détaillée :</b> De -128 à +127 (soit [-2^7 ; +2^7 - 1]).
+          <b class="text-indigo-900">Explication détaillée :</b> De -128 à +127 (soit -2^(n-1) à +(2^(n-1) - 1)).
         </div>
       </div>
     </div>
@@ -522,7 +527,7 @@ c) Calcul du Complément à 2 (ajout de 1) : 11101101 + 1 = 11101110_2 (qui repr
       <p class="text-xs sm:text-sm font-bold text-slate-900">Quel est le résultat en binaire sur 8 bits du codage de l'entier relatif -5 en Complément à Deux ?</p>
       <div class="space-y-2 pt-1">
         <button onclick="checkQuiz('quiz-r102-2', 0, 0)" id="quiz-r102-2-btn-0" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
-          <span>Vrai : +5 s'écrit 00000101. En C1 : 11111010. En ajoutant 1 (C2) : 11111011.</span>
+          <span>Vrai : Sur 8 bits, +5 s'écrit 00000101. Son C1 donne 11111010. En ajoutant 1 (C2), on obtient 11111011.</span>
           <span class="quiz-badge hidden text-xs font-bold"></span>
         </button>
         <button onclick="checkQuiz('quiz-r102-2', 1, 0)" id="quiz-r102-2-btn-1" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
@@ -540,7 +545,7 @@ c) Calcul du Complément à 2 (ajout de 1) : 11101101 + 1 = 11101110_2 (qui repr
       <div id="quiz-r102-2-exp" class="hidden p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 leading-relaxed mt-2 flex items-start gap-2.5">
         <i data-lucide="info" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
         <div>
-          <b class="text-indigo-900">Explication détaillée :</b> +5 s'écrit 00000101. En C1 : 11111010. En ajoutant 1 (C2) : 11111011.
+          <b class="text-indigo-900">Explication détaillée :</b> Sur 8 bits, +5 s'écrit 00000101. Son C1 donne 11111010. En ajoutant 1 (C2), on obtient 11111011.
         </div>
       </div>
     </div>
@@ -552,7 +557,7 @@ c) Calcul du Complément à 2 (ajout de 1) : 11101101 + 1 = 11101110_2 (qui repr
       <p class="text-xs sm:text-sm font-bold text-slate-900">Quelle condition exacte provoque l'activation du drapeau de dépassement de capacité (Overflow / V=1) lors d'une addition binaire signée ?</p>
       <div class="space-y-2 pt-1">
         <button onclick="checkQuiz('quiz-r102-3', 0, 0)" id="quiz-r102-3-btn-0" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
-          <span>Vrai : L'addition de deux opérandes de même signe qui produit un résultat dont le bit de signe (MSB) est opposé à celui des opérandes.</span>
+          <span>Vrai : L'addition de deux nombres de même signe qui produit un résultat de signe opposé (ex: deux positifs donnant un résultat avec MSB=1).</span>
           <span class="quiz-badge hidden text-xs font-bold"></span>
         </button>
         <button onclick="checkQuiz('quiz-r102-3', 1, 0)" id="quiz-r102-3-btn-1" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
@@ -570,7 +575,7 @@ c) Calcul du Complément à 2 (ajout de 1) : 11101101 + 1 = 11101110_2 (qui repr
       <div id="quiz-r102-3-exp" class="hidden p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 leading-relaxed mt-2 flex items-start gap-2.5">
         <i data-lucide="info" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
         <div>
-          <b class="text-indigo-900">Explication détaillée :</b> L'addition de deux opérandes de même signe qui produit un résultat dont le bit de signe (MSB) est opposé à celui des opérandes.
+          <b class="text-indigo-900">Explication détaillée :</b> L'addition de deux nombres de même signe qui produit un résultat de signe opposé (ex: deux positifs donnant un résultat avec MSB=1).
         </div>
       </div>
     </div>
