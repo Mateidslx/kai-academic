@@ -306,7 +306,7 @@
 <section id="obsidian-personal-notes" class="mt-8 p-6 rounded-2xl border border-slate-200 bg-white shadow-xs">
 <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
 <h2 class="text-lg font-bold text-slate-900">Notes de cours personnelles — R1.01</h2>
-<span class="text-xs font-mono text-slate-500">Intégré automatiquement par le cloud le 16/12/2026 (17 note(s))</span>
+<span class="text-xs font-mono text-slate-500">Intégré automatiquement par le cloud le 16/12/2026 (18 note(s))</span>
 </div>
 <details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">2026-11-30 — TD R1.01 (MASSON) <span class="text-xs font-normal text-slate-500">(39 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5">[[_R1.01 - Accueil &amp; Synthèse|R1.01]] · [[00 - Emploi du temps|Emploi du temps]]</p>
 <p class="text-sm text-slate-700 leading-relaxed my-1.5">*Lundi 30/11/2026 · 14:00-15:30 · TD 125 · MASSON*</p>
@@ -448,6 +448,138 @@ int valeur(const int tab[], char c) {
 <p class="text-sm text-slate-700 leading-relaxed my-1.5">{</p>
 <p class="text-sm text-slate-700 leading-relaxed my-1.5">return t[indice(c)]</p>
 <p class="text-sm text-slate-700 leading-relaxed my-1.5">}</p></div></details>
+<details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">2026-12-15 — TD R1.01 (BELLOUM) -- Évaluation d&#x27;Expressions Postfixées via une Pile <span class="text-xs font-normal text-slate-500">(638 mots)</span></summary><div class="mt-3"><p class="text-sm text-slate-700 leading-relaxed my-1.5">Cette séance de TD porte sur l&#x27;algorithmique des structures de données linéaires, spécifiquement l&#x27;utilisation d&#x27;une <strong>pile</strong> pour évaluer une expression mathématique écrite en <strong>notation postfixée</strong> (ou Notation Polonaise Inverse - NPI).</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">1. Concepts Fondamentaux</h3>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Notation Postfixée (NPI)</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dans une expression postfixée, l&#x27;opérateur suit ses opérandes (ex: <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">ab+</code> au lieu de <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">a+b</code>). Cette notation élimine le besoin de parenthèses et de règles de priorité complexe pour l&#x27;ordinateur.</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Principe de l&#x27;évaluation avec une Pile</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;algorithme parcourt l&#x27;expression de gauche à droite :</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">1. Si on rencontre une <strong>opérande</strong> (une variable/lettre), on l&#x27;empile.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">2. Si on rencontre un <strong>opérateur</strong>, on dépile les deux dernières valeurs, on effectue l&#x27;opération, et on empile le résultat.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">3. À la fin du parcours, le sommet de la pile contient le résultat final.</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">2. Algorithme : Fonction <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">calculer</code></h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">L&#x27;objectif est de transformer une chaîne de caractères représentant une expression postfixée en une valeur entière, en utilisant un tableau pour faire correspondre les lettres à des valeurs numériques.</p>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto my-2"><code>
+/**
+ * @brief Évalue une expression mathématique en notation postfixée.
+ * 
+ * @param expr : chaîne de caractères (ex: &quot;ab+c*&quot;)
+ * @param t : tableau d&#x27;entiers contenant les valeurs associées aux variables (&#x27;a&#x27; à &#x27;z&#x27;)
+ * @pre L&#x27;expression doit être une notation postfixée valide.
+ * @return entier : résultat de l&#x27;évaluation
+ */
+int calculer(string expr, int t[]) {
+    Stack&lt;int&gt; p; // Initialisation d&#x27;une pile vide
+    int x, y, res;
+    char c;
+
+    for (int i = 0; i &lt; expr.length(); ++i) {
+        c = expr[i];
+
+        if (c &gt;= &#x27;a&#x27; &amp;&amp; c &lt;= &#x27;z&#x27;) {
+            // Cas d&#x27;une opérande : on récupère sa valeur et on l&#x27;empile
+            // On suppose une fonction valeur(tableau, lettre) qui mappe &#x27;a&#x27; -&gt; t[0], etc.
+            p.push(valeur(t, c));
+        } 
+        else {
+            // Cas d&#x27;un opérateur : on extrait les deux opérandes de la pile
+            // ATTENTION : Le premier dépilé (y) est l&#x27;opérande de droite
+            y = p.top();
+            p.pop();
+
+            x = p.top();
+            p.pop();
+
+            // Calcul selon l&#x27;opérateur
+            switch (c) {
+                case &#x27;+&#x27;: res = x + y; break;
+                case &#x27;-&#x27;: res = x - y; break;
+                case &#x27;*&#x27;: res = x * y; break;
+                case &#x27;/&#x27;: 
+                    if (y != 0) res = x / y; // Division entière
+                    else { /* Gestion erreur division par zéro */ }
+                    break;
+            }
+
+            // On empile le résultat intermédiaire
+            p.push(res);
+        }
+    }
+
+    // Le résultat final est le dernier élément restant dans la pile
+    return p.top();
+}
+</code></pre>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">3. Trace d&#x27;exécution détaillée</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5"><strong>Exemple :</strong> Expression <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">ab-c*</code> avec $a=10, b=3, c=5$.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Expression en notation infixe équivalente : $(a - b) \times c$.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| Étape | Caractère <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">c</code> | Action | Pile (Sommet à droite) | Calcul effectué |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| :--- | :--- | :--- | :--- | :--- |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| 1 | <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">&#x27;a&#x27;</code> | Empiler valeur de <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">a</code> | <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">[10]</code> | - |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| 2 | <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">&#x27;b&#x27;</code> | Empiler valeur de <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">b</code> | <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">[10, 3]</code> | - |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| 3 | <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">&#x27;-&#x27;</code> | Dépiler <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">y=3</code>, <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">x=10</code>, Calculer | <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">[7]</code> | $10 - 3 = 7$ |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| 4 | <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">&#x27;c&#x27;</code> | Empiler valeur de <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">c</code> | <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">[7, 5]</code> | - |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| 5 | <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">&#x27;*&#x27;</code> | Dépiler <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">y=5</code>, <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">x=7</code>, Calculer | <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">[35]</code> | $7 \times 5 = 35$ |</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">| <strong>Fin</strong> | - | <strong>Retourner Sommet</strong> | <strong>35</strong> | - |</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">4. Analyse de la Complexité</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">*   <strong>Complexité Temporelle :</strong> $O(n)$ où $n$ est la longueur de la chaîne <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">expr</code>. On ne parcourt la chaîne qu&#x27;une seule fois. Chaque opération de pile (push/pop) est en $O(1)$.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">*   <strong>Complexité Spatiale :</strong> $O(n)$ dans le pire des cas (par exemple, une expression avec $n-1$ opérandes suivies d&#x27;un seul opérateur), car la pile stockera les valeurs.</p>
+<h3 class="font-bold text-slate-900 mt-4 mb-2 text-base border-b border-slate-200 pb-1">5. Cas limites &amp; pièges d&#x27;examen</h3>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">*   <strong>Ordre des opérandes (Crucial) :</strong> Lors du dépilage pour une opération non commutative (soustraction <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">-</code> ou division <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">/</code>), le <strong>premier</strong> élément dépilé est l&#x27;opérande de <strong>droite</strong> ($y$) et le <strong>deuxième</strong> est l&#x27;opérande de <strong>gauche</strong> ($x$). Faire $y - x$ au lieu de $x - y$ est une erreur classique.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">*   <strong>Division entière :</strong> En C++ (type <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">int</code>), l&#x27;opérateur <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">/</code> effectue une division entière. $5/2 = 2$. Attention aux divisions par zéro non gérées.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">*   <strong>Expression mal formée :</strong></p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">*   S&#x27;il reste plus d&#x27;un élément dans la pile à la fin, l&#x27;expression manquait d&#x27;opérateurs.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">*   Si on essaie de dépiler alors que la pile est vide, l&#x27;expression manquait d&#x27;opérandes.</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">*   <strong>Indexation :</strong> Le parcours de la chaîne se fait de <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">0</code> à <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">longueur - 1</code>. L&#x27;accès aux valeurs des variables (<code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">a-z</code>) nécessite souvent un décalage d&#x27;index (ex: <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">c - &#x27;a&#x27;</code>) pour correspondre aux indices <code class=\"px-1 py-0.5 bg-slate-100 rounded text-xs\">0-25</code> du tableau.</p>
+<h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Notes prises en cours</h4>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Fonction calculer(expr : chaîne, t : tableau d&#x27;entiers) : entier</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Début</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">p ← pile vide</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour i allant de 0 à longueur(expr) - 1 faire</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">c ← expr[i]</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Si c ≥ &#x27;a&#x27; ET c ≤ &#x27;z&#x27; alors</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Empiler(p, valeur(t, c))</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Sinon</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">y ← Sommet(p)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dépiler(p)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">x ← Sommet(p)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dépiler(p)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Selon c faire</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&#x27;+&#x27; : res ← x + y</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&#x27;-&#x27; : res ← x - y</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&#x27;&#x27; : res ← x  y</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&#x27;/&#x27; : res ← x DIV y</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FinSelon</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Empiler(p, res)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FinSi</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FinPour</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Retourner Sommet(p)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Fin</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">renseigne toi sur les TD car la on fait le de la partie deux de R1.01 TD3</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Fonction calculer(expr : chaîne, t : tableau d&#x27;entiers) : entier</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Début</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">p ← pile vide</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Pour i allant de 0 à longueur(expr) - 1 faire</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">c ← expr[i]</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Si c ≥ &#x27;a&#x27; ET c ≤ &#x27;z&#x27; alors</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Empiler(p, valeur(t, c))</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Sinon</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">y ← Sommet(p)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dépiler(p)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">x ← Sommet(p)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Dépiler(p)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Selon c faire</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&#x27;+&#x27; : res ← x + y</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&#x27;-&#x27; : res ← x - y</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&#x27;&#x27; : res ← x  y</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">&#x27;/&#x27; : res ← x DIV y</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FinSelon</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Empiler(p, res)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FinSi</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">FinPour</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Retourner Sommet(p)</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">Fin</p>
+<p class="text-sm text-slate-700 leading-relaxed my-1.5">renseigne toi sur les TD car la on fait le de la partie deux de R1.01 TD3</p></div></details>
 <details class="mb-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4" open><summary class="cursor-pointer font-semibold text-slate-900 text-sm">R1-01--AMHI <span class="text-xs font-normal text-slate-500">(263 mots)</span></summary><div class="mt-3"><h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Recherche Dichotomique</h4>
 <p class="text-sm text-slate-700 leading-relaxed my-1.5">La recherche dichotomique est un algorithme de recherche efficace sur des structures de données triées. Son principe repose sur la division répétée de l&#x27;espace de recherche.</p>
 <h4 class="font-bold text-slate-900 mt-4 mb-1.5 text-base">Préconditions</h4>
