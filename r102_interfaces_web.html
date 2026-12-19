@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="theme-color" content="#366687">
   <meta name="description" content="Plateforme académique d'excellence BUT 1 Informatique — IUT de Bayonne et du Pays Basque">
-  <title>R1.02 • Synthèse et Révisions : Programmation Impérative et Algorithmique • BUT 1 Informatique Anglet</title>
+  <title>R1.02 • Synthèse et Révisions : Programmation Impérative et Normes de Codage en C • BUT 1 Informatique Anglet</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -244,9 +244,9 @@
       <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5 flex-wrap">
-            <span>R1.02 • Synthèse et Révisions : Programmation Impérative et Algorithmique</span>
+            <span>R1.02 • Synthèse et Révisions : Programmation Impérative et Normes de Codage en C</span>
           </h1>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">Ce cours de synthèse formalise les exigences fondamentales en programmation impérative pour les étudiants de BUT 1 Informatique à l'IUT d'Anglet. Il détaille la structure obligatoire d'un fichier source en C (cartouche d'en-tête, tripartition des déclarations et des traitements), l'utilisation des commentaires de flux de données, ainsi que la prévention des erreurs classiques lourdement pénalisées lors des évaluations.</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">Ce cours de synthèse de la matière R1.02 formalise les attendus fondamentaux en programmation impérative pour les étudiants de BUT 1 Informatique à l'IUT d'Anglet. Il détaille la structure obligatoire d'un fichier source en C, incluant le cartouche d'en-tête et la règle absolue de la tripartition. L'accent est mis sur la gestion rigoureuse de la mémoire, la traçabilité des flux de données par commentaires fléchés, le style d'accolades Allman, ainsi que sur la prévention des erreurs classiques lourdement pénalisées lors des évaluations.</p>
         </div>
       </div>
     </div>
@@ -270,17 +270,17 @@
           </div>
           <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
             <i data-lucide="file-text" class="w-4 h-4 text-[#366687]"></i>
-            <span>Synthèse et Révisions : Programmation Impérative et Algorithmique</span>
+            <span>Synthèse et Révisions : Programmation Impérative et Normes de Codage en C</span>
           </h2>
           <div class="flex items-center flex-wrap gap-3 text-[11px] text-slate-500 font-mono">
             <span class="flex items-center gap-1 text-[#366687] font-semibold bg-[#EAF1F5] text-[#366687] border-[#BDD2E0] px-2 py-0.5 rounded-lg border">
-              <i data-lucide="layers" class="w-3 h-3 text-[#366687]"></i> Séance du 15/12/2026
+              <i data-lucide="layers" class="w-3 h-3 text-[#366687]"></i> Séance du 18/12/2026
             </span>
             <span class="flex items-center gap-1">
-              <i data-lucide="calendar" class="w-3 h-3 text-slate-400"></i> Récupéré le 15/12/2026
+              <i data-lucide="calendar" class="w-3 h-3 text-slate-400"></i> Récupéré le 18/12/2026
             </span>
             <span class="flex items-center gap-1">
-              <i data-lucide="sparkles" class="w-3 h-3 text-emerald-500"></i> Synthétisé le 15/12/2026
+              <i data-lucide="sparkles" class="w-3 h-3 text-emerald-500"></i> Synthétisé le 18/12/2026
             </span>
           </div>
         </div>
@@ -288,7 +288,7 @@
         <div class="flex items-center flex-wrap gap-2 shrink-0">
           
           
-        <a href="/exports/cours_r1.02_Synth_se_et_R_visions___Progra_20261215.pdf" download class="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#366687] hover:bg-[#2c536e] text-white transition flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-[#366687]">
+        <a href="/exports/cours_r1.02_Synth_se_et_R_visions___Progra_20261218.pdf" download class="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#366687] hover:bg-[#2c536e] text-white transition flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-[#366687]">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>Support Original PDF</span>
         </a>
@@ -329,9 +329,11 @@ graph TD
   A --> D[Structures de Contrôle]
   B --> B1[Cartouche d'en-tête]
   B --> B2[Tripartition]
+  B --> B3[Style Allman]
   C --> C1[Déclaration et Initialisation]
-  D --> D1[Boucles conditionnelles]
-  D --> D2[Alternatives]
+  C --> C2[Flux de Données]
+  D --> D1[Alternatives if/else]
+  D --> D2[Boucles conditionnelles]
       </div>
     </div>
     
@@ -349,11 +351,11 @@ graph TD
         <span class="text-slate-900">Structure fondamentale d'un programme en C et normes de l'IUT</span>
       </div>
       <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
-        Pour garantir la lisibilité, la maintenabilité et la correction automatisée ou humaine des codes sources au sein du département informatique, chaque programme doit suivre une structure normalisée. Le fichier débute obligatoirement par un cartouche d'en-tête textuel. Vient ensuite la fonction principale main obéissant à la tripartition : aucun mélange entre déclarations de variables et instructions exécutables n'est toléré au milieu du code.
+        Pour qu'un programme soit lisible, maintenable et conforme aux exigences du département informatique de l'IUT de Bayonne et du Pays Basque, il doit obéir à une structure rigoureuse. Le non-respect de ces normes entraîne systématiquement des pénalités lors des corrections de TP et de partiels. Le fichier commence toujours par un cartouche d'en-tête, suivi de l'inclusion des bibliothèques nécessaires, puis de la fonction principale main structurée selon la tripartition.
       </p>
       
         <div class="pt-2.5 mt-2 border-t border-slate-200/80 text-xs text-slate-700">
-          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> Le professeur insiste lourdement sur le fait que déclarer une variable au milieu des instructions de traitement entraîne systématiquement un malus lors de la correction des TP et des partiels.
+          <span class="font-bold" style="color: var(--primary-matiere);">Exemple concret :</span> Le professeur insiste lourdement en amphi sur le fait que déclarer une variable au milieu des instructions de traitement (pratique tolérée par certains compilateurs modernes mais interdite par la norme pédagogique locale) est sanctionnée par un malus immédiat.
         </div>
     </div>
           
@@ -362,7 +364,7 @@ graph TD
                 <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
                 <span>Points Clés & Synthèse à Retenir</span>
               </div>
-              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Cartouche d'en-tête obligatoire documentant l'auteur, le contexte et l'objectif du script.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Tripartition stricte : séparation des constantes, puis des variables, et enfin des traitements.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Style d'accolades Allman exigé pour tous les blocs conditionnels et répétitifs.</span></li></ul>
+              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Cartouche d'en-tête : Bloc documentaire obligatoire en haut de chaque fichier source (auteur, contexte, objectif).</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Tripartition : Séparation stricte et obligatoire au sein de la fonction main (constantes, puis variables, puis traitements).</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Style d'accolades Allman : Placement de chaque accolade ouvrant et fermant sur une nouvelle ligne dédiée.</span></li></ul>
             </div>
           
           
@@ -381,7 +383,7 @@ graph TD
         <span class="text-slate-900">La Tripartition et la Traçabilité des Flux de Données</span>
       </div>
       <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
-        La tripartition permet d'allouer et d'identifier clairement les ressources mémoires nécessaires dès le début de la fonction. L'utilisation de commentaires standardisés matérialisant les flux de données (par exemple via des flèches) permet de comprendre instantanément d'où provient une valeur lue au clavier ou passée en paramètre.
+        La tripartition permet d'isoler l'espace mémoire nécessaire avant d'exécuter la moindre logique algorithmique. Les commentaires de flux de données documentent précisément d'où proviennent les données et où elles sont stockées, ce qui facilite grandement le débogage et la lecture humaine du code par les enseignants.
       </p>
       
     </div>
@@ -391,7 +393,7 @@ graph TD
                 <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
                 <span>Points Clés & Synthèse à Retenir</span>
               </div>
-              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Isolation rigoureuse de l'espace mémoire avant toute logique algorithmique.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Commentaires de flux de données pour documenter l'origine et la destination des variables.</span></li></ul>
+              <ul class="space-y-1.5 pl-2"><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Isolation de la mémoire : Allocation et identification de toutes les ressources nécessaires avant d'exécuter la moindre logique algorithmique.</span></li><li class='text-xs text-slate-700 flex items-start gap-2'><span class='text-indigo-600 font-bold'>•</span><span>Commentaires de flux : Utilisation de flèches dans les commentaires (ex: // (clavier) >> saisir >> variable) pour tracer l'origine et la destination des données.</span></li></ul>
             </div>
           
           
@@ -409,7 +411,7 @@ graph TD
             <span>« Est-ce qu'on peut déclarer une variable au milieu du code si on en a besoin plus tard ? »</span>
           </div>
           <p class="text-xs text-slate-600 pl-4 border-l-2 border-indigo-500 leading-relaxed">
-            <span class="font-semibold text-indigo-950">Nuance de l'Enseignant :</span> Non, c'est strictement interdit par les normes du département informatique de l'IUT. Toutes les variables doivent être déclarées au début de la fonction (dans la section dédiée de la tripartition), sous peine de perdre des points en évaluation.
+            <span class="font-semibold text-indigo-950">Nuance de l'Enseignant :</span> Non, absolument pas. Selon les normes de l'IUT d'Anglet, toutes les variables doivent être déclarées au début de la fonction dans la section dédiée de la tripartition. Déclarer une variable au milieu des traitements entraîne une perte de points en évaluation.
           </p>
         </div></div>
     </div>
@@ -426,11 +428,13 @@ graph TD
       <div class="p-3 rounded-lg bg-slate-800 text-xs font-mono text-indigo-300 space-y-1 border border-slate-700 whitespace-pre-line">
         1. Intégration du cartouche d'en-tête réglementaire en haut du fichier.
 2. Inclusion de la bibliothèque standard d'entrées-sorties (#include <stdio.h>).
-3. Déclaration de la constante AGE_MAJORITE dans la section des constantes.
-4. Déclaration de la variable ageUtilisateur de type entier dans la section des variables, accompagnée de son commentaire de flux.
-5. Saisie de la valeur utilisateur via scanf et évaluation conditionnelle if/else en utilisant le style d'accolades Allman.
+3. Ouverture de la fonction main avec le style d'accolade Allman.
+4. Déclaration de la constante AGE_MAJORITE dans la section des constantes.
+5. Déclaration de la variable ageUtilisateur de type entier dans la section des variables, accompagnée de son commentaire de flux.
+6. Saisie sécurisée de la valeur utilisateur via scanf.
+7. Évaluation conditionnelle if/else pour tester la majorité.
       </div>
-      <div class="text-xs font-semibold text-emerald-400 pt-1">Résultat Final : Le programme compile sans avertissement ni erreur et affiche correctement le statut de majorité de l'utilisateur tout en étant parfaitement conforme aux attentes du département.</div>
+      <div class="text-xs font-semibold text-emerald-400 pt-1">Résultat Final : Le programme compile sans avertissement ni erreur, respecte la tripartition et affiche correctement le statut de l'utilisateur tout en garantissant la conformité avec les attentes du département.</div>
     </div>
     
     <div class="glass-card rounded-2xl p-5 sm:p-6 border border-indigo-100 bg-white shadow-xs my-6 space-y-3" id="quiz-r102-1">
@@ -441,7 +445,7 @@ graph TD
       <p class="text-xs sm:text-sm font-bold text-slate-900">Quelle est la règle absolue concernant la position des déclarations de variables en début de fonction selon les normes de l'IUT ?</p>
       <div class="space-y-2 pt-1">
         <button onclick="checkQuiz('quiz-r102-1', 0, 0)" id="quiz-r102-1-btn-0" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
-          <span>Vrai : Elles doivent impérativement être regroupées au début du bloc de la fonction (dans la section variables de la tripartition), avant le moindre traitement.</span>
+          <span>Vrai : Elles doivent obligatoirement être regroupées dans la section 'variables' de la tripartition, avant tout traitement, et ne jamais être déclarées au milieu du code.</span>
           <span class="quiz-badge hidden text-xs font-bold"></span>
         </button>
         <button onclick="checkQuiz('quiz-r102-1', 1, 0)" id="quiz-r102-1-btn-1" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
@@ -459,7 +463,7 @@ graph TD
       <div id="quiz-r102-1-exp" class="hidden p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 leading-relaxed mt-2 flex items-start gap-2.5">
         <i data-lucide="info" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
         <div>
-          <b class="text-indigo-900">Explication détaillée :</b> Elles doivent impérativement être regroupées au début du bloc de la fonction (dans la section variables de la tripartition), avant le moindre traitement.
+          <b class="text-indigo-900">Explication détaillée :</b> Elles doivent obligatoirement être regroupées dans la section 'variables' de la tripartition, avant tout traitement, et ne jamais être déclarées au milieu du code.
         </div>
       </div>
     </div>
@@ -468,10 +472,10 @@ graph TD
         <i data-lucide="check-square" class="w-4 h-4 text-indigo-600"></i>
         <span>Auto-Évaluation Interactive</span>
       </div>
-      <p class="text-xs sm:text-sm font-bold text-slate-900">Quel style d'accolades est exigé pour l'écriture des blocs en C ?</p>
+      <p class="text-xs sm:text-sm font-bold text-slate-900">Quel style d'accolades est exigé pour l'écriture des blocs en C dans ce module ?</p>
       <div class="space-y-2 pt-1">
         <button onclick="checkQuiz('quiz-r102-2', 0, 0)" id="quiz-r102-2-btn-0" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
-          <span>Vrai : Le style Allman, où chaque accolade ouvrante et fermante est placée seule sur sa propre ligne alignée avec l'instruction parente.</span>
+          <span>Vrai : Le style Allman, où chaque accolade ouvrante et fermante se trouve seule sur sa propre ligne.</span>
           <span class="quiz-badge hidden text-xs font-bold"></span>
         </button>
         <button onclick="checkQuiz('quiz-r102-2', 1, 0)" id="quiz-r102-2-btn-1" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
@@ -489,7 +493,7 @@ graph TD
       <div id="quiz-r102-2-exp" class="hidden p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 leading-relaxed mt-2 flex items-start gap-2.5">
         <i data-lucide="info" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
         <div>
-          <b class="text-indigo-900">Explication détaillée :</b> Le style Allman, où chaque accolade ouvrante et fermante est placée seule sur sa propre ligne alignée avec l'instruction parente.
+          <b class="text-indigo-900">Explication détaillée :</b> Le style Allman, où chaque accolade ouvrante et fermante se trouve seule sur sa propre ligne.
         </div>
       </div>
     </div>
@@ -501,7 +505,7 @@ graph TD
       <p class="text-xs sm:text-sm font-bold text-slate-900">Pourquoi documente-t-on les flux de données avec des flèches dans les commentaires ?</p>
       <div class="space-y-2 pt-1">
         <button onclick="checkQuiz('quiz-r102-3', 0, 0)" id="quiz-r102-3-btn-0" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
-          <span>Vrai : Pour tracer clairement l'origine des entrées (clavier, fichiers) et la destination des variables afin de faciliter le débogage et la lecture du code.</span>
+          <span>Vrai : Pour tracer explicitement l'origine (ex: clavier) et la destination des variables et faciliter la maintenance ainsi que le débogage.</span>
           <span class="quiz-badge hidden text-xs font-bold"></span>
         </button>
         <button onclick="checkQuiz('quiz-r102-3', 1, 0)" id="quiz-r102-3-btn-1" class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 transition text-xs text-slate-800 font-medium flex items-center justify-between shadow-2xs group">
@@ -519,7 +523,7 @@ graph TD
       <div id="quiz-r102-3-exp" class="hidden p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 leading-relaxed mt-2 flex items-start gap-2.5">
         <i data-lucide="info" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
         <div>
-          <b class="text-indigo-900">Explication détaillée :</b> Pour tracer clairement l'origine des entrées (clavier, fichiers) et la destination des variables afin de faciliter le débogage et la lecture du code.
+          <b class="text-indigo-900">Explication détaillée :</b> Pour tracer explicitement l'origine (ex: clavier) et la destination des variables et faciliter la maintenance ainsi que le débogage.
         </div>
       </div>
     </div>
